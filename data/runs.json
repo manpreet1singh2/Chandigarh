@@ -282,5 +282,18 @@
   ],
   "errors": [],
   "finished": "2026-12-29T17:50:06+05:30"
+ },
+ {
+  "workflow": "approve",
+  "status": "completed",
+  "started": "2026-12-29T17:51:05+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "launch-sonu-nigam: Approved. Scheduled for 2027-01-03 20:30 IST."
+  ],
+  "errors": [],
+  "finished": "2026-12-29T17:51:06+05:30"
  }
 ]
