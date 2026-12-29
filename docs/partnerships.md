@@ -5,7 +5,7 @@ Paid work is always labelled, and payment never changes a rating or a fact. Use 
 Keep contacts, prices and terms in a **private** sheet, never in this public repository. Columns: business, category, area, website, public business contact, status, deliverables, fee, disclosure, dates.
 
 **First message**
-> Hi, I run Tricity Chandigarh Guide, a local guide on Instagram and Facebook. We'd like to feature [business] in a short reel about [topic]. Could you confirm your current timings, prices and address? There is no charge for this.
+> Hi, I run Update24 Chandigarh, a local guide on Instagram and Facebook. We'd like to feature [business] in a short reel about [topic]. Could you confirm your current timings, prices and address? There is no charge for this.
 
 **Paid enquiry reply**
 > Thanks for getting in touch. For paid features we make one reel and one story, clearly labelled as a paid partnership. You check the facts, we keep the editorial wording. Could you share your dates and budget?

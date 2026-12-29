@@ -2,8 +2,8 @@
 
 These steps need your own login, phone and codes.
 
-1. **Facebook Page.** Create a Page named exactly `Tricity Chandigarh Guide`. Category: Local & travel website (or the closest offered).
-2. **Instagram.** Create `tricitychandigarhguide` and switch it to a professional account. If you use another name, change `expected_accounts` in `config/settings.yml`.
+1. **Facebook Page.** Create a Page named exactly `Update24 Chandigarh`. Category: Local & travel website (or the closest offered).
+2. **Instagram.** Create `update24chandigarh` and switch it to a professional account. If you use another name, change `expected_accounts` in `config/settings.yml`.
 3. **Link them.** Page settings > Linked accounts > Instagram.
 4. **Artwork and text.** Run `python -m tricity brand` for the pictures. Bios are below.
 5. **Meta app.** At developers.facebook.com create a Business app in your business portfolio, and add the Instagram and Pages use cases.
