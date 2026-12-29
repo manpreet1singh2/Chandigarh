@@ -1,14 +1,14 @@
 # News feeds are used only to find leads. Nothing from them is republished.
 feeds:
-  - {name: Tribune Chandigarh, url: "https://publish.tribuneindia.com/newscategory/chandigarh/feed/"}
+  - {name: Chandigarh Bytes, url: "https://chandigarhbytes.com/feed"}
+  - {name: CHD Life, url: "https://chdlife.com/feed/"}
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml"}
-  - {name: Indian Express Chandigarh, url: "https://indianexpress.com/section/cities/chandigarh/feed/"}
   - {name: Times of India Chandigarh, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms"}
 # Pages that publish schema.org Event data. An event needs two separate sites to count as corroborated.
 event_pages:
   - {name: AllEvents, url: "https://allevents.in/chandigarh/concerts"}
   - {name: AllEvents, url: "https://allevents.in/chandigarh/all"}
-  - {name: Bandsintown, url: "https://www.bandsintown.com/c/chandigarh-india"}
+  - {name: CHD Life, url: "https://chdlife.com/events-in-chandigarh/"}
 pillar_keywords:
   updates: [traffic, road closure, diversion, water supply, power cut, metro, bus, parking, municipal, advisory, flyover]
   happening: [concert, festival, exhibition, live music, dj, mela, carnival, theatre, comedy, workshop, fair]
