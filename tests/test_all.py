@@ -357,8 +357,8 @@ def test_story_from_a_real_topic_goes_out_by_itself(newsroom):
 @pytest.mark.parametrize("edit", [
     lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 ke Room 22 se milega.", say="नया पास सेक्टर 17 के रूम 22 से मिलेगा।"),
     lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 mein Elante se milega."),
-    lambda b: b["answer"]["lines"][4].update(text="Pass jaldi badal lo bhai logon.", say="पास जल्दी बदल लो भाई लोगों।"),
-    lambda b: b["verdict"].update(unsupported=["the fee is refunded"]),
+    lambda b: (b["answer"]["lines"][4].update(text="Pass jaldi badal lo bhai logon.", say="पास जल्दी बदल लो भाई लोगों।"), b["answer"].update(question="Batao")),
+    lambda b: b["verdict"].update(unsupported=[{"line": 2, "problem": "the fee is refunded"}]),
     lambda b: b["answer"]["lines"][1].update(say="1 January se brown pass MC parking mein nahi chalega."),
     lambda b: b["answer"]["lines"][3].update(say="नया पास सेक्टर 17 के रूम 15 से मिलेगा।"),
     lambda b: b["verdict"].update(useful=1)])
@@ -375,6 +375,38 @@ def test_unconfirmed_or_sensitive_stories_wait_for_a_person(newsroom):
     core.save("discoveries.json", [lead()])
     box["verdict"]["sensitive"] = True
     assert writer.sensitive(stories.daily(core.Run("t"))[0])
+
+
+def test_a_wrong_line_is_cut_and_the_rest_is_checked_again(newsroom, monkeypatch):
+    stories, box = newsroom
+    bad = {"say": "फ़ीस वापस मिलेगी, टेंशन मत लो।", "text": "Fees wapas milegi, tension mat lo.", "head": "Refund", "chip": "", "art": "document", "action": "talk"}
+    box["answer"]["lines"].insert(3, bad)
+    seen = []
+
+    def ask(system, user, schema, run, t=0):
+        if schema is stories.VERDICT:
+            seen.append(user)
+            return {"unsupported": [{"line": 4, "problem": "no refund is mentioned"}] if "Fees wapas" in user else [], "sensitive": False, "useful": 5}
+        if schema is stories.SPOKEN:
+            return {"lines": [x["say"] for x in box["answer"]["lines"] if x["text"] != bad["text"]]}
+        return json.loads(json.dumps(box["answer"]))
+    monkeypatch.setattr(stories, "ask", ask)
+    s = stories.daily(core.Run("t"))[0]
+    assert len(seen) == 2 and "wapas" not in json.dumps(s) and len(s["lines"]) == 5
+
+
+def test_missing_question_is_added(newsroom):
+    stories, box = newsroom
+    box["answer"]["lines"][4].update(text="Purana pass ab kaam nahi aayega.", say="पुराना पास अब काम नहीं आएगा।")
+    box["answer"]["question"] = "Free pass kise milna chahiye?"
+    import copy
+    lines = copy.deepcopy(box["answer"]["lines"])
+    old = stories.ask
+    stories.ask = lambda system, user, schema, run, t=0: {"lines": [x["say"] for x in lines] + ["फ़्री पास किसे मिलना चाहिए?"]} if schema is stories.SPOKEN else old(system, user, schema, run, t)
+    try:
+        assert stories.daily(core.Run("t"))[0]["lines"][-1]["text"].endswith("?")
+    finally:
+        stories.ask = old
 
 
 def test_only_one_story_a_day_waits_for_a_person(newsroom):
