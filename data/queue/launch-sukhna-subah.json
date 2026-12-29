@@ -1,0 +1,101 @@
+{
+ "id": "launch-sukhna-subah",
+ "ref": "TU8B4A88",
+ "status": "approved",
+ "created": "2026-12-29T15:16:40+05:30",
+ "script": {
+  "id": "launch-sukhna-subah",
+  "pillar": "where_to_go",
+  "title": "Sukhna Lake winter morning guide",
+  "cover_title": "Sukhna Lake, par subah 5 baje",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "facts": [
+   "Sukhna Lake open 5 AM to 9 PM daily",
+   "Sector 1",
+   "free entry",
+   "Garden of Silence at the end of the lake",
+   "migratory birds in winter"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/sukhna-lake",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "सुखना लेक शाम को सब जाते हैं। सुबह कभी देखी है?",
+    "text": "Sukhna Lake shaam ko sab jaate hain. Subah kabhi dekhi hai?",
+    "head": "Sukhna, par subah",
+    "art": "lake",
+    "action": "walk",
+    "mood": "wow"
+   },
+   {
+    "say": "गेट सुबह पाँच बजे खुल जाता है, और एंट्री फ़्री है।",
+    "text": "Gate subah 5 baje khul jaata hai, aur entry free hai.",
+    "head": "Subah 5 baje se",
+    "art": "clock",
+    "action": "point",
+    "chip": "5 AM to 9 PM"
+   },
+   {
+    "say": "सर्दियों में यहाँ बाहर से पंछी आते हैं। कैमरा साथ रखना।",
+    "text": "Sardiyon mein yahan bahar se panchhi aate hain. Camera saath rakhna.",
+    "head": "Winter ke mehmaan",
+    "art": "lake",
+    "action": "think",
+    "chip": "Migratory birds"
+   },
+   {
+    "say": "लेक के आख़िर तक चलो, वहाँ गार्डन ऑफ़ साइलेंस मिलेगा।",
+    "text": "Lake ke aakhir tak chalo, wahan Garden of Silence milega.",
+    "head": "Garden of Silence",
+    "art": "garden",
+    "action": "walk",
+    "chip": "Sector 1"
+   },
+   {
+    "say": "कल का अलार्म लगा लो, और उसे भेजो जो कभी नहीं उठता।",
+    "text": "Kal ka alarm laga lo, aur use bhejo jo kabhi nahi uthta.",
+    "head": "Alarm lagaya?",
+    "art": "clock",
+    "action": "wave"
+   }
+  ],
+  "caption": "Sukhna Lake, Sector 1, Chandigarh\nRoz 5 AM se 9 PM, entry free\n\nSardiyon mein migratory birds dikhte hain, aur lake ke end par Garden of Silence hai. Dhund zyada ho toh thoda late nikalna.\n\nSubah wale ho ya shaam wale?",
+  "hashtags": [
+   "#SukhnaLake",
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhMornings",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "Where to go",
+  "verified_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "launch-sukhna-subah.mp4",
+  "cover": "launch-sukhna-subah-cover.jpg",
+  "story": "launch-sukhna-subah-story.jpg",
+  "subtitles": "launch-sukhna-subah.srt",
+  "slides": [
+   "launch-sukhna-subah-slide1.jpg",
+   "launch-sukhna-subah-slide2.jpg",
+   "launch-sukhna-subah-slide3.jpg",
+   "launch-sukhna-subah-slide4.jpg",
+   "launch-sukhna-subah-slide5.jpg"
+  ],
+  "seconds": 23.6,
+  "voice": "kokoro",
+  "sha256": "8c30cb9e2c943b781c1fd61fd0a6ab517b3902ef9ebadc2b150faffcf6778be0"
+ },
+ "review_flags": [],
+ "scheduled_at": "2026-12-29T18:30:00+05:30",
+ "platforms": {},
+ "issue": 2,
+ "approved_at": "2026-12-29T15:16:49+05:30"
+}

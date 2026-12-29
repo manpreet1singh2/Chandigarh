@@ -1,0 +1,96 @@
+{
+ "id": "launch-corbusier-centre",
+ "ref": "TU722BDD",
+ "status": "approved",
+ "created": "2026-12-29T15:18:15+05:30",
+ "script": {
+  "id": "launch-corbusier-centre",
+  "pillar": "discoveries",
+  "title": "Le Corbusier Centre hidden gem",
+  "cover_title": "Jahan Chandigarh plan hua tha",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "facts": [
+   "Le Corbusier Centre, Sector 19, adult ₹20, camera ₹50",
+   "children free"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "चंडीगढ़ के सेक्टर किसने बनाए, और बैठकर कहाँ बनाए?",
+    "text": "Chandigarh ke sector kisne banaye, aur baithkar kahan banaye?",
+    "head": "Sectors kisne banaye?",
+    "art": "sectors",
+    "action": "think",
+    "mood": "wow"
+   },
+   {
+    "say": "जवाब सेक्टर उन्नीस में है। ले कॉर्बुज़िए सेंटर।",
+    "text": "Jawab Sector 19 mein hai. Le Corbusier Centre.",
+    "head": "Le Corbusier Centre",
+    "art": "museum",
+    "action": "walk",
+    "chip": "Sector 19"
+   },
+   {
+    "say": "ये उसी टीम का पुराना ऑफ़िस है जिसने शहर प्लान किया।",
+    "text": "Ye usi team ka purana office hai jisne sheher plan kiya.",
+    "head": "Wahi purana office",
+    "art": "city_map",
+    "action": "point"
+   },
+   {
+    "say": "बड़ों का टिकट बीस रुपये, बच्चों की एंट्री फ़्री।",
+    "text": "Badon ka ticket ₹20, bachchon ki entry free.",
+    "head": "Entry kitni?",
+    "art": "wallet",
+    "action": "hold",
+    "chip": "₹20 per adult"
+   },
+   {
+    "say": "रोज़ सामने से निकलते हो? इस बार अंदर जाकर देखो।",
+    "text": "Roz saamne se nikalte ho? Is baar andar jaakar dekho.",
+    "head": "Andar gaye ho?",
+    "art": "sectors",
+    "action": "wave"
+   }
+  ],
+  "caption": "Le Corbusier Centre, Sector 19, Chandigarh\nAdults ₹20, bachche free, camera ₹50\n\nIsi building mein us team ka office tha jisne Chandigarh plan kiya. Jaane se pehle timing confirm kar lena.\n\nAur kaunsi jagah hai jiske saamne se roz nikalte ho par andar nahi gaye?",
+  "hashtags": [
+   "#LeCorbusier",
+   "#HiddenGems",
+   "#Chandigarh",
+   "#Tricity",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "Local discoveries",
+  "verified_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "launch-corbusier-centre.mp4",
+  "cover": "launch-corbusier-centre-cover.jpg",
+  "story": "launch-corbusier-centre-story.jpg",
+  "subtitles": "launch-corbusier-centre.srt",
+  "slides": [
+   "launch-corbusier-centre-slide1.jpg",
+   "launch-corbusier-centre-slide2.jpg",
+   "launch-corbusier-centre-slide3.jpg",
+   "launch-corbusier-centre-slide4.jpg"
+  ],
+  "seconds": 22.0,
+  "voice": "kokoro",
+  "sha256": "19f7e184f412f576abceb51b8ab5753d37d9354e10409ca42d7fc87923795b2f"
+ },
+ "review_flags": [],
+ "scheduled_at": "2027-01-01T12:30:00+05:30",
+ "platforms": {},
+ "issue": 5,
+ "approved_at": "2026-12-29T15:18:26+05:30"
+}

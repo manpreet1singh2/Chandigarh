@@ -1,0 +1,114 @@
+{
+ "id": "launch-100-rupaye",
+ "ref": "TU6C5C1C",
+ "status": "approved",
+ "created": "2026-12-29T15:16:09+05:30",
+ "script": {
+  "id": "launch-100-rupaye",
+  "pillar": "budget",
+  "title": "Chandigarh day plan under ₹100 entry",
+  "cover_title": "₹100 mein poora Chandigarh?",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "facts": [
+   "Rock Garden adult ₹30",
+   "Government Museum ₹10",
+   "Le Corbusier Centre adult ₹20",
+   "Sukhna Lake free",
+   "total ₹60",
+   "under ₹100",
+   "Sector 1, Sector 10, Sector 19"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "सौ रुपये में चंडीगढ़ घूमना है? रुको, हिसाब लगाते हैं।",
+    "text": "₹100 mein Chandigarh ghoomna hai? Ruko, hisaab lagaate hain.",
+    "head": "₹100 mein poora din?",
+    "art": "wallet",
+    "action": "shrug",
+    "mood": "wow"
+   },
+   {
+    "say": "रॉक गार्डन का टिकट, तीस रुपये।",
+    "text": "Rock Garden ka ticket, ₹30.",
+    "head": "Rock Garden",
+    "art": "rock_garden",
+    "action": "walk",
+    "chip": "₹30 per person"
+   },
+   {
+    "say": "बगल में सुखना लेक। बैठने का कोई पैसा नहीं।",
+    "text": "Bagal mein Sukhna Lake. Baithne ka koi paisa nahi.",
+    "head": "Sukhna Lake",
+    "art": "lake",
+    "action": "point",
+    "chip": "Free entry"
+   },
+   {
+    "say": "फिर सेक्टर दस का म्यूज़ियम, सिर्फ़ दस रुपये।",
+    "text": "Phir Sector 10 ka museum, sirf ₹10.",
+    "head": "Government Museum",
+    "art": "museum",
+    "action": "hold",
+    "chip": "₹10 per person"
+   },
+   {
+    "say": "और ले कॉर्बुज़िए सेंटर, बीस रुपये।",
+    "text": "Aur Le Corbusier Centre, ₹20.",
+    "head": "Le Corbusier Centre",
+    "art": "sectors",
+    "action": "think",
+    "chip": "₹20 per person"
+   },
+   {
+    "say": "टोटल साठ रुपये। जो बचा, उसकी चाय तुम्हारी तरफ़ से।",
+    "text": "Total ₹60. Jo bacha, uski chai tumhari taraf se.",
+    "head": "Total: ₹60",
+    "art": "checklist",
+    "action": "jump",
+    "chip": "Sirf entry tickets"
+   }
+  ],
+  "caption": "₹60 per person mein chaar jagah (adult entry):\n\nRock Garden, Sector 1: ₹30\nSukhna Lake, Sector 1: free\nGovernment Museum, Sector 10: ₹10\nLe Corbusier Centre, Sector 19: ₹20\n\nKhana, travel aur camera ticket alag hai. Museum Monday ko band rehta hai, toh din dekh kar jaana.\n\nKis dost ke saath ja rahe ho?",
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#BudgetTravel",
+   "#ChandigarhDiaries",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "Budget & luxury",
+  "verified_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "launch-100-rupaye.mp4",
+  "cover": "launch-100-rupaye-cover.jpg",
+  "story": "launch-100-rupaye-story.jpg",
+  "subtitles": "launch-100-rupaye.srt",
+  "slides": [
+   "launch-100-rupaye-slide1.jpg",
+   "launch-100-rupaye-slide2.jpg",
+   "launch-100-rupaye-slide3.jpg",
+   "launch-100-rupaye-slide4.jpg",
+   "launch-100-rupaye-slide5.jpg",
+   "launch-100-rupaye-slide6.jpg",
+   "launch-100-rupaye-slide7.jpg"
+  ],
+  "seconds": 23.2,
+  "voice": "kokoro",
+  "sha256": "088b431194294b2923a5d2cfd77789575a400e3087e5d6410279b0eceac78fb2"
+ },
+ "review_flags": [],
+ "scheduled_at": "2026-12-30T12:30:00+05:30",
+ "platforms": {},
+ "issue": 1,
+ "approved_at": "2026-12-29T15:16:16+05:30"
+}

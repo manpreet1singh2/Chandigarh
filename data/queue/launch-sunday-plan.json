@@ -1,0 +1,114 @@
+{
+ "id": "launch-sunday-plan",
+ "ref": "TUC8989D",
+ "status": "approved",
+ "created": "2026-12-29T15:17:45+05:30",
+ "script": {
+  "id": "launch-sunday-plan",
+  "pillar": "weekend",
+  "title": "Sunday plan without a car chase",
+  "cover_title": "Sunday ka plan, ready hai",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "facts": [
+   "Rock Garden opens 9 AM, winter closing 6 PM, ₹30",
+   "Sukhna Lake next door, Sector 1, free, till 9 PM",
+   "Government Museum Sector 10, 10 AM to 4:30 PM, closed Monday, ₹10",
+   "Sector 17 plaza",
+   "4 stops: Stop 1, Stop 2, Stop 3, Stop 4"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/rock-garden",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   },
+   {
+    "label": "Punjab Tourism",
+    "url": "https://punjabtourism.punjab.gov.in/government-museum-and-art-gallery1.php",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "संडे का प्लान अभी तक नहीं बना? ये लो, बना बनाया।",
+    "text": "Sunday ka plan abhi tak nahi bana? Ye lo, bana banaya.",
+    "head": "Sunday free hai?",
+    "art": "calendar",
+    "action": "shrug"
+   },
+   {
+    "say": "सुबह नौ बजे रॉक गार्डन। भीड़ से पहले पहुँच जाओ।",
+    "text": "Subah 9 baje Rock Garden. Bheed se pehle pahunch jao.",
+    "head": "Stop 1: Rock Garden",
+    "art": "rock_garden",
+    "action": "walk",
+    "chip": "9 AM, ₹30 each"
+   },
+   {
+    "say": "फिर दोपहर में सेक्टर दस का म्यूज़ियम, साढ़े चार से पहले।",
+    "text": "Phir dopahar mein Sector 10 ka museum, 4:30 se pehle.",
+    "head": "Stop 2: Museum",
+    "art": "museum",
+    "action": "point",
+    "chip": "4:30 PM tak"
+   },
+   {
+    "say": "भूख लगी? सेक्टर सत्रह पास में है।",
+    "text": "Bhookh lagi? Sector 17 paas mein hai.",
+    "head": "Stop 3: Sector 17",
+    "art": "cafe",
+    "action": "hold",
+    "chip": "Khaane ka break"
+   },
+   {
+    "say": "और सूरज ढलते ही सुखना लेक। बस, दिन पूरा।",
+    "text": "Aur sooraj dhalte hi Sukhna Lake. Bas, din poora.",
+    "head": "Stop 4: Sukhna",
+    "art": "lake",
+    "action": "point",
+    "chip": "Free entry"
+   },
+   {
+    "say": "सेव कर लो, वरना संडे को फिर सोचोगे।",
+    "text": "Save kar lo, warna Sunday ko phir sochoge.",
+    "head": "Save kar lo",
+    "art": "checklist",
+    "action": "wave"
+   }
+  ],
+  "caption": "Ek Sunday, 4 stops:\n\n1. Rock Garden, Sector 1. 9 AM se, ₹30 per person\n2. Government Museum, Sector 10. 4:30 PM se pehle, ₹10 per person\n3. Sector 17, khaane ka break\n4. Sukhna Lake, sunset ke liye. Entry free\n\nMonday ko mat jaana, museum band hota hai.",
+  "hashtags": [
+   "#WeekendPlans",
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhDiaries",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "Weekend plans",
+  "verified_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "launch-sunday-plan.mp4",
+  "cover": "launch-sunday-plan-cover.jpg",
+  "story": "launch-sunday-plan-story.jpg",
+  "subtitles": "launch-sunday-plan.srt",
+  "slides": [
+   "launch-sunday-plan-slide1.jpg",
+   "launch-sunday-plan-slide2.jpg",
+   "launch-sunday-plan-slide3.jpg",
+   "launch-sunday-plan-slide4.jpg",
+   "launch-sunday-plan-slide5.jpg",
+   "launch-sunday-plan-slide6.jpg"
+  ],
+  "seconds": 24.6,
+  "voice": "kokoro",
+  "sha256": "6845b082b7e6911393c6e497541ef93aedf05af301dcaf6ee462df545bd041d0"
+ },
+ "review_flags": [],
+ "scheduled_at": "2026-12-31T20:30:00+05:30",
+ "platforms": {},
+ "issue": 4,
+ "approved_at": "2026-12-29T15:17:52+05:30"
+}

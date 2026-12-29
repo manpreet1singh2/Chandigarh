@@ -1,0 +1,111 @@
+{
+ "id": "launch-sonu-nigam",
+ "ref": "TU8416E8",
+ "status": "awaiting_approval",
+ "created": "2026-12-29T15:17:10+05:30",
+ "script": {
+  "id": "launch-sonu-nigam",
+  "pillar": "happening",
+  "title": "Sonu Nigam The Revolution India Tour Chandigarh on 2027-02-06",
+  "cover_title": "Sonu Nigam aa rahe hain",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": "2027-02-05 00:00:00+05:30",
+  "needs_review": [
+   "concert details can change; reopen the ticket page before approving"
+  ],
+  "facts": [
+   "6 February 2027 Saturday 7:00 PM",
+   "Nexus Elante Mall, Chandigarh",
+   "tickets from ₹1,399",
+   "30 years of music",
+   "ticket page checked 29 December"
+  ],
+  "sources": [
+   {
+    "label": "District (ticket seller)",
+    "url": "https://www.district.in/events/the-revolution-india-tour-chandigarh-2027-buy-tickets",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   },
+   {
+    "label": "AllEvents",
+    "url": "https://allevents.in/chandigarh/concerts",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "सोनू निगम चंडीगढ़ आ रहे हैं। डेट नोट कर लो।",
+    "text": "Sonu Nigam Chandigarh aa rahe hain. Date note kar lo.",
+    "head": "Sonu Nigam live",
+    "art": "concert",
+    "action": "jump",
+    "mood": "wow"
+   },
+   {
+    "say": "छह फ़रवरी, शनिवार। मतलब अगले दिन छुट्टी।",
+    "text": "6 February, Saturday. Matlab agle din chhutti.",
+    "head": "Kab hai?",
+    "art": "calendar",
+    "action": "point",
+    "big": "6",
+    "small": "FEB",
+    "chip": "Saturday"
+   },
+   {
+    "say": "शाम सात बजे, नेक्सस एलांते मॉल में।",
+    "text": "Shaam 7 baje, Nexus Elante Mall mein.",
+    "head": "Kahan hai?",
+    "art": "city_map",
+    "action": "walk",
+    "chip": "7 PM, Elante"
+   },
+   {
+    "say": "टिकट तेरह सौ निन्यानवे रुपये से शुरू हैं।",
+    "text": "Tickets ₹1,399 se shuru hain.",
+    "head": "Ticket kitne ka?",
+    "art": "wallet",
+    "action": "hold",
+    "chip": "₹1,399 onwards"
+   },
+   {
+    "say": "जिसके साथ नाइंटीज़ के गाने गाते हो, उसे टैग करो।",
+    "text": "Jiske saath nineties ke gaane gaate ho, use tag karo.",
+    "head": "Gang ready hai?",
+    "art": "concert",
+    "action": "wave"
+   }
+  ],
+  "caption": "Sonu Nigam, The Revolution India Tour\nSaturday, 6 February, 7 PM\nNexus Elante Mall, Chandigarh\nTickets ₹1,399 se (District par, 29 December ko check kiya)\n\nDate, time aur price badal sakte hain. Booking se pehle ticket page dekh lena.",
+  "hashtags": [
+   "#SonuNigam",
+   "#ChandigarhEvents",
+   "#Elante",
+   "#Tricity",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "What's happening",
+  "verified_at": "2026-12-29 14:00:00+05:30"
+ },
+ "media": {
+  "video": "launch-sonu-nigam.mp4",
+  "cover": "launch-sonu-nigam-cover.jpg",
+  "story": "launch-sonu-nigam-story.jpg",
+  "subtitles": "launch-sonu-nigam.srt",
+  "slides": [
+   "launch-sonu-nigam-slide1.jpg",
+   "launch-sonu-nigam-slide2.jpg",
+   "launch-sonu-nigam-slide3.jpg",
+   "launch-sonu-nigam-slide4.jpg",
+   "launch-sonu-nigam-slide5.jpg"
+  ],
+  "seconds": 20.2,
+  "voice": "kokoro",
+  "sha256": "b3e2e74849dc064c10e62a2a1520d27e71c39ddcab2189a4ea45cbf22e099e30"
+ },
+ "review_flags": [
+  "concert details can change; reopen the ticket page before approving"
+ ],
+ "scheduled_at": null,
+ "platforms": {},
+ "issue": 3
+}

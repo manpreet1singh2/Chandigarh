@@ -1,0 +1,103 @@
+{
+ "id": "launch-rock-garden-timing",
+ "ref": "TUE99C51",
+ "status": "awaiting_approval",
+ "created": "2026-12-29T15:18:47+05:30",
+ "script": {
+  "id": "launch-rock-garden-timing",
+  "pillar": "updates",
+  "title": "Rock Garden winter closing time",
+  "cover_title": "Rock Garden 6 baje band",
+  "checked_at": "2026-12-29 14:00:00+05:30",
+  "expires_at": "2027-03-31 00:00:00+05:30",
+  "facts": [
+   "Rock Garden winter timing 9 AM to 6 PM, 1 October to 31 March",
+   "summer closing 7:30 PM from 1 April",
+   "suggested arrival by 4 PM",
+   "adult ₹30, children ₹10"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/rock-garden",
+    "checked_at": "2026-12-29 14:00:00+05:30"
+   }
+  ],
+  "lines": [
+   {
+    "say": "शाम को रॉक गार्डन का प्लान है? पहले टाइम देख लो।",
+    "text": "Shaam ko Rock Garden ka plan hai? Pehle time dekh lo.",
+    "head": "Ruko, time dekho",
+    "art": "rock_garden",
+    "action": "shrug",
+    "mood": "wow"
+   },
+   {
+    "say": "सर्दियों में गार्डन शाम छह बजे बंद हो जाता है।",
+    "text": "Sardiyon mein garden shaam 6 baje band ho jaata hai.",
+    "head": "6 PM par band",
+    "art": "clock",
+    "action": "point",
+    "chip": "9 AM to 6 PM"
+   },
+   {
+    "say": "ये टाइमिंग इकत्तीस मार्च तक चलेगी।",
+    "text": "Ye timing 31 March tak chalegi.",
+    "head": "31 March tak",
+    "art": "calendar",
+    "action": "point",
+    "big": "31",
+    "small": "MAR",
+    "chip": "Winter timing"
+   },
+   {
+    "say": "तो चार बजे तक पहुँच जाओ, आराम से घूमने का टाइम मिलेगा।",
+    "text": "Toh 4 baje tak pahunch jao, aaraam se ghoomne ka time milega.",
+    "head": "4 baje tak pahuncho",
+    "art": "rock_garden",
+    "action": "walk",
+    "chip": "₹30 per adult"
+   },
+   {
+    "say": "जो हमेशा लेट होता है, उसे अभी भेजो।",
+    "text": "Jo hamesha late hota hai, use abhi bhejo.",
+    "head": "Late waale ko bhejo",
+    "art": "clock",
+    "action": "wave"
+   }
+  ],
+  "caption": "Rock Garden, Sector 1, winter timing\n9 AM se 6 PM, 31 March tak\nAdults ₹30, children ₹10\n\n1 April se closing 7:30 PM ho jaati hai. Timing Chandigarh Tourism ki website se.",
+  "hashtags": [
+   "#RockGarden",
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhUpdates",
+   "#TricityChandigarhGuide"
+  ],
+  "pillar_label": "Tricity updates",
+  "verified_at": "2026-12-29 14:00:00+05:30",
+  "needs_review": []
+ },
+ "media": {
+  "video": "launch-rock-garden-timing.mp4",
+  "cover": "launch-rock-garden-timing-cover.jpg",
+  "story": "launch-rock-garden-timing-story.jpg",
+  "subtitles": "launch-rock-garden-timing.srt",
+  "slides": [
+   "launch-rock-garden-timing-slide1.jpg",
+   "launch-rock-garden-timing-slide2.jpg",
+   "launch-rock-garden-timing-slide3.jpg",
+   "launch-rock-garden-timing-slide4.jpg",
+   "launch-rock-garden-timing-slide5.jpg"
+  ],
+  "seconds": 20.9,
+  "voice": "kokoro",
+  "sha256": "464b8a1216266bc5b978361376b632bb11210bc2d074e75658b36c9767bcacfd"
+ },
+ "review_flags": [
+  "Tricity updates are always reviewed"
+ ],
+ "scheduled_at": null,
+ "platforms": {},
+ "issue": 6
+}
