@@ -23,9 +23,9 @@ LINE = {"type": "object", "required": ["text", "head", "art", "action", "chip"],
     "art": {"type": "string", "enum": sorted(set(PROPS) - {"calendar"})}, "action": {"type": "string", "enum": sorted(writer.ACTIONS)}}}
 SCRIPT = {"type": "object", "required": ["cover_title", "caption", "question", "lines"], "properties": {
     "cover_title": {"type": "string"}, "caption": {"type": "string"}, "question": {"type": "string"},
-    "lines": {"type": "array", "minItems": 5, "maxItems": 7, "items": LINE}}}
+    "lines": {"type": "array", "minItems": 6, "maxItems": 8, "items": LINE}}}
 VERDICT = {"type": "object", "required": ["unsupported", "sensitive", "useful"], "properties": {
-    "unsupported": {"type": "array", "items": {"type": "string"}}, "sensitive": {"type": "boolean"}, "useful": {"type": "integer", "minimum": 1, "maximum": 5}}}
+    "unsupported": {"type": "array", "items": {"type": "object", "required": ["line", "problem"], "properties": {"line": {"type": "integer"}, "problem": {"type": "string"}}}}, "sensitive": {"type": "boolean"}, "useful": {"type": "integer", "minimum": 1, "maximum": 5}}}
 
 SPOKEN = {"type": "object", "required": ["lines"], "properties": {"lines": {"type": "array", "items": {"type": "string"}}}}
 
@@ -41,7 +41,7 @@ Rules:
 - The last line is the question and ends with "?". "caption" has 2 to 4 short Hinglish sentences with the useful details, without hashtags.
 "art" is the picture for the line.
 Style example of two lines: {"text": "Shaam ko Rock Garden ka plan hai? Pehle time dekh lo.", "head": "Ruko, time dekho", "art": "rock_garden", "action": "shrug", "chip": ""}, {"text": "Sardiyon mein garden shaam 6 baje band ho jaata hai.", "head": "6 PM par band", "art": "clock", "action": "point", "chip": "9 AM to 6 PM"}"""
-CHECK = """TASK: you are a strict fact-checker. Compare the SCRIPT with the ARTICLE. In "unsupported" list each statement that the ARTICLE does not support or that would give a viewer wrong information: a wrong or missing number, date, place, rule, cause or consequence, or a temporary rule shown as permanent. Rewording, translation and synonyms are fine. Questions, imagined everyday situations and general advice such as "check before you go" are not statements to list.
+CHECK = """TASK: you are a strict fact-checker. Compare the SCRIPT with the ARTICLE. In "unsupported" list each statement that the ARTICLE does not support or that would give a viewer wrong information: a wrong or missing number, date, place, rule, cause or consequence, or a temporary rule shown as permanent. Give the number of the line, or 0 for the caption. Rewording, translation and synonyms are fine, and so is leaving a detail out unless that makes the line wrong. Questions, imagined everyday situations and general advice such as "check before you go" are not statements to list.
 "sensitive" is true if the topic is crime, death, injury, politics, religion, health, a court case, or accuses a named person. "useful" is 1 to 5: how much this helps an ordinary resident this week."""
 SPEAK = """TASK: write these Roman Hinglish lines in Devanagari script for a voice-over. Keep every word, the order and the meaning. English words are written in Devanagari letters by sound (parking = पार्किंग, app = ऐप). Digits stay as digits. No Latin letters. Return exactly the same number of lines.
 Example: "Naya pass Sector 17 se milega." becomes "नया पास सेक्टर 17 से मिलेगा।" """
@@ -101,7 +101,8 @@ def ranked(leads):
         if f"story-{x['id']}" in ids or repeat or not fresh(x, cfg["max_age_days"]) or blocked(x["title"]):
             continue
         out.append((score(x), x))
-    return [x for s, x in sorted(out, key=lambda p: -p[0]) if s > 0]
+    # A trusted publisher's story can go out by itself, so those are tried first.
+    return [x for s, x in sorted(out, key=lambda p: (not trusted(p[1]), -p[0])) if s > 0]
 
 
 def blocked(text):
@@ -202,19 +203,32 @@ def draft(lead, others, run):
             for x in lines:
                 if not x.get("chip"):
                     x.pop("chip", None)
+            question = str(got["question"]).strip()
+            if "?" not in lines[-1]["text"] and question.endswith("?"):
+                lines.append({"text": question, "head": "Tum batao", "art": lines[-1]["art"], "action": "shrug", "mood": "happy"})
             s = {"id": f"story-{lead['id']}", "pillar": pillar, "kind": "story", "title": lead["title"], "cover_title": str(got["cover_title"]).strip(), "lines": lines,
-                 "caption": f"{str(got['caption']).strip()}\n\n{str(got['question']).strip()}\n\n{credit}\nRoz ek kaam ki baat, follow @{config('settings')['expected_accounts']['instagram'][0]}",
                  "hashtags": writer._tags("#ChandigarhNews" if pillar == "updates" else "#ChandigarhDiaries", "#" + re.sub(r"\W", "", lead["location"]))}
-            s = writer._finish(s, [source, credit, "24"], srcs, iso(now() + timedelta(days=cfg["shelf_life_days"])))
-            for x in lines:
-                x["say"] = "क " * len(x["text"].split())   # stand-in until the wording is final
-            bad = problems(s, f"{source}\n{credit}")
-            if not bad:
-                v = ask(SYSTEM, f"{head}{CHECK}\n\nSCRIPT:\n" + "\n".join(x["text"] for x in lines) + "\n" + str(got["caption"]), VERDICT, run, 0)
-                bad = [f"not in the article: {c}" for c in v["unsupported"] if not c.strip().endswith("?")]
+            text = str(got["caption"]).strip()
+            for trim in range(3):   # a line the article does not support is cut, then everything left is checked again
+                s["caption"] = f"{text}\n\n{question}\n\n{credit}\nRoz ek kaam ki baat, follow @{config('settings')['expected_accounts']['instagram'][0]}"
+                s = writer._finish(s, [source, credit, "24"], srcs, iso(now() + timedelta(days=cfg["shelf_life_days"])))
+                for x in lines:
+                    x["say"] = "क " * len(x["text"].split())   # stand-in until the wording is final
+                bad = problems(s, f"{source}\n{credit}")
+                if bad:
+                    break
+                v = ask(SYSTEM, f"{head}{CHECK}\n\nSCRIPT:\n" + "\n".join(f"{i}. {x['text']}" for i, x in enumerate(lines, 1)) + f"\n0. Caption: {text}", VERDICT, run, 0)
                 if v["useful"] < cfg["min_useful"]:
                     run.note(f"not useful enough ({v['useful']}/5): {lead['title']}")
                     return None
+                wrong = [c for c in v["unsupported"] if c["line"] != len(lines) or writer.numbers(lines[-1]["text"])]   # the closing question states nothing
+                bad = [f"line {c['line']} is not in the article: {c['problem']}" for c in wrong]
+                keep = [x for i, x in enumerate(lines, 1) if i not in {c["line"] for c in wrong}]
+                if not bad or trim == 2 or len(keep) < 5:
+                    break
+                run.note(f"cut and checked again: {'; '.join(bad)[:200]}")
+                s["lines"] = lines = keep
+                text = " ".join(x["text"] for x in lines[1:-1])
             if not bad:
                 for x, say in zip(lines, spoken([x["text"] for x in lines], run)):
                     x["say"] = say
