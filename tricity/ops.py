@@ -41,9 +41,13 @@ def asset_url(name):
     return f"https://github.com/{REPO}/releases/download/reels/{name}" if REPO else str(OUT / name)
 
 
+LOCAL_TAGS = ["#Chandigarh", "#Tricity", "#Mohali", "#Panchkula", "#ChandigarhDiaries", "#ChandigarhReels", "#Update24Chandigarh"]
+
+
 def full_caption(item):
     s = item["script"]
-    return f"{s['caption']}\n\n{' '.join(s['hashtags'])}\n\n{item['ref']}"
+    tags = list(dict.fromkeys(t for t in [*s["hashtags"], *LOCAL_TAGS] if t))[:10]
+    return f"{s['caption']}\n\nLocation: Chandigarh, India\n\n{' '.join(tags)}\n\n{item['ref']}"
 
 
 # ---------------------------------------------------------------- produce
