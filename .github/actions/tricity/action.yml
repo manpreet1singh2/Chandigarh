@@ -40,6 +40,7 @@ runs:
       shell: bash
       env:
         COMMANDS: ${{ inputs.run }}
+        PYTHONUNBUFFERED: "1"
         VOICE_ENGINE: ${{ inputs.engine == 'voxcpm' && 'voxcpm,kokoro' || '' }}
       run: bash -eo pipefail -c "$COMMANDS"
     - if: always()
