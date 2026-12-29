@@ -1,0 +1,23 @@
+[
+ {
+  "workflow": "discover",
+  "status": "completed_with_errors",
+  "started": "2026-12-29T15:13:00+05:30",
+  "processed": 56,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Hindustan Times Chandigarh: 2 relevant leads",
+   "Times of India Chandigarh: 0 relevant leads",
+   "AllEvents: 9 events",
+   "AllEvents: 45 events",
+   "2 new leads, 45 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [
+   "Tribune Chandigarh: GET https://publish.tribuneindia.com/newscategory/chandigarh/feed/ -> HTTP 404 {}",
+   "Indian Express Chandigarh: robots.txt does not allow https://indianexpress.com/section/cities/chandigarh/feed/",
+   "Bandsintown: GET https://www.bandsintown.com/c/chandigarh-india -> HTTP 403 {}"
+  ],
+  "finished": "2026-12-29T15:13:17+05:30"
+ }
+]
