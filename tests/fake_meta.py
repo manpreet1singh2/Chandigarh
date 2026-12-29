@@ -49,6 +49,8 @@ class FakeMeta:
             assert int(headers["file_size"]) == len(body) and headers["Authorization"].startswith("OAuth ")
             self.uploads[path.rsplit("/", 1)[-1]] = len(body)
             return {"success": True}, 200
+        if path == "me/accounts":
+            return {"data": [{"id": "OTHER", "name": "Some Other Page"}, {"id": "PAGE", "name": self.name, "instagram_business_account": {"id": "IG"}}]}, 200
         if path == "PAGE":
             return {"name": self.name, "access_token": "page-token", "instagram_business_account": {"id": "IG"}}, 200
         if path == "IG":

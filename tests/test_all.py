@@ -259,6 +259,14 @@ def test_refuses_the_wrong_account(ready):
     assert "refusing to post" in str(go(meta)["raised"]) and fake.ig == []
 
 
+def test_token_alone_finds_only_our_accounts():
+    fake = FakeMeta()
+    m = Meta("tok", graph=fake.url, rupload=fake.url)
+    assert m.missing() == [] and (m.page_id, m.ig_id) == ("PAGE", "IG")
+    fake.name = "Someone Else"
+    assert Meta("tok", graph=fake.url, rupload=fake.url).missing() == ["FB_PAGE_ID", "IG_USER_ID"]
+
+
 def test_missing_secrets_skip_cleanly(ready):
     approve()
     r = go(Meta())
