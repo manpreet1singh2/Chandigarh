@@ -1,11 +1,11 @@
 # Update24 Chandigarh
 
-Finds what is happening in Chandigarh, Mohali and Panchkula, checks it, makes a Hinglish stickman reel with voice and captions, then posts to Instagram and Facebook.
+Every day it finds a fresh local topic people in Chandigarh, Mohali and Panchkula care about, writes a useful Hinglish story from the source article, checks it, makes a stickman reel with voice and captions, then posts it as a Reel and a Story on Instagram and Facebook.
 
 ## Everyday use
 1. A new reel arrives as a GitHub **issue** with the video, caption, script and sources.
 2. If it passed every check, it posts by itself in the next free slot. Add the label **rejected** before then to stop it.
-3. Reels about safety, politics, health, law, paid work or city updates wait until you add the label **approved**. Only the repository owner's labels count.
+3. Reels about safety, politics, health, law, paid work, or a news topic that only one blog reports, wait until you add the label **approved**. Only the repository owner's labels count.
 4. After posting, the issue gets the live links.
 
 **Approve everything yourself:** set `mode: approval` in `config/settings.yml`.
@@ -16,8 +16,8 @@ Finds what is happening in Chandigarh, Mohali and Panchkula, checks it, makes a 
 | Workflow | Time | Does |
 |---|---|---|
 | Daily discovery | 6:47 AM | Reads feeds, event listings and official pages |
-| Daily content production | 8:37 AM | Writes, renders and checks one reel, opens an issue |
-| Publishing | 12:33, 6:33, 8:33 PM | Posts reels that are due, at most one a day |
+| Daily content production | 8:37 AM | Picks today's best topic, writes, renders and checks one reel, opens an issue |
+| Publishing | 12:33, 6:33, 8:33 PM | Posts the reel and Story that are due, at most one a day |
 | Analytics report | 10:53 PM | Updates `data/report.md`, sorts comments |
 | Weekly maintenance | Monday 10:11 AM | Checks the token, sources, failures and old queue items |
 
