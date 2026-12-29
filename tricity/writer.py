@@ -40,7 +40,7 @@ def _place_sources(ps, status):
 
 
 def _tags(*extra):
-    return ["#Chandigarh", "#Tricity", *extra, "#TricityChandigarhGuide"]
+    return ["#Chandigarh", "#Tricity", *extra, "#Update24Chandigarh"]
 
 
 # ---------------------------------------------------------------- built-in writers
@@ -107,7 +107,7 @@ def event(e):
 
 
 # ---------------------------------------------------------------- language model (optional)
-PROMPT = """You write short vertical-video scripts for Tricity Chandigarh Guide, a local guide to Chandigarh, Mohali and Panchkula.
+PROMPT = """You write short vertical-video scripts for Update24 Chandigarh, a local guide to Chandigarh, Mohali and Panchkula.
 Voice: a knowledgeable local friend. Natural Hinglish. No hype, no filler, no emojis, no greeting, never claim you visited.
 Rewrite the script below with a fresher hook and livelier lines. Keep every fact exactly the same. Add no fact, number, rating or opinion about quality that is not in FACTS.
 Return JSON only: {"cover_title": str (max 32 chars), "caption": str, "lines": [{"say": Devanagari narration, "text": the same words in Roman Hinglish, "head": max 26 chars, "art": one of ART, "action": one of ACTIONS, "chip": max 22 chars or null}]}

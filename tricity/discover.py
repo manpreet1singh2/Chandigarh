@@ -29,7 +29,7 @@ def allowed(url):
             else:
                 rp.disallow_all = True
         _robots[p.netloc] = rp
-    return _robots[p.netloc].can_fetch("TricityChandigarhGuide", url)
+    return _robots[p.netloc].can_fetch("Update24Chandigarh", url)
 
 
 def fetch(url):

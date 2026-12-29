@@ -22,7 +22,7 @@ def _tag(pen, script):
     w = f.measureText(label) + 56
     pen.rect(SAFE_X, SAFE_TOP, w, 56, 28, 0, fillc=col)
     pen.text(label, SAFE_X + 28, SAFE_TOP + 39, 30, d.INK if dark else d.WHITE, "SemiBold", "left")
-    pen.text("Tricity Chandigarh Guide", W - SAFE_X, SAFE_TOP + 40, 32, d.INK, "Bold", "right")
+    pen.text("Update24 Chandigarh", W - SAFE_X, SAFE_TOP + 40, 32, d.INK, "Bold", "right")
 
 
 def _headline(pen, text, t, y=380, size=100):
@@ -127,7 +127,7 @@ def outro(pen, script, t):
         pen.c.translate(W / 2 - 300, 480)
         d.mark(pen, 600)
         pen.c.restore()
-    pen.text("Tricity Chandigarh Guide", W / 2, 1190, 68)
+    pen.text("Update24 Chandigarh", W / 2, 1190, 86)
     pen.text("Kahan jaana hai, yahan dekho.", W / 2, 1270, 48, d.GREY, "SemiBold")
 
 
@@ -156,7 +156,7 @@ def cover(script, path):
         c.restore()
         pen.poly([(0, 1564), (W, 1564)], 7)
         d.host(pen, 215, 1560, 1.1, "wave", 1, "happy", 1.12)
-        pen.text("Tricity Chandigarh Guide", W / 2, 1690, 52)
+        pen.text("Update24 Chandigarh", W / 2, 1690, 52)
     _jpeg(s, path)
 
 
@@ -196,7 +196,7 @@ def carousel(script, folder):
                     pen.text(ln, 80, 260 + i * size * 1.08, size, fg, align="left")
                 pen.rect(0, 1130, 1080, 300, 0, 0, fillc=d.PAPER)
                 d.host(pen, 860, 1130, 1.1, "wave", -1, "happy", .92)
-                pen.text("Tricity Chandigarh Guide", 80, 1255, 48, align="left")
+                pen.text("Update24 Chandigarh", 80, 1255, 48, align="left")
             elif kind == "fact":
                 size, lines = d.fit(line["head"], 92, 920, 2)
                 for i, ln in enumerate(lines):

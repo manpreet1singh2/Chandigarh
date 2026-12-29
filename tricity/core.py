@@ -59,7 +59,7 @@ class HttpError(RuntimeError):
         self.status, self.body = status, body or {}
 
 
-UA = {"User-Agent": "TricityChandigarhGuide/1.0 (+https://github.com/manpreet1singh2/Chandigarh)"}
+UA = {"User-Agent": "Update24Chandigarh/1.0 (+https://github.com/manpreet1singh2/Chandigarh)"}
 
 
 def http(method, url, retries=3, backoff=1.5, timeout=60, ok_json=True, **kw):

@@ -1,1 +1,1 @@
-"""Tricity Chandigarh Guide: local discovery content pipeline."""
+"""Update24 Chandigarh: local discovery content pipeline."""
