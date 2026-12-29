@@ -10,9 +10,16 @@ event_pages:
   - {name: AllEvents, url: "https://allevents.in/chandigarh/all"}
   - {name: CHD Life, url: "https://chdlife.com/events-in-chandigarh/"}
 pillar_keywords:
-  updates: [traffic, road closure, diversion, water supply, power cut, metro, bus, parking, municipal, advisory, flyover]
+  updates: [challan, rule, fine, fee, tax, bill, pass, app, helpline, holiday, school, admission, exam, jobs, recruitment, rent, housing, flat, plot, train, flight, airport, fog, cold, rain, weather, electricity, price, toll, metro, cycle, garbage, dog, stray, noise, licence, registration, traffic, road closure, diversion, water supply, power cut, bus, parking, municipal, advisory, flyover]
   happening: [concert, festival, exhibition, live music, dj, mela, carnival, theatre, comedy, workshop, fair]
   discoveries: [new cafe, new restaurant, newly opened, inaugurated, opens in, launch]
   where_to_go: [cafe, restaurant, garden, lake, museum, trek, park, market]
   weekend: [weekend, getaway, day trip]
   budget: [budget, free entry, affordable, luxury, premium]
+# What makes a topic worth a daily story: does it change someone's money, time, rules or plans?
+story_topics:
+  money:   {points: 3, words: [challan, fine, fee, tax, bill, price, rate, free, toll, rent, subsidy, charge, cost, "₹", rs]}
+  rules:   {points: 3, words: [rule, pass, invalid, mandatory, ban, licence, registration, deadline, last date, notice, helmet, red-light]}
+  daily:   {points: 2, words: [traffic, parking, bus, road, water, power, electricity, garbage, app, light, school, holiday, fog, cold, stray, dog, noise]}
+  chances: {points: 2, words: [job, recruitment, admission, scheme, apply, draw, flat, plot, housing, train, flight, airport]}
+  outings: {points: 1, words: [festival, fair, mela, concert, trip, route, snow, opens, new]}

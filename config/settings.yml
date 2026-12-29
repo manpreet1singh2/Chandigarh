@@ -11,6 +11,14 @@ max_fact_age_days: 10
 expected_accounts:              # publishing refuses every account not listed here
   instagram: [update24chandigarh]
   facebook: ["Update24 Chandigarh"]
+stories:                        # the daily story from real local news
+  max_age_days: 4
+  shelf_life_days: 3
+  max_topics: 4                 # topics tried per day
+  attempts: 2                   # rewrites per topic
+  min_useful: 3                 # out of 5
+  max_article_chars: 5500
+  trusted_publishers: [hindustantimes.com, timesofindia.indiatimes.com, tribuneindia.com, indianexpress.com]
 monthly_budget_usd: 0           # paid language models are never called at 0
 llm:
   model: openrouter/free
@@ -22,8 +30,8 @@ voice:
 graph_version: v27.0
 banned_phrases: ["best in the world", "guaranteed", "must visit", "you won't believe", "we visited", "humne try kiya", "hum gaye the", "viral ho raha"]
 always_review:
-  safety or crime: [accident, murder, dead, killed, fire, blast, police, arrest, attack, missing]
-  politics: [election, minister, mla, bjp, congress, aap party, protest, mayor]
-  health: [hospital, disease, virus, medicine, cure, dengue]
-  legal: [court, lawsuit, fir, illegal, banned]
+  safety or crime: [accident, murder, dead, death, died, killed, fire, blast, arrested, arrest, attack, missing, rape, suicide, robbery, stabbed, shot, gang, drug, injured, crash]
+  politics: [election, minister, mla, mp, bjp, congress, aap, protest, mayor, polls, farmers, akali]
+  health: [hospital, disease, virus, medicine, cure, dengue, patient]
+  legal: [high court, supreme court, lawsuit, fir, bail, accused]
   sponsored: [sponsored, paid partnership, discount code, collab]
