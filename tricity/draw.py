@@ -442,6 +442,60 @@ def sectors(p, t):
             p.rect(x, y, 144, 144, 26, 7, fillc=cols[i])
 
 
+def phone(p, t):
+    p.rect(610, -500, 260, 500, 40, 9, fillc=INK)
+    p.rect(628, -470, 224, 430, 20, 0, fillc=SKY)
+    p.oval(740, -20, 9, width=0, fillc=GREY)
+    for i, col in enumerate((LEAF, MARIGOLD, BRICK)):
+        k = pop(t, .2 + i * .3)
+        y = -430 + i * 120
+        with p.scaled(740, y + 45, k):
+            p.rect(646, y, 188, 92, 16, 5, fillc=WHITE)
+            p.oval(680, y + 46, 18, width=0, fillc=col)
+            p.poly([(712, y + 34), (812, y + 34)], 7, GREY)
+            p.poly([(712, y + 60), (780, y + 60)], 7, GREY)
+
+
+def document(p, t):
+    with p.scaled(720, -250, pop(t, .05)):
+        p.rect(540, -490, 370, 480, 18, 8, fillc=WHITE)
+        p.rect(576, -450, 100, 110, 12, 6, fillc=SAND)
+        p.oval(626, -412, 20, width=5, fillc=WHITE)
+        p.poly([(712, -430), (866, -430)], 9, GREY)
+        p.poly([(712, -384), (826, -384)], 9, GREY)
+        for i in range(4):
+            p.poly([(580, -290 + i * 56), (580 + (280, 220, 260, 150)[i], -290 + i * 56)], 8, GREY)
+    k = pop(t, .7, .25)
+    with p.scaled(880, -90, k):
+        p.oval(880, -90, 74, width=9, color=BRICK, fillc=0x22E4432D)
+        p.poly([(846, -90), (870, -64), (918, -120)], 13, BRICK)
+
+
+def bus(p, t):
+    x = 400 + 40 * ease(t / 1.2)
+    bob = 3 * math.sin(t * 9)
+    p.rect(x, -330 + bob, 560, 270, 34, 8, fillc=LEAF)
+    for i in range(4):
+        p.rect(x + 34 + i * 108, -292 + bob, 88, 96, 12, 6, fillc=SKY)
+    p.rect(x + 470, -292 + bob, 66, 200, 10, 6, fillc=SKY)
+    p.rect(x, -160 + bob, 460, 26, 4, 0, fillc=MARIGOLD)
+    for cx in (x + 120, x + 430):
+        p.oval(cx, -44, 46, width=9, fillc=INK)
+        p.oval(cx, -44, 17, width=0, fillc=GREY)
+
+
+def weather(p, t):
+    _sun(p, 860, -440, t, 60)
+    for i, (x, y) in enumerate(((640, -360), (800, -300))):
+        dx = 24 * math.sin(t * .8 + i * 2)
+        for ox, oy, r in ((-70, 10, 48), (0, -22, 66), (72, 8, 52)):
+            p.oval(x + ox + dx, y + oy, r, width=6, fillc=WHITE)
+        p.rect(x - 112 + dx, y + 8, 228, 52, 26, 0, fillc=WHITE)
+    for i in range(3):
+        y = -170 + i * 52
+        p.curve([(430, y), (600, y - 26 + 14 * math.sin(t * 2 + i)), (790, y + 26), (1000, y)], 7, GREY)
+
+
 def mark(pen, size):
     """Sector grid with the host's face in the middle sector."""
     c = pen.c
@@ -462,4 +516,4 @@ def mark(pen, size):
 
 
 
-PROPS = {f.__name__: f for f in (lake, rock_garden, museum, garden, concert, cafe, city_map, wallet, clock, calendar, road, checklist, sectors)}
+PROPS = {f.__name__: f for f in (lake, rock_garden, museum, garden, concert, cafe, city_map, wallet, clock, calendar, road, checklist, sectors, phone, document, bus, weather)}

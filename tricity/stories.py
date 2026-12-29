@@ -1,0 +1,231 @@
+"""Daily useful story: pick a real local topic, read the article, write an original script, fact-check it.
+
+The writing model runs inside the workflow (Gemma through Ollama, no key, no cost) or through OpenRouter
+when a key is set. The model never supplies facts: every number and every name must be in the article.
+"""
+import html
+import json
+import os
+import re
+from datetime import timedelta
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
+
+from . import writer
+from .core import HttpError, config, http, iso, load, now, slug
+from .discover import fetch
+from .draw import PROPS
+
+NAMES = {"chandigarh", "mohali", "panchkula", "tricity", "punjab", "haryana", "india", "sector", "monday", "tuesday", "wednesday", "thursday", "friday",
+         "saturday", "sunday", "january", "february", "march", "april", "june", "july", "august", "september", "october", "november", "december", "update24"}
+LINE = {"type": "object", "required": ["say", "text", "head", "art", "action", "chip"], "properties": {
+    "say": {"type": "string"}, "text": {"type": "string"}, "head": {"type": "string"}, "chip": {"type": "string"},
+    "art": {"type": "string", "enum": sorted(set(PROPS) - {"calendar"})}, "action": {"type": "string", "enum": sorted(writer.ACTIONS)}}}
+SCRIPT = {"type": "object", "required": ["cover_title", "caption", "question", "lines"], "properties": {
+    "cover_title": {"type": "string"}, "caption": {"type": "string"}, "question": {"type": "string"},
+    "lines": {"type": "array", "minItems": 5, "maxItems": 7, "items": LINE}}}
+VERDICT = {"type": "object", "required": ["unsupported", "sensitive", "useful"], "properties": {
+    "unsupported": {"type": "array", "items": {"type": "string"}}, "sensitive": {"type": "boolean"}, "useful": {"type": "integer", "minimum": 1, "maximum": 5}}}
+
+WRITE = """You write 25-second video scripts for Update24 Chandigarh, a local guide for people in Chandigarh, Mohali and Panchkula.
+Turn the ARTICLE into a small, logical story about how this affects an ordinary local person, in this order:
+1 a relatable situation or question, 2 what changed or what is true, 3 the detail that matters most, 4 what to do about it, 5 a specific question that locals will disagree on or have experience with.
+Rules:
+- Use only facts in the ARTICLE. Never add a number, date, name, place, price or reason that is not there. If a detail is missing, leave it out.
+- Write in your own words. Never copy a sentence.
+- "text" is natural Roman Hinglish as spoken in Chandigarh. "say" is exactly the same sentence in Devanagari, with English words also in Devanagari.
+- Each line has 6 to 15 words. "head" has at most 24 characters. "chip" has at most 22 characters, or is empty.
+- No emojis, no hype, no greeting, no insults, no blaming a person or community. Never say we visited or tested anything.
+- The last line is the question. "caption" has 2 to 4 short Hinglish sentences with the useful details, without hashtags.
+"art" is the picture for the line. Return JSON only.
+Style example of two lines: {"say": "शाम को रॉक गार्डन का प्लान है? पहले टाइम देख लो।", "text": "Shaam ko Rock Garden ka plan hai? Pehle time dekh lo.", "head": "Ruko, time dekho", "art": "rock_garden", "action": "shrug", "chip": ""}, {"say": "सर्दियों में गार्डन शाम 6 बजे बंद हो जाता है।", "text": "Sardiyon mein garden shaam 6 baje band ho jaata hai.", "head": "6 PM par band", "art": "clock", "action": "point", "chip": "9 AM to 6 PM"}"""
+CHECK = """You are a strict fact-checker. Compare the SCRIPT with the ARTICLE. In "unsupported" list each claim in the SCRIPT that the ARTICLE does not state or that changes its meaning. Questions and general advice such as "check before you go" are not claims.
+"sensitive" is true if the topic is crime, death, injury, politics, religion, health, a court case, or accuses a named person. "useful" is 1 to 5: how much this helps an ordinary resident this week. Return JSON only."""
+
+
+class NoModel(RuntimeError):
+    pass
+
+
+def available():
+    return bool(os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OLLAMA_MODEL"))
+
+
+def ask(system, user, schema, run, temperature=0.4):
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if key:
+        model = os.environ.get("OPENROUTER_MODEL") or config("settings")["llm"]["model"]
+        if model.endswith((":free", "/free")) or writer.budget_left() > 0:
+            try:
+                r = http("POST", "https://openrouter.ai/api/v1/chat/completions", retries=2, timeout=180, headers={"Authorization": f"Bearer {key}"},
+                         json={"model": model, "messages": msgs, "temperature": temperature, "usage": {"include": True}})
+                run.r["cost_usd"] += float((r.get("usage") or {}).get("cost") or 0)
+                return json.loads(re.search(r"\{.*\}", r["choices"][0]["message"]["content"], re.S).group())
+            except (HttpError, KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
+                run.note(f"OpenRouter did not give a usable answer, trying the local model ({type(e).__name__})")
+    model = os.environ.get("OLLAMA_MODEL")
+    if not model:
+        raise NoModel("no writing model is available")
+    r = http("POST", os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", retries=1, timeout=2400,
+             json={"model": model, "messages": msgs, "format": schema, "stream": False, "think": False, "options": {"temperature": temperature, "num_ctx": 8192, "num_predict": 2500}})
+    return json.loads(r["message"]["content"])
+
+
+# ---------------------------------------------------------------- choosing the topic
+def fresh(lead, days):
+    try:
+        return parsedate_to_datetime(lead["source_published"]) > now() - timedelta(days=days)
+    except (TypeError, ValueError, KeyError):
+        return False
+
+
+def score(lead):
+    """Topics that change someone's day or wallet come first."""
+    cfg, t = config("sources"), lead["title"].lower()
+    return sum(pts for words, pts in ((g["words"], g["points"]) for g in cfg["story_topics"].values()) if any(re.search(rf"\b{re.escape(w)}", t) for w in words))
+
+
+def ranked(leads):
+    cfg = config("settings")["stories"]
+    done = [set(slug(h.get("title", "")).split("-")) for h in load("history.json", [])[-40:]]
+    ids = {h["id"] for h in load("history.json", [])} | {i for i in load("story-rejects.json", [])}
+    out = []
+    for x in leads:
+        words = {w for w in slug(x["title"]).split("-") if len(w) > 3}
+        repeat = any(len(words & d) >= 4 for d in done)
+        if f"story-{x['id']}" in ids or repeat or not fresh(x, cfg["max_age_days"]) or blocked(x["title"]):
+            continue
+        out.append((score(x), x))
+    return [x for s, x in sorted(out, key=lambda p: -p[0]) if s > 0]
+
+
+def blocked(text):
+    return [k for k, ws in config("settings")["always_review"].items() if any(re.search(rf"\b{re.escape(w)}s?\b", text.lower()) for w in ws)]
+
+
+def article(url):
+    page = re.sub(r"<(script|style|nav|footer|aside|form)\b.*?</\1>", " ", fetch(url), flags=re.S | re.I)
+    paras = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip() for p in re.findall(r"<(?:p|li|h2|h3|td)\b[^>]*>(.*?)</(?:p|li|h2|h3|td)>", page, re.S | re.I)]
+    out, size = [], 0
+    for p in dict.fromkeys(paras):
+        if len(p) > 25 and size < config("settings")["stories"]["max_article_chars"]:
+            out.append(p)
+            size += len(p)
+    return "\n".join(out)
+
+
+def second_source(lead, others):
+    """Another publisher reporting the same thing, from our own feeds."""
+    words = {w for w in slug(lead["title"]).split("-") if len(w) > 3}
+    for o in others:
+        if urlparse(o["source_url"]).netloc != urlparse(lead["source_url"]).netloc and len(words & set(slug(o["title"]).split("-"))) >= 3:
+            return o
+    return None
+
+
+# ---------------------------------------------------------------- checking the script
+def strangers(s, source):
+    """Capitalised names in the script that the article never mentions."""
+    src, bad = source.lower(), set()
+    for text in [x["text"] for x in s["lines"]] + [s["caption"]]:
+        for sentence in re.split(r"[.?!:\n]+\s*", text):
+            for w in re.findall(r"\b[A-Z][a-zA-Z]{3,}\b", sentence)[0 if sentence[:1].islower() else 1:]:
+                if w.lower() not in NAMES and w.lower().rstrip("s") not in src:
+                    bad.add(w)
+    return sorted(bad)
+
+
+def copied(s, source, n=8):
+    words = lambda t: re.findall(r"[a-z0-9]+", t.lower())
+    src = " ".join(words(source))
+    mine = words(" ".join([x["text"] for x in s["lines"]] + [s["caption"]]))
+    return any(" ".join(mine[i:i + n]) in src for i in range(len(mine) - n + 1))
+
+
+def problems(s, source):
+    bad = writer.check(s)
+    names = strangers(s, source)
+    if names:
+        bad.append(f"names that are not in the article: {names}")
+    if copied(s, source):
+        bad.append("copies the article's wording")
+    if "?" not in s["lines"][-1]["text"]:
+        bad.append("the last line does not ask the viewer anything")
+    if len(s["cover_title"]) > 40 or any(len(x["head"]) > 30 or len(x.get("chip") or "") > 26 for x in s["lines"]):
+        bad.append("on-screen text is too long")
+    if any(re.search(r"[A-Za-z]{3,}", x["say"]) for x in s["lines"]):
+        bad.append("narration must be fully in Devanagari")
+    return bad
+
+
+def draft(lead, others, run):
+    """Return a checked script, or None with the reason noted."""
+    cfg = config("settings")["stories"]
+    host = urlparse(lead["source_url"]).netloc.removeprefix("www.")
+    other = second_source(lead, others)
+    trusted = host in cfg["trusted_publishers"] or host.endswith((".gov.in", ".nic.in"))
+    try:
+        source = f"{lead['title']}\n{article(lead['source_url'])}"
+    except HttpError as e:
+        run.note(f"cannot read {host}: {e}")
+        return None
+    if len(source) < 500:
+        run.note(f"too little text to be sure of the facts: {lead['title']}")
+        return None
+    pillar = lead["category"] if lead["category"] in config("pillars")["pillars"] else "updates"
+    feedback = ""
+    for attempt in range(cfg["attempts"]):
+        try:
+            got = ask(WRITE, f"ARTICLE from {lead['source']}:\n{source}{feedback}", SCRIPT, run, .4 + .15 * attempt)
+            lines = [{**{k: str(v).strip() for k, v in x.items()}, "mood": "wow" if i == 0 else "happy"} for i, x in enumerate(got["lines"])]
+            for x in lines:
+                if not x.get("chip"):
+                    x.pop("chip", None)
+            credit = f"Source: {lead['source']}" + (f", {other['source']}" if other else "")
+            srcs = [{"label": o["source"], "url": o["source_url"], "checked_at": iso()} for o in (lead, other) if o]
+            s = {"id": f"story-{lead['id']}", "pillar": pillar, "kind": "story", "title": lead["title"], "cover_title": str(got["cover_title"]).strip(), "lines": lines,
+                 "caption": f"{str(got['caption']).strip()}\n\n{str(got['question']).strip()}\n\n{credit}\nRoz ek kaam ki baat, follow @{config('settings')['expected_accounts']['instagram'][0]}",
+                 "hashtags": writer._tags("#ChandigarhNews" if pillar == "updates" else "#ChandigarhDiaries", "#" + re.sub(r"\W", "", lead["location"]))}
+            s = writer._finish(s, [source, credit, "24"], srcs, iso(now() + timedelta(days=cfg["shelf_life_days"])))
+            bad = problems(s, f"{source}\n{credit}")
+            if not bad:
+                v = ask(CHECK, f"ARTICLE:\n{source}\n\nSCRIPT:\n" + "\n".join(x["text"] for x in lines) + "\n" + str(got["caption"]), VERDICT, run, 0)
+                bad = [f"not in the article: {c}" for c in v["unsupported"]]
+                if not bad:
+                    review = [] if trusted or other else [f"only {lead['source']} reports this"]
+                    review += ["the fact-checker marked this as sensitive"] if v["sensitive"] else []
+                    review += [f"sensitive topic: {k}" for k in blocked(source[:1500])]
+                    if v["useful"] < cfg["min_useful"]:
+                        run.note(f"not useful enough ({v['useful']}/5): {lead['title']}")
+                        return None
+                    s["needs_review"] = review
+                    return s
+        except NoModel:
+            raise
+        except (HttpError, KeyError, TypeError, ValueError, IndexError) as e:
+            bad = [f"unusable answer ({type(e).__name__})"]
+        run.note(f"draft {attempt + 1} of '{lead['title'][:60]}' rejected: {'; '.join(bad)[:300]}")
+        feedback = "\n\nYour last draft was rejected for: " + "; ".join(bad)[:600] + ". Fix this."
+    return None
+
+
+def daily(run):
+    """Scripts for today: stops at the first one that may go out by itself."""
+    leads = load("discoveries.json", [])
+    picks, pool = [], ranked(leads)
+    run.note(f"{len(pool)} fresh topics worth a story")
+    for lead in pool[: config("settings")["stories"]["max_topics"]]:
+        s = draft(lead, leads, run)
+        if s:
+            picks.append(s)
+            if not writer.sensitive(s):
+                break
+        else:
+            save_reject(f"story-{lead['id']}")
+    return picks
+
+
+def save_reject(sid):
+    from .core import save
+    save("story-rejects.json", (load("story-rejects.json", []) + [sid])[-300:])

@@ -132,13 +132,16 @@ class Meta:
             return done
         return self.call("GET", mid, fields="id,permalink")
 
-    def ig_images(self, urls, caption=None, story=False):
-        """A story image, or a carousel of public JPEG URLs."""
-        if story:
-            cid = self.call("POST", f"{self.ig_id}/media", media_type="STORIES", image_url=urls[0])["id"]
-        else:
-            kids = [self.call("POST", f"{self.ig_id}/media", image_url=u, is_carousel_item="true")["id"] for u in urls[:10]]
-            cid = self.call("POST", f"{self.ig_id}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
+    def ig_story(self, path):
+        cid = self.call("POST", f"{self.ig_id}/media", media_type="STORIES", upload_type="resumable")["id"]
+        self._upload(f"{self.rupload}/ig-api-upload/{self.v}/{cid}", path, self.token)
+        self._poll(cid, "status_code,status", lambda r: r.get("status_code") == "FINISHED", lambda r: r.get("status_code") in ("ERROR", "EXPIRED"))
+        return self.call("POST", f"{self.ig_id}/media_publish", retries=0, creation_id=cid)["id"]
+
+    def ig_images(self, urls, caption=None):
+        """A carousel of public JPEG URLs."""
+        kids = [self.call("POST", f"{self.ig_id}/media", image_url=u, is_carousel_item="true")["id"] for u in urls[:10]]
+        cid = self.call("POST", f"{self.ig_id}/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
         self._poll(cid, "status_code", lambda r: r.get("status_code") == "FINISHED", lambda r: r.get("status_code") in ("ERROR", "EXPIRED"))
         return self.call("POST", f"{self.ig_id}/media_publish", retries=0, creation_id=cid)
 
@@ -169,6 +172,13 @@ class Meta:
                    lambda r: (r.get("status") or {}).get("video_status") == "error")
         link = self.call("GET", vid, token=tok, fields="permalink_url").get("permalink_url", "")
         return {"id": vid, "permalink": f"https://www.facebook.com{link}" if link.startswith("/") else link}
+
+    def fb_story(self, path):
+        tok = self.page_token()
+        vid = self.call("POST", f"{self.page_id}/video_stories", token=tok, upload_phase="start")["video_id"]
+        self._upload(f"{self.rupload}/video-upload/{self.v}/{vid}", path, tok)
+        r = self.call("POST", f"{self.page_id}/video_stories", retries=0, token=tok, upload_phase="finish", video_id=vid)
+        return r.get("post_id") or vid
 
     # -------------------------------------------------------- numbers and comments
     def ig_metrics(self, mid):

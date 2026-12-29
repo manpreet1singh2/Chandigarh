@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from hashlib import sha1
 from pathlib import Path
 
-from . import quality, render, voice, writer
+from . import quality, render, stories, voice, writer
 from .core import DATA, IST, OUT, config, iso, load, now, parse_dt, redact, save
 from .meta import Meta, TokenExpired
 
@@ -91,11 +91,19 @@ def issue_body(item):
 
 
 def produce(run, count=1):
+    picks = []
+    if stories.available():
+        try:
+            picks = stories.daily(run)
+        except Exception as e:
+            run.error(f"story writer: {type(e).__name__}: {e}")
+        if any(not writer.sensitive(s) for s in picks):
+            count = 0
     waiting = sum(i["status"] in OPEN for i in items())
     count = min(count, config("settings")["queue_target"] - waiting)
-    if count <= 0:
+    if count <= 0 and not picks:
         return run.skip(f"{waiting} reels are already waiting; approve or reject some first")
-    picks = writer.choose(run, count)
+    picks += writer.choose(run, count) if count > 0 else []
     if not picks:
         return run.skip("no verified idea is left that has not been used; add places to config/places.yml or an OPENROUTER_API_KEY")
     for s in picks:
@@ -129,12 +137,29 @@ def produce(run, count=1):
 
 # ---------------------------------------------------------------- approve
 def schedule(item, start=None):
-    """Next free day, rotating through the test windows so they can be compared fairly."""
+    """Next free day, rotating through the test windows so they can be compared fairly.
+    A news story goes out in the very next window; an evergreen reel in its place moves back."""
     cfg, start = config("settings"), start or now()
     others = [i for i in items() if i["id"] != item["id"] and i.get("scheduled_at")]
     per_day = Counter(i["scheduled_at"][:10] for i in others if i["status"] in (*OPEN, "published"))
     h, m = map(int, cfg["slots"][len(others) % len(cfg["slots"])].split(":"))
     day = start.date()
+    if item["script"].get("kind") == "story":
+        for n in range(2):
+            for slot in cfg["slots"]:
+                hh, mm = map(int, slot.split(":"))
+                at = datetime(day.year, day.month, day.day, hh, mm, tzinfo=IST) + timedelta(days=n)
+                same_day = [i for i in others if i["scheduled_at"][:10] == at.date().isoformat() and i["status"] in (*OPEN, "published")]
+                if at <= start or any(i["status"] != "approved" or i["script"].get("kind") == "story" for i in same_day):
+                    continue
+                item.update(status="approved", approved_at=iso(), scheduled_at=iso(at))
+                put(item)
+                for i in same_day:
+                    i["scheduled_at"] = None
+                    put(i)
+                    schedule(i, datetime(at.year, at.month, at.day, 23, 59, tzinfo=IST))
+                    put(i)
+                return
     while True:
         at = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
         if at > start and per_day[day.isoformat()] < cfg["max_posts_per_day"]:
@@ -187,18 +212,48 @@ def due(at=None, force=False):
     return sorted(ready, key=lambda i: (i["status"] != "publishing", i["scheduled_at"]))
 
 
+def post_stories(run, meta, item, video):
+    """Put the reel on both Stories as well. Each platform is tried again on the next run until it works."""
+    for name, send in (("instagram", meta.ig_story), ("facebook", meta.fb_story)):
+        st = item["platforms"][name]
+        if st.get("story") or st.get("story_tries", 0) >= 3:
+            continue
+        st["story_tries"] = st.get("story_tries", 0) + 1
+        put(item)
+        try:
+            st["story"] = send(video)
+            run.note(f"{name} story posted")
+        except Exception as e:
+            run.error(f"{name} story: {e}")
+        put(item)
+
+
+def fetch_video(item, folder):
+    video = folder / item["media"]["video"]
+    if not video.exists():
+        folder.mkdir(parents=True, exist_ok=True)
+        gh("release", "download", "reels", "--pattern", item["media"]["video"], "--dir", str(folder), "--clobber")
+    return video
+
+
 def publish(run, force=False, meta=None, media_dir=None, dry=False):
     cfg = config("settings")
     if not cfg["publishing_enabled"]:
         return run.skip("publishing_enabled is false in config/settings.yml")
-    ready = due(force=force)
-    if not ready:
+    ready, recent = due(force=force), iso(now() - timedelta(hours=20))
+    no_story = [i for i in items() if cfg.get("post_story") and i["status"] == "published" and i["published_at"] > recent
+                and any(not p.get("story") and p.get("story_tries", 0) < 3 for p in i["platforms"].values())]
+    if not ready and not no_story:
         return run.skip("nothing is approved and due")
     meta = meta or Meta()
     if meta.missing():
         return run.skip(f"{len(ready)} reel(s) ready, but these secrets are not set: {', '.join(meta.missing())}")
     page, user = meta.check_accounts()
     run.note(f"connected to {page} and @{user}")
+    folder = Path(media_dir or OUT)
+    for item in [] if dry else no_story:
+        post_stories(run, meta, item, fetch_video(item, folder))
+        run.r["processed"] += 1
     today = now().date().isoformat()
     done_today = sum(1 for i in items() if (i.get("published_at") or "")[:10] == today)
     for item in ready[: max(0, cfg["max_posts_per_day"] - done_today) or (1 if force else 0)]:
@@ -211,11 +266,7 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
             if item["issue"]:
                 gh("issue", "comment", str(item["issue"]), "--body", "Held back: " + "; ".join(problems) + ". Fix the facts, then remove and re-add the **approved** label.", check=False)
             continue
-        folder = Path(media_dir or OUT)
-        video = folder / item["media"]["video"]
-        if not video.exists():
-            folder.mkdir(parents=True, exist_ok=True)
-            gh("release", "download", "reels", "--pattern", item["media"]["video"], "--dir", str(folder), "--clobber")
+        video = fetch_video(item, folder)
         if quality.sha(video) != item["media"]["sha256"]:
             run.error(f"{item['id']}: the video file differs from the one that was approved")
             continue
@@ -246,12 +297,8 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
         run.r["processed"] += 1
         if all(item["platforms"].get(n, {}).get("id") for n in ("instagram", "facebook")):
             item.update(status="published", published_at=iso())
-            if REPO and cfg.get("post_story"):
-                try:
-                    meta.ig_images([asset_url(item["media"]["story"])], story=True)
-                    run.note("instagram story posted")
-                except Exception as e:
-                    run.error(f"story not posted: {e}")
+            if cfg.get("post_story"):
+                post_stories(run, meta, item, video)
             if item["issue"]:
                 links = "\n".join(f"- {n}: {v['permalink']}" for n, v in item["platforms"].items())
                 gh("issue", "comment", str(item["issue"]), "--body", f"Published.\n{links}", check=False)

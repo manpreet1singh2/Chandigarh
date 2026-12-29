@@ -197,8 +197,8 @@ def check(s, today=None):
 
 def sensitive(s):
     text = " ".join([s["title"], s["caption"], *(x["text"] for x in s["lines"])]).lower()
-    hits = [k for k, ws in config("settings")["always_review"].items() if any(re.search(rf"\b{re.escape(w)}", text) for w in ws)]
-    return hits + (["Tricity updates are always reviewed"] if s["pillar"] == "updates" else []) + list(s.get("needs_review", []))
+    hits = [k for k, ws in config("settings")["always_review"].items() if any(re.search(rf"\b{re.escape(w)}s?\b", text) for w in ws)]
+    return hits + (["city updates are reviewed in approval mode"] if s["pillar"] == "updates" and config("settings")["mode"] != "trusted" else []) + list(s.get("needs_review", []))
 
 
 # ---------------------------------------------------------------- choosing
