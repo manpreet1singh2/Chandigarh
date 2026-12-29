@@ -68,5 +68,32 @@
   ],
   "errors": [],
   "finished": "2026-12-29T15:26:06+05:30"
+ },
+ {
+  "workflow": "analytics",
+  "status": "completed",
+  "started": "2026-12-29T15:30:14+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "no platform numbers: META_ACCESS_TOKEN, FB_PAGE_ID, IG_USER_ID not set",
+   "report written: 0 reels with numbers, queue {'approved': 4, 'awaiting_approval': 2}"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T15:30:14+05:30"
+ },
+ {
+  "workflow": "community",
+  "status": "skipped",
+  "started": "2026-12-29T15:30:14+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "skipped: not set: META_ACCESS_TOKEN, FB_PAGE_ID, IG_USER_ID"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T15:30:14+05:30"
  }
 ]
