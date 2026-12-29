@@ -1,8 +1,8 @@
 {
  "id": "launch-sunday-plan",
  "ref": "TUC8989D",
- "status": "rejected",
- "created": "2026-12-29T15:17:45+05:30",
+ "status": "approved",
+ "created": "2026-12-29T15:46:56+05:30",
  "script": {
   "id": "launch-sunday-plan",
   "pillar": "weekend",
@@ -82,7 +82,7 @@
    "#Chandigarh",
    "#Tricity",
    "#ChandigarhDiaries",
-   "#TricityChandigarhGuide"
+   "#Update24Chandigarh"
   ],
   "pillar_label": "Weekend plans",
   "verified_at": "2026-12-29 14:00:00+05:30",
@@ -104,11 +104,11 @@
   ],
   "seconds": 24.6,
   "voice": "kokoro",
-  "sha256": "6845b082b7e6911393c6e497541ef93aedf05af301dcaf6ee462df545bd041d0"
+  "sha256": "46dd6cc7e84333056560445e689a2f6efd84b6b7cda4988b33d1aa2121f75c13"
  },
  "review_flags": [],
- "scheduled_at": null,
+ "scheduled_at": "2026-12-31T20:30:00+05:30",
  "platforms": {},
- "issue": 4,
- "approved_at": "2026-12-29T15:17:52+05:30"
+ "issue": 10,
+ "approved_at": "2026-12-29T15:47:03+05:30"
 }

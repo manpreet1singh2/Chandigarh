@@ -108,5 +108,34 @@
   ],
   "errors": [],
   "finished": "2026-12-29T15:31:06+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2026-12-29T15:44:57+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2026-12-29T15:44:57+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "completed",
+  "started": "2026-12-29T15:44:57+05:30",
+  "processed": 6,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "launch-100-rupaye: 23.2s reel, voice kokoro, passed every video check",
+   "launch-sukhna-subah: 23.6s reel, voice kokoro, passed every video check",
+   "launch-sonu-nigam: 20.2s reel, voice kokoro, passed every video check",
+   "launch-sunday-plan: 24.6s reel, voice kokoro, passed every video check",
+   "launch-corbusier-centre: 22.0s reel, voice kokoro, passed every video check",
+   "launch-rock-garden-timing: 20.9s reel, voice kokoro, passed every video check"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T15:48:04+05:30"
  }
 ]

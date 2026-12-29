@@ -1,8 +1,8 @@
 {
  "id": "launch-corbusier-centre",
  "ref": "TU722BDD",
- "status": "rejected",
- "created": "2026-12-29T15:18:15+05:30",
+ "status": "approved",
+ "created": "2026-12-29T15:47:24+05:30",
  "script": {
   "id": "launch-corbusier-centre",
   "pillar": "discoveries",
@@ -66,7 +66,7 @@
    "#HiddenGems",
    "#Chandigarh",
    "#Tricity",
-   "#TricityChandigarhGuide"
+   "#Update24Chandigarh"
   ],
   "pillar_label": "Local discoveries",
   "verified_at": "2026-12-29 14:00:00+05:30",
@@ -84,13 +84,13 @@
    "launch-corbusier-centre-slide3.jpg",
    "launch-corbusier-centre-slide4.jpg"
   ],
-  "seconds": 22,
+  "seconds": 22.0,
   "voice": "kokoro",
-  "sha256": "19f7e184f412f576abceb51b8ab5753d37d9354e10409ca42d7fc87923795b2f"
+  "sha256": "e13a7a913d90046d0dfcaf6d0c60e5b1f8be425d924720983ae3b702d7baabe5"
  },
  "review_flags": [],
- "scheduled_at": null,
+ "scheduled_at": "2027-01-01T12:30:00+05:30",
  "platforms": {},
- "issue": 5,
- "approved_at": "2026-12-29T15:18:26+05:30"
+ "issue": 11,
+ "approved_at": "2026-12-29T15:47:31+05:30"
 }

@@ -1,8 +1,8 @@
 {
  "id": "launch-rock-garden-timing",
  "ref": "TUE99C51",
- "status": "rejected",
- "created": "2026-12-29T15:18:47+05:30",
+ "status": "awaiting_approval",
+ "created": "2026-12-29T15:47:57+05:30",
  "script": {
   "id": "launch-rock-garden-timing",
   "pillar": "updates",
@@ -72,7 +72,7 @@
    "#Chandigarh",
    "#Tricity",
    "#ChandigarhUpdates",
-   "#TricityChandigarhGuide"
+   "#Update24Chandigarh"
   ],
   "pillar_label": "Tricity updates",
   "verified_at": "2026-12-29 14:00:00+05:30",
@@ -92,12 +92,12 @@
   ],
   "seconds": 20.9,
   "voice": "kokoro",
-  "sha256": "464b8a1216266bc5b978361376b632bb11210bc2d074e75658b36c9767bcacfd"
+  "sha256": "106d7ad856e94a61cb3a7d59c941b0fcffc79e61c0e9f286b4643756405802ea"
  },
  "review_flags": [
   "Tricity updates are always reviewed"
  ],
  "scheduled_at": null,
  "platforms": {},
- "issue": 6
+ "issue": 12
 }

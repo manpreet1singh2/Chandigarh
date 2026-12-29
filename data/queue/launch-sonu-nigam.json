@@ -1,8 +1,8 @@
 {
  "id": "launch-sonu-nigam",
  "ref": "TU8416E8",
- "status": "rejected",
- "created": "2026-12-29T15:17:10+05:30",
+ "status": "awaiting_approval",
+ "created": "2026-12-29T15:46:23+05:30",
  "script": {
   "id": "launch-sonu-nigam",
   "pillar": "happening",
@@ -81,7 +81,7 @@
    "#ChandigarhEvents",
    "#Elante",
    "#Tricity",
-   "#TricityChandigarhGuide"
+   "#Update24Chandigarh"
   ],
   "pillar_label": "What's happening",
   "verified_at": "2026-12-29 14:00:00+05:30"
@@ -100,12 +100,12 @@
   ],
   "seconds": 20.2,
   "voice": "kokoro",
-  "sha256": "b3e2e74849dc064c10e62a2a1520d27e71c39ddcab2189a4ea45cbf22e099e30"
+  "sha256": "b200160921a399b17f6eff732f76ff1c1891159b37a92850ed9b3e5a653627b1"
  },
  "review_flags": [
   "concert details can change; reopen the ticket page before approving"
  ],
  "scheduled_at": null,
  "platforms": {},
- "issue": 3
+ "issue": 9
 }

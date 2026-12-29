@@ -1,1 +1,44 @@
-[]
+[
+ {
+  "id": "launch-100-rupaye",
+  "title": "Chandigarh day plan under ₹100 entry",
+  "pillar": "budget",
+  "sha256": "c2b78f069eaa6b320321df28414bd342ab0ab36511b9778af518af7b7d7df61e",
+  "created": "2026-12-29T15:45:35+05:30"
+ },
+ {
+  "id": "launch-sukhna-subah",
+  "title": "Sukhna Lake winter morning guide",
+  "pillar": "where_to_go",
+  "sha256": "cc2f84aa63df25d18318ca4fec64b4224f1db079790ce37defc22e42c3428dd5",
+  "created": "2026-12-29T15:46:05+05:30"
+ },
+ {
+  "id": "launch-sonu-nigam",
+  "title": "Sonu Nigam The Revolution India Tour Chandigarh on 2027-02-06",
+  "pillar": "happening",
+  "sha256": "b200160921a399b17f6eff732f76ff1c1891159b37a92850ed9b3e5a653627b1",
+  "created": "2026-12-29T15:46:34+05:30"
+ },
+ {
+  "id": "launch-sunday-plan",
+  "title": "Sunday plan without a car chase",
+  "pillar": "weekend",
+  "sha256": "46dd6cc7e84333056560445e689a2f6efd84b6b7cda4988b33d1aa2121f75c13",
+  "created": "2026-12-29T15:47:05+05:30"
+ },
+ {
+  "id": "launch-corbusier-centre",
+  "title": "Le Corbusier Centre hidden gem",
+  "pillar": "discoveries",
+  "sha256": "e13a7a913d90046d0dfcaf6d0c60e5b1f8be425d924720983ae3b702d7baabe5",
+  "created": "2026-12-29T15:47:33+05:30"
+ },
+ {
+  "id": "launch-rock-garden-timing",
+  "title": "Rock Garden winter closing time",
+  "pillar": "updates",
+  "sha256": "106d7ad856e94a61cb3a7d59c941b0fcffc79e61c0e9f286b4643756405802ea",
+  "created": "2026-12-29T15:48:04+05:30"
+ }
+]

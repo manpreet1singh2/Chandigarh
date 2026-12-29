@@ -1,8 +1,8 @@
 {
  "id": "launch-sukhna-subah",
  "ref": "TU8B4A88",
- "status": "rejected",
- "created": "2026-12-29T15:16:40+05:30",
+ "status": "approved",
+ "created": "2026-12-29T15:45:56+05:30",
  "script": {
   "id": "launch-sukhna-subah",
   "pillar": "where_to_go",
@@ -70,7 +70,7 @@
    "#Chandigarh",
    "#Tricity",
    "#ChandigarhMornings",
-   "#TricityChandigarhGuide"
+   "#Update24Chandigarh"
   ],
   "pillar_label": "Where to go",
   "verified_at": "2026-12-29 14:00:00+05:30",
@@ -91,11 +91,11 @@
   ],
   "seconds": 23.6,
   "voice": "kokoro",
-  "sha256": "8c30cb9e2c943b781c1fd61fd0a6ab517b3902ef9ebadc2b150faffcf6778be0"
+  "sha256": "cc2f84aa63df25d18318ca4fec64b4224f1db079790ce37defc22e42c3428dd5"
  },
  "review_flags": [],
- "scheduled_at": null,
+ "scheduled_at": "2026-12-29T18:30:00+05:30",
  "platforms": {},
- "issue": 2,
- "approved_at": "2026-12-29T15:16:49+05:30"
+ "issue": 8,
+ "approved_at": "2026-12-29T15:46:02+05:30"
 }
