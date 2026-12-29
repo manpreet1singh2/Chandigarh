@@ -95,5 +95,18 @@
   ],
   "errors": [],
   "finished": "2026-12-29T15:30:14+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "skipped",
+  "started": "2026-12-29T15:31:06+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "skipped: 4 reel(s) ready, but these secrets are not set: META_ACCESS_TOKEN, FB_PAGE_ID, IG_USER_ID"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T15:31:06+05:30"
  }
 ]
