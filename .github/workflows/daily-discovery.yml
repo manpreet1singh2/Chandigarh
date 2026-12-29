@@ -10,5 +10,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}  # the newest state, even if this run waited in the queue
       - uses: ./.github/actions/tricity
         with: {run: python -m tricity discover}

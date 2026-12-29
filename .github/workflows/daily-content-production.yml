@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}  # the newest state, even if this run waited in the queue
       - uses: ./.github/actions/tricity
         env:
           GH_TOKEN: ${{ github.token }}
