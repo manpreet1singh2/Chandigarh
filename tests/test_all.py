@@ -17,7 +17,7 @@ def sandbox(tmp_path, monkeypatch):
         monkeypatch.setattr(m, "DATA", tmp_path / "data")
         monkeypatch.setattr(m, "OUT", tmp_path / "out", raising=False)
     monkeypatch.setattr(ops, "REPO", "")
-    for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE"):
+    for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE", "OLLAMA_MODEL"):
         monkeypatch.delenv(k, raising=False)
     return tmp_path
 
@@ -101,7 +101,8 @@ def test_no_repeat_and_updates_need_review():
     run = core.Run("t")
     core.save("history.json", [{"id": s["id"], "pillar": s["pillar"]} for s in writer.launch_scripts()[:5]])
     assert all(p["id"] not in {s["id"] for s in writer.launch_scripts()[:5]} for p in writer.choose(run, 3))
-    assert writer.sensitive(script(5))
+    s = script(2)
+    assert writer.sensitive(s)  # concert details need a person
 
 
 def test_model_draft_with_invented_price_is_rejected(monkeypatch):
@@ -210,7 +211,7 @@ def test_full_publish_then_retry_posts_once(ready):
     approve()
     assert ops.due() == []  # its slot is in the future
     r = go(meta)
-    assert (r["published"], len(fake.ig), len(fake.fb), len(fake.uploads)) == (2, 1, 1, 2)
+    assert (r["published"], len(fake.ig), len(fake.fb), len(fake.uploads)) == (2, 1, 1, 4)
     item = ops.items()[0]
     assert item["status"] == "published" and item["platforms"]["instagram"]["permalink"]
     item.update(status="publishing", platforms={}, published_at=None)  # as if the run died before saving
@@ -315,3 +316,90 @@ def test_http_gives_up_on_a_dead_host(monkeypatch):
 @pytest.mark.parametrize("text,kind", [("ticket kitne ka hai?", "price"), ("ye galat info hai", "complaint"), ("paid collab?", "collaboration"), ("earn money https://x", "spam"), ("nice", "general")])
 def test_comment_sorting(text, kind):
     assert ops.classify(text) == kind
+
+
+# ---------------------------------------------------------------- daily story
+ARTICLE = "Free parking passes invalid from 1 January\n" + "Brown passes with a silver hologram will not be accepted at MC parking lots in Chandigarh from 1 January. Holders can get a new pass from the Parking Branch in Room 14, Sector 17. " * 4
+
+
+def lead(title="Brown free parking pass invalid from 1 January", url="https://www.hindustantimes.com/a", **kw):
+    from email.utils import format_datetime
+    return {"id": core.slug(title), "title": title, "category": "updates", "location": "Chandigarh", "source": "Hindustan Times", "source_url": url,
+            "discovered_at": core.iso(), "source_published": format_datetime(core.now() - timedelta(hours=5)), **kw}
+
+
+def good_answer():
+    say = ["पार्किंग का फ़्री पास जेब में है? रुको, एक बार देख लो।", "1 जनवरी से ब्राउन पास एम सी पार्किंग में नहीं चलेगा।", "सिल्वर होलोग्राम वाला पास दिखाया तो भी फ़ायदा नहीं।", "नया पास सेक्टर 17 के रूम 14 से मिलेगा।", "तुम्हारे हिसाब से फ़्री पार्किंग पास किसे मिलना चाहिए?"]
+    txt = ["Parking ka free pass jeb mein hai? Ruko, ek baar dekh lo.", "1 January se brown pass MC parking mein nahi chalega.", "Silver hologram wala pass dikhaya toh bhi faayda nahi.", "Naya pass Sector 17 ke Room 14 se milega.", "Tumhare hisaab se free parking pass kise milna chahiye?"]
+    return {"cover_title": "Free parking pass band", "caption": "1 January se brown pass nahi chalega. Naya pass Room 14, Sector 17 se lo.", "question": "Free pass kise milna chahiye?",
+            "lines": [{"say": a, "text": b, "head": "Parking pass", "chip": "", "art": "document", "action": "talk"} for a, b in zip(say, txt)]}
+
+
+@pytest.fixture
+def newsroom(monkeypatch):
+    from tricity import stories
+    monkeypatch.setenv("OLLAMA_MODEL", "test")
+    monkeypatch.setattr(stories, "article", lambda u: ARTICLE)
+    box = {"answer": good_answer(), "verdict": {"unsupported": [], "sensitive": False, "useful": 5}}
+    monkeypatch.setattr(stories, "ask", lambda system, user, schema, run, t=0: json.loads(json.dumps(box["verdict"] if schema is stories.VERDICT else box["answer"])))
+    core.save("discoveries.json", [lead()])
+    return stories, box
+
+
+def test_story_from_a_real_topic_goes_out_by_itself(newsroom):
+    stories, _ = newsroom
+    s = stories.daily(core.Run("t"))
+    assert len(s) == 1 and writer.check(s[0]) == [] and writer.sensitive(s[0]) == []
+    assert "Source: Hindustan Times" in s[0]["caption"] and s[0]["lines"][-1]["text"].endswith("?")
+
+
+@pytest.mark.parametrize("edit", [
+    lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 ke Room 22 se milega.", say="नया पास सेक्टर 17 के रूम 22 से मिलेगा।"),
+    lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 mein Elante se milega."),
+    lambda b: b["answer"]["lines"][4].update(text="Pass jaldi badal lo bhai logon.", say="पास जल्दी बदल लो भाई लोगों।"),
+    lambda b: b["verdict"].update(unsupported=["the fee is refunded"]),
+    lambda b: b["verdict"].update(useful=1)])
+def test_story_with_an_invented_detail_is_dropped(newsroom, edit):
+    stories, box = newsroom
+    edit(box)
+    assert stories.daily(core.Run("t")) == [] and core.load("story-rejects.json")
+
+
+def test_unconfirmed_or_sensitive_stories_wait_for_a_person(newsroom):
+    stories, box = newsroom
+    core.save("discoveries.json", [lead(url="https://someblog.test/a", source="Some Blog")])
+    assert "only Some Blog reports this" in writer.sensitive(stories.daily(core.Run("t"))[0])
+    core.save("discoveries.json", [lead()])
+    box["verdict"]["sensitive"] = True
+    assert writer.sensitive(stories.daily(core.Run("t"))[0])
+
+
+def test_old_repeated_and_crime_topics_are_never_picked():
+    from tricity import stories
+    core.save("history.json", [{"id": "x", "title": "Brown free parking pass invalid from January"}])
+    leads = [lead(), lead("Two arrested for parking fee fraud"), lead("Bus fare rates change", source_published="Mon, 01 Jan 2024 10:00:00 +0530"), lead("New CTU bus pass rules announced")]
+    assert [x["title"] for x in stories.ranked(leads)] == ["New CTU bus pass rules announced"]
+
+
+def test_fresh_story_takes_the_next_slot_and_moves_the_evergreen_reel():
+    def it(n, **kw):
+        return {"id": n, "status": "awaiting_approval", "scheduled_at": None, "issue": None, "platforms": {}, "script": {"title": n, **kw}}
+    a = it("evergreen")
+    ops.schedule(a)
+    ops.put(a)
+    b = it("news", kind="story")
+    ops.schedule(b)
+    ops.put(b)
+    got = {i["id"]: i["scheduled_at"] for i in ops.items()}
+    assert got["news"] < got["evergreen"] and got["news"][:10] != got["evergreen"][:10]
+
+
+def test_stories_are_posted_and_retried_separately(ready):
+    fake, meta = ready
+    approve()
+    fake.fail["video_stories"] = [(400, {"error": {"code": 100}})]
+    go(meta)
+    p = ops.items()[0]["platforms"]
+    assert p["instagram"]["story"] and not p["facebook"].get("story") and len(fake.fb) == 1
+    go(meta)
+    assert ops.items()[0]["platforms"]["facebook"]["story"] and len(fake.fb) == 1

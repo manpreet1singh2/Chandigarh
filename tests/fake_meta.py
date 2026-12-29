@@ -64,12 +64,14 @@ class FakeMeta:
             self.captions[cid] = q.get("caption", "")
             return {"id": cid}, 200
         if path == "IG/media_publish":
-            if not any(m["id"] == f"m-{q['creation_id']}" for m in self.ig):
+            if self.captions[q["creation_id"]] and not any(m["id"] == f"m-{q['creation_id']}" for m in self.ig):
                 self.ig.append({"id": f"m-{q['creation_id']}", "caption": self.captions[q["creation_id"]], "permalink": "https://instagram.com/reel/x"})
             if self.drop_publish_reply:
                 self.drop_publish_reply = False
                 return {"error": {"code": 2, "message": "temporary"}}, 500
             return {"id": f"m-{q['creation_id']}"}, 200
+        if path == "PAGE/video_stories":
+            return ({"video_id": "vs1"} if q["upload_phase"] == "start" else {"success": True, "post_id": "ps1"}), 200
         if path == "PAGE/video_reels" and method == "GET":
             return {"data": self.fb}, 200
         if path == "PAGE/video_reels":
