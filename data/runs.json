@@ -251,5 +251,19 @@
   ],
   "errors": [],
   "finished": "2026-12-29T17:40:51+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed",
+  "started": "2026-12-29T17:46:43+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "dry run: launch-sukhna-subah is ready for both platforms"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T17:46:45+05:30"
  }
 ]
