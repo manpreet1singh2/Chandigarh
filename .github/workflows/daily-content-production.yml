@@ -23,4 +23,5 @@ jobs:
         with:
           media: "true"
           engine: ${{ inputs.engine || vars.VOICE_ENGINE || 'kokoro' }}
+          writer: gemma4:12b
           run: python -m tricity produce --count "$COUNT"
