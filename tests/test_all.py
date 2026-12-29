@@ -1,0 +1,309 @@
+import json
+import subprocess
+from datetime import timedelta
+
+import numpy as np
+import pytest
+import requests
+
+from fake_meta import FakeMeta
+from tricity import core, discover, ops, quality, render, voice, writer
+from tricity.meta import Meta, TokenExpired
+
+
+@pytest.fixture(autouse=True)
+def sandbox(tmp_path, monkeypatch):
+    for m in (core, ops):
+        monkeypatch.setattr(m, "DATA", tmp_path / "data")
+        monkeypatch.setattr(m, "OUT", tmp_path / "out", raising=False)
+    monkeypatch.setattr(ops, "REPO", "")
+    for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE"):
+        monkeypatch.delenv(k, raising=False)
+    return tmp_path
+
+
+def script(i=0):
+    return writer.launch_scripts()[i]
+
+
+def tone_video(path, seconds=10, audio=True, size="1080x1920"):
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=red:s={size}:r=30:d={seconds}"]
+    cmd += ["-f", "lavfi", "-i", f"sine=440:d={seconds}", "-af", "volume=8", "-c:a", "aac"] if audio else []
+    subprocess.run([*cmd, "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(path)], check=True)
+    return path
+
+
+# ---------------------------------------------------------------- discovery and verification
+RSS = """<rss><channel><item><title>Traffic diversion near Sector 17 Chandigarh on Sunday</title><link>https://x.test/1</link></item>
+<item><title>Cricket score from Mumbai</title><link>https://x.test/2</link></item></channel></rss>"""
+
+
+def test_feed_keeps_only_local_relevant_leads():
+    got = discover.parse_feed(RSS, {"name": "t"})
+    assert [g["category"] for g in got] == ["updates"]
+    assert got[0]["verification_status"] == "lead_only" and got[0]["confidence"] is None
+
+
+def ev(source, title="Sonu Nigam Live", date="2099-02-06", price=1399, status="EventScheduled"):
+    page = f'<script type="application/ld+json">{json.dumps({"@type": "MusicEvent", "name": title, "startDate": date + "T19:00:00+05:30", "eventStatus": "https://schema.org/" + status, "location": {"name": "Nexus Elante Mall", "address": {"addressLocality": "Chandigarh"}}, "offers": {"lowPrice": price}, "url": f"https://{source}.test/e"})}</script>'
+    return discover.parse_events(page, {"name": source, "url": f"https://{source}.test"})
+
+
+def test_two_sites_corroborate_one_does_not():
+    one = discover.merge_events(ev("a") + ev("a"))
+    two = discover.merge_events(ev("a") + ev("b", "Sonu Nigam - The Revolution India Tour"))
+    assert (one[0]["verification_status"], two[0]["verification_status"]) == ("single_source", "corroborated")
+    assert len(two) == 1 and two[0]["time"] == "19:00" and two[0]["price_from"] == 1399
+
+
+def test_conflicting_price_is_dropped_not_guessed():
+    assert discover.merge_events(ev("a") + ev("b", price=999))[0]["price_from"] is None
+
+
+def test_expired_and_cancelled_events():
+    assert discover.merge_events(ev("a", date="2020-01-01")) == []
+    assert discover.merge_events(ev("a", status="EventCancelled"))[0]["verification_status"] == "cancelled"
+
+
+def test_place_check_notices_a_changed_page(monkeypatch):
+    p = {"source": {"url": "u"}, "evidence": ["Rs. 30", "9:00 AM to 6:00 PM"]}
+    monkeypatch.setattr(discover, "fetch", lambda u: "<td>Adults – Rs. 30/-</td> 9:00 AM  to 6:00 PM")
+    assert discover.verify_place(p)[0] == "verified"
+    monkeypatch.setattr(discover, "fetch", lambda u: "Rs. 50, 9:00 AM to 6:00 PM")
+    assert discover.verify_place(p)[0] == "changed"
+
+
+# ---------------------------------------------------------------- scripts
+def test_every_launch_and_generated_script_passes():
+    status = {p["id"]: {"status": "verified", "checked_at": core.iso()} for p in core.config("places")["places"]}
+    core.save("places-status.json", status)
+    core.save("events.json", discover.merge_events(ev("a", date=(core.now() + timedelta(days=9)).date().isoformat()) + ev("b", date=(core.now() + timedelta(days=9)).date().isoformat())))
+    pool = writer.candidates()
+    stale = [s["id"] for _, s in pool if [p for p in writer.check(s) if "re-check" not in p and "passed" not in p]]
+    assert stale == [] and len(pool) > 40
+    assert {s["pillar"] for s in writer.launch_scripts()} == set(core.config("pillars")["pillars"])
+
+
+@pytest.mark.parametrize("edit,reason", [
+    (lambda s: s["lines"][1].update(chip="₹45 per person"), "numbers without a source"),
+    (lambda s: s["lines"][1].update(text="Rock"), "subtitle does not match"),
+    (lambda s: s.update(sources=[]), "no source"),
+    (lambda s: s.update(expires_at="2020-01-01T00:00:00+05:30"), "event date has passed"),
+    (lambda s: s.update(verified_at="2020-01-01T00:00:00+05:30"), "re-checking"),
+    (lambda s: s.update(caption="Call 9876543210"), "phone number")])
+def test_script_gate(edit, reason):
+    s = script()
+    edit(s)
+    assert any(reason in p for p in writer.check(s))
+
+
+def test_no_repeat_and_updates_need_review():
+    run = core.Run("t")
+    core.save("history.json", [{"id": s["id"], "pillar": s["pillar"]} for s in writer.launch_scripts()[:5]])
+    assert all(p["id"] not in {s["id"] for s in writer.launch_scripts()[:5]} for p in writer.choose(run, 3))
+    assert writer.sensitive(script(5))
+
+
+def test_model_draft_with_invented_price_is_rejected(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    bad = {k: script()[k] for k in ("cover_title", "caption", "lines")}
+    bad["lines"][1]["text"] = "Rock Garden ka ticket, ₹45."
+    monkeypatch.setattr(writer, "http", lambda *a, **k: {"choices": [{"message": {"content": json.dumps(bad)}}], "usage": {"cost": 0}})
+    run = core.Run("t")
+    assert writer.llm_polish(script(), run)["lines"][1]["text"].endswith("₹30.") and "rejected" in run.r["notes"][0]
+
+
+def test_budget_limit_blocks_paid_models(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    monkeypatch.setenv("OPENROUTER_MODEL", "vendor/paid-model")
+    monkeypatch.setattr(writer, "http", lambda *a, **k: pytest.fail("a paid model was called"))
+    run = core.Run("t")
+    writer.llm_polish(script(), run)
+    assert "budget limit" in run.r["notes"][0]
+
+
+# ---------------------------------------------------------------- media
+def test_captions_lose_nothing_and_leave_no_orphans():
+    for s in writer.launch_scripts():
+        for x in s["lines"]:
+            ph = render.phrases(x["text"])
+            assert " ".join(ph) == x["text"], ph
+            assert all(len(p) <= 40 for p in ph)
+
+
+def test_voice_falls_back_and_reports_when_all_fail(monkeypatch):
+    def broken(t, c):
+        raise RuntimeError("provider down")
+    good = lambda t, c: np.ones(voice.SR, np.float32) * .3
+    monkeypatch.setattr(voice, "ENGINES", {"voxcpm": broken, "kokoro": good})
+    cfg = {"engines": ["voxcpm", "kokoro"]}
+    assert voice.narrate(script()["lines"], cfg)[2] == "kokoro"
+    monkeypatch.setattr(voice, "ENGINES", {"voxcpm": broken, "kokoro": broken})
+    with pytest.raises(voice.VoiceUnavailable, match="provider down"):
+        voice.narrate(script()["lines"], cfg)
+
+
+def test_video_gate(sandbox):
+    s, t = script(), [(i, i + .9) for i in range(6)]
+    cues = render.caption_cues(s, t)
+    ok = tone_video(sandbox / "a.mp4")
+    assert quality.check_video(ok, s, cues, t, 10) == []
+    assert "audio is missing" in quality.check_video(tone_video(sandbox / "b.mp4", audio=False), s, cues, t, 10)
+    assert any("resolution" in b for b in quality.check_video(tone_video(sandbox / "c.mp4", size="720x1280"), s, cues, t, 10))
+    assert "subtitles do not match the script" in quality.check_video(ok, s, cues[:-1], t, 10)
+    (sandbox / "d.mp4").write_bytes(b"broken")
+    assert quality.check_video(sandbox / "d.mp4", s, cues, t, 10) == ["file is corrupt or has no video"]
+    core.save("history.json", [{"id": "z", "sha256": quality.sha(ok)}])
+    assert "identical to an earlier video" in quality.check_video(ok, s, cues, t, 10)
+
+
+def test_render_failure_is_recorded_not_queued(monkeypatch):
+    monkeypatch.setattr(ops, "make", lambda *a: (_ for _ in ()).throw(RuntimeError("ffmpeg failed")))
+    with core.Run("produce") as run:
+        ops.produce(run)
+    assert run.r["status"] == "failed" and ops.items() == [] and core.load("runs.json")[-1]["errors"]
+
+
+# ---------------------------------------------------------------- publishing, against the fake server
+@pytest.fixture
+def ready(sandbox):
+    fake = FakeMeta()
+    s = script(1)
+    s["sources"][0]["checked_at"] = s["verified_at"] = core.iso()
+    (sandbox / "out").mkdir()
+    v = tone_video(sandbox / "out/x.mp4", 9)
+    item = {"id": s["id"], "ref": "TUABC123", "status": "awaiting_approval", "created": core.iso(), "script": s, "review_flags": [], "scheduled_at": None, "platforms": {}, "issue": None,
+            "media": {"video": "x.mp4", "cover": "c.jpg", "story": "s.jpg", "slides": [], "seconds": 9, "voice": "kokoro", "sha256": quality.sha(v)}}
+    ops.put(item)
+    return fake, Meta("tok", "PAGE", "IG", fake.url, fake.url, wait=0.01)
+
+
+def go(meta, **kw):
+    try:
+        with core.Run("publish") as run:
+            ops.publish(run, force=True, meta=meta, **kw)
+    except Exception as e:
+        run.r["raised"] = e
+    return run.r
+
+
+def approve():
+    with core.Run("approve") as run:
+        ops.decide(run, ops.items()[0]["id"])
+
+
+def test_nothing_goes_out_without_approval(ready):
+    fake, meta = ready
+    assert go(meta)["status"] == "skipped" and fake.calls == []
+
+
+def test_an_approved_reel_can_still_be_stopped(ready):
+    fake, meta = ready
+    approve()
+    with core.Run("reject") as run:
+        ops.decide(run, ops.items()[0]["id"], approve=False)
+    assert ops.items()[0]["status"] == "rejected" and go(meta)["status"] == "skipped" and fake.ig == []
+
+
+def test_full_publish_then_retry_posts_once(ready):
+    fake, meta = ready
+    approve()
+    assert ops.due() == []  # its slot is in the future
+    r = go(meta)
+    assert (r["published"], len(fake.ig), len(fake.fb), len(fake.uploads)) == (2, 1, 1, 2)
+    item = ops.items()[0]
+    assert item["status"] == "published" and item["platforms"]["instagram"]["permalink"]
+    item.update(status="publishing", platforms={}, published_at=None)  # as if the run died before saving
+    ops.put(item)
+    go(meta)
+    assert (len(fake.ig), len(fake.fb)) == (1, 1) and ops.items()[0]["status"] == "published"
+
+
+def test_lost_reply_does_not_double_post(ready):
+    fake, meta = ready
+    approve()
+    fake.drop_publish_reply = True
+    assert go(meta)["published"] == 2 and len(fake.ig) == 1
+
+
+@pytest.mark.parametrize("frag,ok", [("IG/media_publish", "facebook"), ("PAGE/video_reels", "instagram")])
+def test_one_platform_failing_is_reported_and_resumed(ready, frag, ok):
+    fake, meta = ready
+    approve()
+    fake.fail[frag] = [(400, {"error": {"code": 100, "message": "bad"}})]
+    r = go(meta)
+    item = ops.items()[0]
+    assert r["status"] == "completed_with_errors" and r["published"] == 1 and item["status"] == "publishing" and item["platforms"][ok]["id"]
+    assert go(meta)["published"] == 1 and (len(fake.ig), len(fake.fb)) == (1, 1)
+
+
+def test_expired_token_stops_with_a_clear_message(ready):
+    fake, meta = ready
+    approve()
+    fake.expired = True
+    r = go(meta)
+    assert isinstance(r["raised"], TokenExpired) and r["status"] == "failed" and fake.ig == []
+
+
+def test_rate_limit_and_outage_are_retried(ready):
+    fake, meta = ready
+    approve()
+    fake.fail["PAGE"] = [(429, {}), (503, {})]
+    assert go(meta)["published"] == 2
+
+
+def test_refuses_the_wrong_account(ready):
+    fake, meta = ready
+    approve()
+    fake.user = "someone_personal"
+    assert "refusing to post" in str(go(meta)["raised"]) and fake.ig == []
+
+
+def test_missing_secrets_skip_cleanly(ready):
+    approve()
+    r = go(Meta())
+    assert r["status"] == "skipped" and "META_ACCESS_TOKEN" in r["notes"][-1]
+
+
+def test_changed_file_or_stale_facts_are_held(ready, sandbox):
+    fake, meta = ready
+    approve()
+    item = ops.items()[0]
+    item["script"]["sources"][0]["checked_at"] = "2020-01-01T00:00:00+05:30"
+    ops.put(item)
+    go(meta)
+    assert ops.items()[0]["status"] == "needs_recheck" and fake.ig == []
+
+
+def test_dry_run_posts_nothing(ready):
+    fake, meta = ready
+    approve()
+    assert go(meta, dry=True)["processed"] == 1 and fake.ig == [] and fake.uploads == {}
+
+
+def test_analytics_uses_only_returned_numbers(ready):
+    fake, meta = ready
+    approve()
+    go(meta)
+    with core.Run("a") as run:
+        rows = ops.analytics(run, meta)
+    assert rows[0]["views"] == 10 and "Not enough posts" in (core.DATA / "report.md").read_text()
+
+
+# ---------------------------------------------------------------- safety
+def test_secrets_never_reach_logs():
+    assert "EAAB" not in core.redact("token EAABsbCS1234567890 failed") and "abc" not in core.redact("?access_token=abc&x=1")
+
+
+def test_http_gives_up_on_a_dead_host(monkeypatch):
+    monkeypatch.setattr(core.time, "sleep", lambda s: None)
+    def down(*a, **k):
+        raise requests.ConnectionError()
+    monkeypatch.setattr(core.requests, "request", down)
+    with pytest.raises(core.HttpError):
+        core.http("GET", "https://x.test")
+
+
+@pytest.mark.parametrize("text,kind", [("ticket kitne ka hai?", "price"), ("ye galat info hai", "complaint"), ("paid collab?", "collaboration"), ("earn money https://x", "spam"), ("nice", "general")])
+def test_comment_sorting(text, kind):
+    assert ops.classify(text) == kind
