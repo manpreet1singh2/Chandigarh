@@ -1,7 +1,7 @@
 {
  "id": "launch-sunday-plan",
  "ref": "TUC8989D",
- "status": "approved",
+ "status": "rejected",
  "created": "2026-12-29T15:17:45+05:30",
  "script": {
   "id": "launch-sunday-plan",
@@ -107,7 +107,7 @@
   "sha256": "6845b082b7e6911393c6e497541ef93aedf05af301dcaf6ee462df545bd041d0"
  },
  "review_flags": [],
- "scheduled_at": "2026-12-31T20:30:00+05:30",
+ "scheduled_at": null,
  "platforms": {},
  "issue": 4,
  "approved_at": "2026-12-29T15:17:52+05:30"

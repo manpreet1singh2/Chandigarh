@@ -1,7 +1,7 @@
 {
  "id": "launch-corbusier-centre",
  "ref": "TU722BDD",
- "status": "approved",
+ "status": "rejected",
  "created": "2026-12-29T15:18:15+05:30",
  "script": {
   "id": "launch-corbusier-centre",
@@ -84,12 +84,12 @@
    "launch-corbusier-centre-slide3.jpg",
    "launch-corbusier-centre-slide4.jpg"
   ],
-  "seconds": 22.0,
+  "seconds": 22,
   "voice": "kokoro",
   "sha256": "19f7e184f412f576abceb51b8ab5753d37d9354e10409ca42d7fc87923795b2f"
  },
  "review_flags": [],
- "scheduled_at": "2027-01-01T12:30:00+05:30",
+ "scheduled_at": null,
  "platforms": {},
  "issue": 5,
  "approved_at": "2026-12-29T15:18:26+05:30"
