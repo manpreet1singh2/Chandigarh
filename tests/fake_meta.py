@@ -9,7 +9,7 @@ class FakeMeta:
     def __init__(self):
         self.ig, self.fb, self.uploads, self.captions, self.calls = [], [], {}, {}, []
         self.fail = {}  # path fragment -> list of (status, body) to return first
-        self.expired, self.drop_publish_reply, self.name, self.user = False, False, "Tricity Chandigarh Guide", "tricitychandigarhguide"
+        self.expired, self.drop_publish_reply, self.name, self.user = False, False, "Update24 Chandigarh", "update24chandigarh"
         outer = self
 
         class H(BaseHTTPRequestHandler):
