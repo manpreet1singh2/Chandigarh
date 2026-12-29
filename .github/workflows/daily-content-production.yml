@@ -1,0 +1,25 @@
+name: Daily content production
+on:
+  schedule: [{cron: "7 3 * * *"}]    # 8:37 AM IST
+  workflow_dispatch:
+    inputs:
+      count: {description: How many reels, default: "1"}
+      engine: {description: Voice, type: choice, options: [kokoro, voxcpm], default: kokoro}
+permissions: {contents: write, issues: write}
+concurrency: {group: tricity-state}
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/tricity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          COUNT: ${{ inputs.count || '1' }}
+        with:
+          media: "true"
+          engine: ${{ inputs.engine || vars.VOICE_ENGINE || 'kokoro' }}
+          run: python -m tricity produce --count "$COUNT"

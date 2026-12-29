@@ -1,0 +1,19 @@
+name: Approval
+on:
+  issues: {types: [labeled]}
+permissions: {contents: write, issues: write}
+concurrency: {group: tricity-state}
+jobs:
+  decide:
+    # Only the repository owner's label counts.
+    if: github.event.sender.login == github.repository_owner && (github.event.label.name == 'approved' || github.event.label.name == 'rejected')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/tricity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DECISION: ${{ github.event.label.name == 'approved' && 'approve' || 'reject' }}
+          ISSUE: ${{ github.event.issue.number }}
+        with: {run: python -m tricity "$DECISION" "$ISSUE"}
