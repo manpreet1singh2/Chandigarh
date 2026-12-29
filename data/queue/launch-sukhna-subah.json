@@ -1,7 +1,7 @@
 {
  "id": "launch-sukhna-subah",
  "ref": "TU8B4A88",
- "status": "approved",
+ "status": "published",
  "created": "2026-12-29T15:45:56+05:30",
  "script": {
   "id": "launch-sukhna-subah",
@@ -20,7 +20,7 @@
    {
     "label": "Chandigarh Tourism",
     "url": "https://chandigarhtourism.gov.in/sukhna-lake",
-    "checked_at": "2026-12-29 14:00:00+05:30"
+    "checked_at": "2026-12-29T15:13:09+05:30"
    }
   ],
   "lines": [
@@ -73,7 +73,7 @@
    "#Update24Chandigarh"
   ],
   "pillar_label": "Where to go",
-  "verified_at": "2026-12-29 14:00:00+05:30",
+  "verified_at": "2026-12-29T15:13:09+05:30",
   "expires_at": null,
   "needs_review": []
  },
@@ -95,7 +95,25 @@
  },
  "review_flags": [],
  "scheduled_at": "2026-12-29T18:30:00+05:30",
- "platforms": {},
+ "platforms": {
+  "instagram": {
+   "container": "18020438828775756",
+   "id": "17967712929257783",
+   "permalink": "https://www.instagram.com/reel/DhiD2J1NRza/",
+   "published_at": "2026-12-29T17:49:02+05:30",
+   "story_tries": 1,
+   "story": "17959760631340303"
+  },
+  "facebook": {
+   "container": "1213918964703777",
+   "id": "1213918964703777",
+   "permalink": "https://www.facebook.com/reel/1213918964703777/",
+   "published_at": "2026-12-29T17:49:26+05:30",
+   "story_tries": 1,
+   "story": "1745509970535086"
+  }
+ },
  "issue": 8,
- "approved_at": "2026-12-29T15:46:02+05:30"
+ "approved_at": "2026-12-29T15:46:02+05:30",
+ "published_at": "2026-12-29T17:49:26+05:30"
 }

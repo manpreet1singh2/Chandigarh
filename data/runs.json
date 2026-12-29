@@ -265,5 +265,22 @@
   ],
   "errors": [],
   "finished": "2026-12-29T17:46:45+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed",
+  "started": "2026-12-29T17:48:23+05:30",
+  "processed": 1,
+  "published": 2,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "instagram: confirmed https://www.instagram.com/reel/DhiD2J1NRza/",
+   "facebook: confirmed https://www.facebook.com/reel/1213918964703777/",
+   "instagram story posted",
+   "facebook story posted"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T17:50:06+05:30"
  }
 ]
