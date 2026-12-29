@@ -48,5 +48,25 @@
   ],
   "errors": [],
   "finished": "2026-12-29T15:19:00+05:30"
+ },
+ {
+  "workflow": "discover",
+  "status": "completed",
+  "started": "2026-12-29T15:26:00+05:30",
+  "processed": 62,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Chandigarh Bytes: 2 relevant leads",
+   "CHD Life: 4 relevant leads",
+   "Hindustan Times Chandigarh: 2 relevant leads",
+   "Times of India Chandigarh: 0 relevant leads",
+   "AllEvents: 9 events",
+   "AllEvents: 45 events",
+   "CHD Life: 0 events",
+   "6 new leads, 45 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T15:26:06+05:30"
  }
 ]
