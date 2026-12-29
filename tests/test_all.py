@@ -341,7 +341,8 @@ def newsroom(monkeypatch):
     monkeypatch.setenv("OLLAMA_MODEL", "test")
     monkeypatch.setattr(stories, "article", lambda u: ARTICLE)
     box = {"answer": good_answer(), "verdict": {"unsupported": [], "sensitive": False, "useful": 5}}
-    monkeypatch.setattr(stories, "ask", lambda system, user, schema, run, t=0: json.loads(json.dumps(box["verdict"] if schema is stories.VERDICT else box["answer"])))
+    monkeypatch.setattr(stories, "ask", lambda system, user, schema, run, t=0: json.loads(json.dumps(
+        box["verdict"] if schema is stories.VERDICT else {"lines": [x["say"] for x in box["answer"]["lines"]]} if schema is stories.SPOKEN else box["answer"])))
     core.save("discoveries.json", [lead()])
     return stories, box
 
@@ -358,6 +359,8 @@ def test_story_from_a_real_topic_goes_out_by_itself(newsroom):
     lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 mein Elante se milega."),
     lambda b: b["answer"]["lines"][4].update(text="Pass jaldi badal lo bhai logon.", say="पास जल्दी बदल लो भाई लोगों।"),
     lambda b: b["verdict"].update(unsupported=["the fee is refunded"]),
+    lambda b: b["answer"]["lines"][1].update(say="1 January se brown pass MC parking mein nahi chalega."),
+    lambda b: b["answer"]["lines"][3].update(say="नया पास सेक्टर 17 के रूम 15 से मिलेगा।"),
     lambda b: b["verdict"].update(useful=1)])
 def test_story_with_an_invented_detail_is_dropped(newsroom, edit):
     stories, box = newsroom
@@ -372,6 +375,12 @@ def test_unconfirmed_or_sensitive_stories_wait_for_a_person(newsroom):
     core.save("discoveries.json", [lead()])
     box["verdict"]["sensitive"] = True
     assert writer.sensitive(stories.daily(core.Run("t"))[0])
+
+
+def test_only_one_story_a_day_waits_for_a_person(newsroom):
+    stories, _ = newsroom
+    core.save("discoveries.json", [lead(url=f"https://blog{i}.test/a", source=f"Blog {i}", id=f"b{i}", title=t) for i, t in enumerate(["Free parking pass rules change", "New water bill rates announced"])])
+    assert len(stories.daily(core.Run("t"))) == 1
 
 
 def test_old_repeated_and_crime_topics_are_never_picked():
