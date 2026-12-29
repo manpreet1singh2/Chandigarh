@@ -1,0 +1,7 @@
+pillars:
+  happening:   {label: What's happening}
+  where_to_go: {label: Where to go}
+  weekend:     {label: Weekend plans}
+  budget:      {label: Budget & luxury}
+  discoveries: {label: Local discoveries}
+  updates:     {label: Tricity updates}

@@ -1,0 +1,151 @@
+# Hand-written launch reels, one or more per pillar. Facts were checked on the pages listed in `sources`.
+scripts:
+  - id: launch-100-rupaye
+    pillar: budget
+    title: Chandigarh day plan under ₹100 entry
+    cover_title: ₹100 mein poora Chandigarh?
+    checked_at: 2026-12-29T14:00:00+05:30
+    facts: ["Rock Garden adult ₹30", "Government Museum ₹10", "Le Corbusier Centre adult ₹20", "Sukhna Lake free", "total ₹60", "under ₹100", "Sector 1, Sector 10, Sector 19"]
+    sources:
+      - {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism"}
+    lines:
+      - {say: "सौ रुपये में चंडीगढ़ घूमना है? रुको, हिसाब लगाते हैं।", text: "₹100 mein Chandigarh ghoomna hai? Ruko, hisaab lagaate hain.", head: "₹100 mein poora din?", art: wallet, action: shrug, mood: wow}
+      - {say: "रॉक गार्डन का टिकट, तीस रुपये।", text: "Rock Garden ka ticket, ₹30.", head: "Rock Garden", art: rock_garden, action: walk, chip: "₹30 per person"}
+      - {say: "बगल में सुखना लेक। बैठने का कोई पैसा नहीं।", text: "Bagal mein Sukhna Lake. Baithne ka koi paisa nahi.", head: "Sukhna Lake", art: lake, action: point, chip: Free entry}
+      - {say: "फिर सेक्टर दस का म्यूज़ियम, सिर्फ़ दस रुपये।", text: "Phir Sector 10 ka museum, sirf ₹10.", head: "Government Museum", art: museum, action: hold, chip: "₹10 per person"}
+      - {say: "और ले कॉर्बुज़िए सेंटर, बीस रुपये।", text: "Aur Le Corbusier Centre, ₹20.", head: "Le Corbusier Centre", art: sectors, action: think, chip: "₹20 per person"}
+      - {say: "टोटल साठ रुपये। जो बचा, उसकी चाय तुम्हारी तरफ़ से।", text: "Total ₹60. Jo bacha, uski chai tumhari taraf se.", head: "Total: ₹60", art: checklist, action: jump, chip: Sirf entry tickets}
+    caption: |-
+      ₹60 per person mein chaar jagah (adult entry):
+
+      Rock Garden, Sector 1: ₹30
+      Sukhna Lake, Sector 1: free
+      Government Museum, Sector 10: ₹10
+      Le Corbusier Centre, Sector 19: ₹20
+
+      Khana, travel aur camera ticket alag hai. Museum Monday ko band rehta hai, toh din dekh kar jaana.
+
+      Kis dost ke saath ja rahe ho?
+    hashtags: ["#Chandigarh", "#Tricity", "#BudgetTravel", "#ChandigarhDiaries", "#TricityChandigarhGuide"]
+
+  - id: launch-sukhna-subah
+    pillar: where_to_go
+    title: Sukhna Lake winter morning guide
+    cover_title: Sukhna Lake, par subah 5 baje
+    checked_at: 2026-12-29T14:00:00+05:30
+    facts: ["Sukhna Lake open 5 AM to 9 PM daily", "Sector 1", "free entry", "Garden of Silence at the end of the lake", "migratory birds in winter"]
+    sources:
+      - {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/sukhna-lake"}
+    lines:
+      - {say: "सुखना लेक शाम को सब जाते हैं। सुबह कभी देखी है?", text: "Sukhna Lake shaam ko sab jaate hain. Subah kabhi dekhi hai?", head: "Sukhna, par subah", art: lake, action: walk, mood: wow}
+      - {say: "गेट सुबह पाँच बजे खुल जाता है, और एंट्री फ़्री है।", text: "Gate subah 5 baje khul jaata hai, aur entry free hai.", head: "Subah 5 baje se", art: clock, action: point, chip: 5 AM to 9 PM}
+      - {say: "सर्दियों में यहाँ बाहर से पंछी आते हैं। कैमरा साथ रखना।", text: "Sardiyon mein yahan bahar se panchhi aate hain. Camera saath rakhna.", head: "Winter ke mehmaan", art: lake, action: think, chip: Migratory birds}
+      - {say: "लेक के आख़िर तक चलो, वहाँ गार्डन ऑफ़ साइलेंस मिलेगा।", text: "Lake ke aakhir tak chalo, wahan Garden of Silence milega.", head: "Garden of Silence", art: garden, action: walk, chip: Sector 1}
+      - {say: "कल का अलार्म लगा लो, और उसे भेजो जो कभी नहीं उठता।", text: "Kal ka alarm laga lo, aur use bhejo jo kabhi nahi uthta.", head: "Alarm lagaya?", art: clock, action: wave}
+    caption: |-
+      Sukhna Lake, Sector 1, Chandigarh
+      Roz 5 AM se 9 PM, entry free
+
+      Sardiyon mein migratory birds dikhte hain, aur lake ke end par Garden of Silence hai. Dhund zyada ho toh thoda late nikalna.
+
+      Subah wale ho ya shaam wale?
+    hashtags: ["#SukhnaLake", "#Chandigarh", "#Tricity", "#ChandigarhMornings", "#TricityChandigarhGuide"]
+
+  - id: launch-sonu-nigam
+    pillar: happening
+    title: Sonu Nigam The Revolution India Tour Chandigarh on 2027-02-06
+    cover_title: Sonu Nigam aa rahe hain
+    checked_at: 2026-12-29T14:00:00+05:30
+    expires_at: 2027-02-05T00:00:00+05:30
+    needs_review: [concert details can change; reopen the ticket page before approving]
+    facts: ["6 February 2027 Saturday 7:00 PM", "Nexus Elante Mall, Chandigarh", "tickets from ₹1,399", "30 years of music", "ticket page checked 29 December"]
+    sources:
+      - {label: District (ticket seller), url: "https://www.district.in/events/the-revolution-india-tour-chandigarh-2027-buy-tickets"}
+      - {label: AllEvents, url: "https://allevents.in/chandigarh/concerts"}
+    lines:
+      - {say: "सोनू निगम चंडीगढ़ आ रहे हैं। डेट नोट कर लो।", text: "Sonu Nigam Chandigarh aa rahe hain. Date note kar lo.", head: "Sonu Nigam live", art: concert, action: jump, mood: wow}
+      - {say: "छह फ़रवरी, शनिवार। मतलब अगले दिन छुट्टी।", text: "6 February, Saturday. Matlab agle din chhutti.", head: "Kab hai?", art: calendar, action: point, big: "6", small: FEB, chip: Saturday}
+      - {say: "शाम सात बजे, नेक्सस एलांते मॉल में।", text: "Shaam 7 baje, Nexus Elante Mall mein.", head: "Kahan hai?", art: city_map, action: walk, chip: "7 PM, Elante"}
+      - {say: "टिकट तेरह सौ निन्यानवे रुपये से शुरू हैं।", text: "Tickets ₹1,399 se shuru hain.", head: "Ticket kitne ka?", art: wallet, action: hold, chip: "₹1,399 onwards"}
+      - {say: "जिसके साथ नाइंटीज़ के गाने गाते हो, उसे टैग करो।", text: "Jiske saath nineties ke gaane gaate ho, use tag karo.", head: "Gang ready hai?", art: concert, action: wave}
+    caption: |-
+      Sonu Nigam, The Revolution India Tour
+      Saturday, 6 February, 7 PM
+      Nexus Elante Mall, Chandigarh
+      Tickets ₹1,399 se (District par, 29 December ko check kiya)
+
+      Date, time aur price badal sakte hain. Booking se pehle ticket page dekh lena.
+    hashtags: ["#SonuNigam", "#ChandigarhEvents", "#Elante", "#Tricity", "#TricityChandigarhGuide"]
+
+  - id: launch-sunday-plan
+    pillar: weekend
+    title: Sunday plan without a car chase
+    cover_title: Sunday ka plan, ready hai
+    checked_at: 2026-12-29T14:00:00+05:30
+    facts: ["Rock Garden opens 9 AM, winter closing 6 PM, ₹30", "Sukhna Lake next door, Sector 1, free, till 9 PM", "Government Museum Sector 10, 10 AM to 4:30 PM, closed Monday, ₹10", "Sector 17 plaza", "4 stops: Stop 1, Stop 2, Stop 3, Stop 4"]
+    sources:
+      - {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/rock-garden"}
+      - {label: Punjab Tourism, url: "https://punjabtourism.punjab.gov.in/government-museum-and-art-gallery1.php"}
+    lines:
+      - {say: "संडे का प्लान अभी तक नहीं बना? ये लो, बना बनाया।", text: "Sunday ka plan abhi tak nahi bana? Ye lo, bana banaya.", head: "Sunday free hai?", art: calendar, action: shrug}
+      - {say: "सुबह नौ बजे रॉक गार्डन। भीड़ से पहले पहुँच जाओ।", text: "Subah 9 baje Rock Garden. Bheed se pehle pahunch jao.", head: "Stop 1: Rock Garden", art: rock_garden, action: walk, chip: "9 AM, ₹30 each"}
+      - {say: "फिर दोपहर में सेक्टर दस का म्यूज़ियम, साढ़े चार से पहले।", text: "Phir dopahar mein Sector 10 ka museum, 4:30 se pehle.", head: "Stop 2: Museum", art: museum, action: point, chip: "4:30 PM tak"}
+      - {say: "भूख लगी? सेक्टर सत्रह पास में है।", text: "Bhookh lagi? Sector 17 paas mein hai.", head: "Stop 3: Sector 17", art: cafe, action: hold, chip: Khaane ka break}
+      - {say: "और सूरज ढलते ही सुखना लेक। बस, दिन पूरा।", text: "Aur sooraj dhalte hi Sukhna Lake. Bas, din poora.", head: "Stop 4: Sukhna", art: lake, action: point, chip: Free entry}
+      - {say: "सेव कर लो, वरना संडे को फिर सोचोगे।", text: "Save kar lo, warna Sunday ko phir sochoge.", head: "Save kar lo", art: checklist, action: wave}
+    caption: |-
+      Ek Sunday, 4 stops:
+
+      1. Rock Garden, Sector 1. 9 AM se, ₹30 per person
+      2. Government Museum, Sector 10. 4:30 PM se pehle, ₹10 per person
+      3. Sector 17, khaane ka break
+      4. Sukhna Lake, sunset ke liye. Entry free
+
+      Monday ko mat jaana, museum band hota hai.
+    hashtags: ["#WeekendPlans", "#Chandigarh", "#Tricity", "#ChandigarhDiaries", "#TricityChandigarhGuide"]
+
+  - id: launch-corbusier-centre
+    pillar: discoveries
+    title: Le Corbusier Centre hidden gem
+    cover_title: Jahan Chandigarh plan hua tha
+    checked_at: 2026-12-29T14:00:00+05:30
+    facts: ["Le Corbusier Centre, Sector 19, adult ₹20, camera ₹50", "children free"]
+    sources:
+      - {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism"}
+    lines:
+      - {say: "चंडीगढ़ के सेक्टर किसने बनाए, और बैठकर कहाँ बनाए?", text: "Chandigarh ke sector kisne banaye, aur baithkar kahan banaye?", head: "Sectors kisne banaye?", art: sectors, action: think, mood: wow}
+      - {say: "जवाब सेक्टर उन्नीस में है। ले कॉर्बुज़िए सेंटर।", text: "Jawab Sector 19 mein hai. Le Corbusier Centre.", head: "Le Corbusier Centre", art: museum, action: walk, chip: Sector 19}
+      - {say: "ये उसी टीम का पुराना ऑफ़िस है जिसने शहर प्लान किया।", text: "Ye usi team ka purana office hai jisne sheher plan kiya.", head: "Wahi purana office", art: city_map, action: point}
+      - {say: "बड़ों का टिकट बीस रुपये, बच्चों की एंट्री फ़्री।", text: "Badon ka ticket ₹20, bachchon ki entry free.", head: "Entry kitni?", art: wallet, action: hold, chip: "₹20 per adult"}
+      - {say: "रोज़ सामने से निकलते हो? इस बार अंदर जाकर देखो।", text: "Roz saamne se nikalte ho? Is baar andar jaakar dekho.", head: "Andar gaye ho?", art: sectors, action: wave}
+    caption: |-
+      Le Corbusier Centre, Sector 19, Chandigarh
+      Adults ₹20, bachche free, camera ₹50
+
+      Isi building mein us team ka office tha jisne Chandigarh plan kiya. Jaane se pehle timing confirm kar lena.
+
+      Aur kaunsi jagah hai jiske saamne se roz nikalte ho par andar nahi gaye?
+    hashtags: ["#LeCorbusier", "#HiddenGems", "#Chandigarh", "#Tricity", "#TricityChandigarhGuide"]
+
+  - id: launch-rock-garden-timing
+    pillar: updates
+    title: Rock Garden winter closing time
+    cover_title: Rock Garden 6 baje band
+    checked_at: 2026-12-29T14:00:00+05:30
+    expires_at: 2027-03-31T00:00:00+05:30
+    facts: ["Rock Garden winter timing 9 AM to 6 PM, 1 October to 31 March", "summer closing 7:30 PM from 1 April", "suggested arrival by 4 PM", "adult ₹30, children ₹10"]
+    sources:
+      - {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/rock-garden"}
+    lines:
+      - {say: "शाम को रॉक गार्डन का प्लान है? पहले टाइम देख लो।", text: "Shaam ko Rock Garden ka plan hai? Pehle time dekh lo.", head: "Ruko, time dekho", art: rock_garden, action: shrug, mood: wow}
+      - {say: "सर्दियों में गार्डन शाम छह बजे बंद हो जाता है।", text: "Sardiyon mein garden shaam 6 baje band ho jaata hai.", head: "6 PM par band", art: clock, action: point, chip: 9 AM to 6 PM}
+      - {say: "ये टाइमिंग इकत्तीस मार्च तक चलेगी।", text: "Ye timing 31 March tak chalegi.", head: "31 March tak", art: calendar, action: point, big: "31", small: MAR, chip: Winter timing}
+      - {say: "तो चार बजे तक पहुँच जाओ, आराम से घूमने का टाइम मिलेगा।", text: "Toh 4 baje tak pahunch jao, aaraam se ghoomne ka time milega.", head: "4 baje tak pahuncho", art: rock_garden, action: walk, chip: "₹30 per adult"}
+      - {say: "जो हमेशा लेट होता है, उसे अभी भेजो।", text: "Jo hamesha late hota hai, use abhi bhejo.", head: "Late waale ko bhejo", art: clock, action: wave}
+    caption: |-
+      Rock Garden, Sector 1, winter timing
+      9 AM se 6 PM, 31 March tak
+      Adults ₹30, children ₹10
+
+      1 April se closing 7:30 PM ho jaati hai. Timing Chandigarh Tourism ki website se.
+    hashtags: ["#RockGarden", "#Chandigarh", "#Tricity", "#ChandigarhUpdates", "#TricityChandigarhGuide"]

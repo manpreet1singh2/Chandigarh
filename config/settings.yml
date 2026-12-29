@@ -1,0 +1,29 @@
+# mode: approval -> every post waits for the "approved" label on its GitHub issue.
+# mode: trusted  -> posts that pass every gate and hit no always_review topic go out by themselves.
+mode: approval
+publishing_enabled: true        # set to false to stop all posting
+max_posts_per_day: 1
+# Test windows (IST). Reports compare them once there is enough data.
+slots: ["12:30", "18:30", "20:30"]
+queue_target: 7                 # stop producing when this many reels are waiting
+post_story: true                # Instagram story after each reel
+max_fact_age_days: 10
+expected_accounts:              # publishing refuses every account not listed here
+  instagram: [tricitychandigarhguide]
+  facebook: ["Tricity Chandigarh Guide"]
+monthly_budget_usd: 0           # paid language models are never called at 0
+llm:
+  model: openrouter/free
+voice:
+  engines: [kokoro]             # use [voxcpm, kokoro] where VoxCPM2 is installed
+  kokoro_voice: hm_omega
+  speed: 1.0
+  voxcpm_steps: 10
+graph_version: v27.0
+banned_phrases: ["best in the world", "guaranteed", "must visit", "you won't believe", "we visited", "humne try kiya", "hum gaye the", "viral ho raha"]
+always_review:
+  safety or crime: [accident, murder, dead, killed, fire, blast, police, arrest, attack, missing]
+  politics: [election, minister, mla, bjp, congress, aap party, protest, mayor]
+  health: [hospital, disease, virus, medicine, cure, dengue]
+  legal: [court, lawsuit, fir, illegal, banned]
+  sponsored: [sponsored, paid partnership, discount code, collab]

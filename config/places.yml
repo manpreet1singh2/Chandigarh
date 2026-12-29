@@ -1,0 +1,101 @@
+# Every fact here was read on the official page named in `source`.
+# The weekly check looks for each `evidence` string on that page; if one is gone, the place is dropped until fixed.
+_src: &pocket {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism"}
+places:
+  - id: rock-garden
+    name: Rock Garden
+    say: रॉक गार्डन
+    area: Sector 1
+    cluster: north
+    art: rock_garden
+    price: 30
+    hours: 9 AM to 6 PM
+    hours_say: सर्दियों में सुबह 9 से शाम 6 बजे तक खुला रहता है।
+    hours_text: Sardiyon mein subah 9 se shaam 6 baje tak khula rehta hai.
+    why: Bangles, tiles aur purane saamaan se bani moortiyan, ek poore garden mein.
+    why_say: चूड़ियों, टाइल्स और पुराने सामान से बनी मूर्तियाँ, एक पूरे गार्डन में।
+    why_head: Kabaad se kamaal
+    tag: "#RockGarden"
+    evidence: ["Rs. 30", "9:00 AM to 6:00 PM", "Uttar Marg"]
+    source: {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/rock-garden"}
+  - id: sukhna-lake
+    name: Sukhna Lake
+    say: सुखना लेक
+    area: Sector 1
+    cluster: north
+    art: lake
+    price: 0
+    hours: 5 AM to 9 PM
+    hours_say: रोज़ सुबह 5 से रात 9 बजे तक।
+    hours_text: Roz subah 5 se raat 9 baje tak.
+    why: Sardiyon mein yahan migratory birds aate hain.
+    why_say: सर्दियों में यहाँ दूर देश के पंछी आते हैं।
+    why_head: Winter ke mehmaan
+    tag: "#SukhnaLake"
+    evidence: ["5:00 AM to 9:00 PM", "Migratory Birds"]
+    source: {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/sukhna-lake"}
+  - id: govt-museum
+    name: Government Museum
+    say: गवर्नमेंट म्यूज़ियम
+    area: Sector 10
+    cluster: centre
+    art: museum
+    price: 10
+    why: Gandhara sculptures aur miniature paintings ka collection.
+    why_say: गांधार की मूर्तियाँ और मिनिएचर पेंटिंग्स, एक ही छत के नीचे।
+    why_head: Art, bina bheed ke
+    tag: "#ChandigarhMuseum"
+    evidence: ["Govt. Museum and Art Gallery Entry- Rs.10"]
+    source: *pocket
+  - id: architecture-museum
+    name: Architecture Museum
+    say: आर्किटेक्चर म्यूज़ियम
+    area: Sector 10
+    cluster: centre
+    art: sectors
+    price: 10
+    why: Chandigarh plan kaise hua, uski kahani yahan milegi.
+    why_say: चंडीगढ़ प्लान कैसे हुआ, उसकी कहानी यहाँ मिलेगी।
+    why_head: Sheher ka blueprint
+    tag: "#LeCorbusier"
+    evidence: ["Chandigarh Architecture Museum Entry- Rs.10"]
+    source: *pocket
+  - id: dolls-museum
+    name: Dolls Museum
+    say: डॉल्स म्यूज़ियम
+    area: Sector 23
+    cluster: centre
+    art: museum
+    price: 10
+    why: Alag alag deshon ki gudiya, ek hi jagah.
+    why_say: अलग अलग देशों की गुड़िया, एक ही जगह।
+    why_head: Bachpan wapas
+    tag: "#ChandigarhWithKids"
+    evidence: ["International Dolls Museum Entry- Rs.10"]
+    source: *pocket
+  - id: corbusier-centre
+    name: Le Corbusier Centre
+    say: ले कॉर्बुज़िए सेंटर
+    area: Sector 19
+    cluster: centre
+    art: sectors
+    price: 20
+    why: Jis team ne Chandigarh banaya, unka purana office.
+    why_say: जिस टीम ने चंडीगढ़ बनाया, उनका पुराना ऑफ़िस।
+    why_head: Jahan plan bana
+    tag: "#LeCorbusier"
+    evidence: ["Le Corbusier Centre"]
+    source: *pocket
+  - id: war-memorial
+    name: War Memorial
+    say: वॉर मेमोरियल
+    area: Sector 3
+    cluster: north
+    art: garden
+    price: 0
+    why: Garden ke beech, shaheedon ki yaad mein.
+    why_say: गार्डन के बीच, शहीदों की याद में।
+    why_head: Thoda ruk kar dekho
+    tag: "#ChandigarhWarMemorial"
+    evidence: ["War Memorial"]
+    source: *pocket

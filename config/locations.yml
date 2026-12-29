@@ -1,0 +1,7 @@
+areas:   # first match wins, so the more specific names come first
+  - {name: New Chandigarh, match: [new chandigarh, mullanpur, omaxe]}
+  - {name: Zirakpur, match: [zirakpur, dhakoli]}
+  - {name: Kharar, match: [kharar]}
+  - {name: Panchkula, match: [panchkula, pinjore, morni]}
+  - {name: Mohali, match: [mohali, sas nagar, s.a.s. nagar, aerocity, sahibzada ajit singh nagar]}
+  - {name: Chandigarh, match: [chandigarh, tricity, sukhna, elante]}
