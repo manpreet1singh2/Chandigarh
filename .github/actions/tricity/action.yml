@@ -4,6 +4,7 @@ inputs:
   run: {description: Commands to run, required: true}
   media: {description: "true when video or voice tools are needed", default: "false"}
   engine: {description: "kokoro or voxcpm", default: kokoro}
+  writer: {description: "local writing model for the daily story, empty for none", default: ""}
 runs:
   using: composite
   steps:
@@ -24,6 +25,14 @@ runs:
       run: |
         pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
         pip install -q voxcpm
+    - if: inputs.writer != ''
+      shell: bash
+      continue-on-error: true   # without the model, the built-in writer still makes a reel
+      run: |
+        curl -fsSL https://ollama.com/install.sh | sh
+        for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/version && break; sleep 2; done
+        ollama pull "${{ inputs.writer }}" 2>&1 | tail -1
+        echo "OLLAMA_MODEL=${{ inputs.writer }}" >> "$GITHUB_ENV"
     - id: main
       shell: bash
       env:
