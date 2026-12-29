@@ -214,5 +214,42 @@
   ],
   "errors": [],
   "finished": "2026-12-29T16:59:24+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2026-12-29T17:03:14+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2026-12-29T17:03:14+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "skipped",
+  "started": "2026-12-29T17:04:52+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "10 fresh topics worth a story",
+   "draft 1 of 'There’s no stopping them: 58% challans issued in Chandigarh ' rejected: the last line does not ask the viewer anything",
+   "draft 2 of 'There’s no stopping them: 58% challans issued in Chandigarh ' rejected: the last line does not ask the viewer anything",
+   "draft 3 of 'There’s no stopping them: 58% challans issued in Chandigarh ' rejected: the last line does not ask the viewer anything",
+   "draft 1 of 'Property Tax, Water and Electricity Bills in Chandigarh: How' rejected: not in the article: The script implies that the 20% rebate is available every month ('har mahine'), but the article specifies it is only available within the first 60 days of the financial year (specifically by 31 May for the 2026 period).; not in the article: The script suggests using Quick Pay for",
+   "draft 2 of 'Property Tax, Water and Electricity Bills in Chandigarh: How' rejected: not in the article: Pay property tax on e-Sampark portal for a 20% rebate. (The article specifies the rebate is only available if paid within the first 60 days of the financial year, not as a general rule for any payment on the portal.)",
+   "draft 3 of 'Property Tax, Water and Electricity Bills in Chandigarh: How' rejected: not in the article: CPDL site ya e-Sampark portal par pay karo. (The article specifies that electricity bills are paid via CPDL, but water and property tax are paid via e-Sampark. The script implies both can be paid on both platforms.)",
+   "draft 1 of 'Chandigarh to Jibhi and Tirthan Valley: Distance, Route and ' rejected: the last line does not ask the viewer anything",
+   "draft 2 of 'Chandigarh to Jibhi and Tirthan Valley: Distance, Route and ' rejected: the last line does not ask the viewer anything",
+   "draft 3 of 'Chandigarh to Jibhi and Tirthan Valley: Distance, Route and ' rejected: the last line does not ask the viewer anything",
+   "draft 1 of 'Tenant Verification in Chandigarh, Mohali and Panchkula: How' rejected: not in the article: The script implies that the verification process is 'fast' or 'fastened' by the online portal, but the article does not provide a comparative speed analysis or a specific claim that it is faster than offline methods; it only provides the specific timelines (15 days for Chandigarh",
+   "draft 2 of 'Tenant Verification in Chandigarh, Mohali and Panchkula: How' rejected: not in the article: The script implies that the verification process is a general permanent rule for Chandigarh, but the article specifies that the District Magistrate's order (No. DM/MA/2026/6901) is only in force for a specific 60-day period from 14 November 2026 to 12 January 2027.",
+   "draft 3 of 'Tenant Verification in Chandigarh, Mohali and Panchkula: How' rejected: not in the article: The script implies the District Magistrate's order is a permanent rule starting from 14 November 2026, whereas the article states it is a temporary order valid only until 12 January 2027.; not in the article: The script fails to mention that the Panchkula fee of ₹50 is specifical",
+   "skipped: 7 reels are already waiting; approve or reject some first"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T17:40:51+05:30"
  }
 ]
