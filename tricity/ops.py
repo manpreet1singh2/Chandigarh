@@ -99,6 +99,8 @@ def produce(run, count=1):
             run.error(f"story writer: {type(e).__name__}: {e}")
         if any(not writer.sensitive(s) for s in picks):
             count = 0
+    else:
+        run.note("no writing model today, so only built-in ideas can be used")
     waiting = sum(i["status"] in OPEN for i in items())
     count = min(count, config("settings")["queue_target"] - waiting)
     if count <= 0 and not picks:
