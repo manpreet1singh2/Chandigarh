@@ -118,6 +118,9 @@ def produce(run, count=1):
             item["issue"] = int(url.rsplit("/", 1)[-1])
         if config("settings")["mode"] == "trusted" and not item["review_flags"]:
             schedule(item)
+            if item["issue"]:
+                gh("issue", "edit", str(item["issue"]), "--remove-label", "awaiting-approval", check=False)
+                gh("issue", "comment", str(item["issue"]), "--body", f"Passed every check. Posts by itself after {item['scheduled_at'][:16].replace('T', ' ')} IST. Add the label **rejected** to stop it.", check=False)
         put(item)
         hist = load("history.json", [])
         save("history.json", hist + [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "sha256": media["sha256"], "created": iso()}])
@@ -144,7 +147,8 @@ def decide(run, ref, approve=True):
     item = next((i for i in items() if str(i["issue"]) == str(ref) or i["id"] == ref), None)
     if not item:
         return run.skip(f"no queued reel matches {ref}")
-    if item["status"] not in ("awaiting_approval", "needs_recheck"):
+    allowed = ("awaiting_approval", "needs_recheck") if approve else ("awaiting_approval", "needs_recheck", "approved")
+    if item["status"] not in allowed:
         return run.skip(f"{item['id']} is already {item['status']}")
     if approve:
         schedule(item)
