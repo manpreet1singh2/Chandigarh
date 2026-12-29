@@ -308,5 +308,18 @@
   ],
   "errors": [],
   "finished": "2026-12-29T17:51:38+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "skipped",
+  "started": "2026-12-30T02:08:07+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "skipped: nothing is approved and due"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T02:08:07+05:30"
  }
 ]
