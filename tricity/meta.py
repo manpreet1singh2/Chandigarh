@@ -25,7 +25,17 @@ class Meta:
         self.wait, self._page_token = wait, None
 
     def missing(self):
+        if self.token and not (self.page_id and self.ig_id):
+            self._find_accounts()
         return [n for n, v in (("META_ACCESS_TOKEN", self.token), ("FB_PAGE_ID", self.page_id), ("IG_USER_ID", self.ig_id)) if not v]
+
+    def _find_accounts(self):
+        """With only a token set, look up the brand's own Page and its Instagram account by name."""
+        want = [x.lower() for x in config("settings")["expected_accounts"]["facebook"]]
+        for p in self.call("GET", "me/accounts", fields="name,instagram_business_account", limit=100).get("data", []):
+            if p["name"].strip().lower() in want:
+                self.page_id = self.page_id or p["id"]
+                self.ig_id = self.ig_id or (p.get("instagram_business_account") or {}).get("id")
 
     def call(self, method, path, retries=3, token=None, **params):
         # the token travels in a header, so it can never appear in a logged URL
