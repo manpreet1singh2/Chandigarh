@@ -26,7 +26,7 @@ scripts:
       Khana, travel aur camera ticket alag hai. Museum Monday ko band rehta hai, toh din dekh kar jaana.
 
       Kis dost ke saath ja rahe ho?
-    hashtags: ["#Chandigarh", "#Tricity", "#BudgetTravel", "#ChandigarhDiaries", "#TricityChandigarhGuide"]
+    hashtags: ["#Chandigarh", "#Tricity", "#BudgetTravel", "#ChandigarhDiaries", "#Update24Chandigarh"]
 
   - id: launch-sukhna-subah
     pillar: where_to_go
@@ -49,7 +49,7 @@ scripts:
       Sardiyon mein migratory birds dikhte hain, aur lake ke end par Garden of Silence hai. Dhund zyada ho toh thoda late nikalna.
 
       Subah wale ho ya shaam wale?
-    hashtags: ["#SukhnaLake", "#Chandigarh", "#Tricity", "#ChandigarhMornings", "#TricityChandigarhGuide"]
+    hashtags: ["#SukhnaLake", "#Chandigarh", "#Tricity", "#ChandigarhMornings", "#Update24Chandigarh"]
 
   - id: launch-sonu-nigam
     pillar: happening
@@ -75,7 +75,7 @@ scripts:
       Tickets ₹1,399 se (District par, 29 December ko check kiya)
 
       Date, time aur price badal sakte hain. Booking se pehle ticket page dekh lena.
-    hashtags: ["#SonuNigam", "#ChandigarhEvents", "#Elante", "#Tricity", "#TricityChandigarhGuide"]
+    hashtags: ["#SonuNigam", "#ChandigarhEvents", "#Elante", "#Tricity", "#Update24Chandigarh"]
 
   - id: launch-sunday-plan
     pillar: weekend
@@ -102,7 +102,7 @@ scripts:
       4. Sukhna Lake, sunset ke liye. Entry free
 
       Monday ko mat jaana, museum band hota hai.
-    hashtags: ["#WeekendPlans", "#Chandigarh", "#Tricity", "#ChandigarhDiaries", "#TricityChandigarhGuide"]
+    hashtags: ["#WeekendPlans", "#Chandigarh", "#Tricity", "#ChandigarhDiaries", "#Update24Chandigarh"]
 
   - id: launch-corbusier-centre
     pillar: discoveries
@@ -125,7 +125,7 @@ scripts:
       Isi building mein us team ka office tha jisne Chandigarh plan kiya. Jaane se pehle timing confirm kar lena.
 
       Aur kaunsi jagah hai jiske saamne se roz nikalte ho par andar nahi gaye?
-    hashtags: ["#LeCorbusier", "#HiddenGems", "#Chandigarh", "#Tricity", "#TricityChandigarhGuide"]
+    hashtags: ["#LeCorbusier", "#HiddenGems", "#Chandigarh", "#Tricity", "#Update24Chandigarh"]
 
   - id: launch-rock-garden-timing
     pillar: updates
@@ -148,4 +148,4 @@ scripts:
       Adults ₹30, children ₹10
 
       1 April se closing 7:30 PM ho jaati hai. Timing Chandigarh Tourism ki website se.
-    hashtags: ["#RockGarden", "#Chandigarh", "#Tricity", "#ChandigarhUpdates", "#TricityChandigarhGuide"]
+    hashtags: ["#RockGarden", "#Chandigarh", "#Tricity", "#ChandigarhUpdates", "#Update24Chandigarh"]

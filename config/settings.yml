@@ -9,8 +9,8 @@ queue_target: 7                 # stop producing when this many reels are waitin
 post_story: true                # Instagram story after each reel
 max_fact_age_days: 10
 expected_accounts:              # publishing refuses every account not listed here
-  instagram: [tricitychandigarhguide]
-  facebook: ["Tricity Chandigarh Guide"]
+  instagram: [update24chandigarh]
+  facebook: ["Update24 Chandigarh"]
 monthly_budget_usd: 0           # paid language models are never called at 0
 llm:
   model: openrouter/free
