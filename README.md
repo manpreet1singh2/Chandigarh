@@ -1,4 +1,4 @@
-# Tricity Chandigarh Guide
+# Update24 Chandigarh
 
 Finds what is happening in Chandigarh, Mohali and Panchkula, checks it, makes a Hinglish stickman reel with voice and captions, then posts to Instagram and Facebook.
 
