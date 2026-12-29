@@ -15,7 +15,8 @@ stories:                        # the daily story from real local news
   max_age_days: 4
   shelf_life_days: 3
   max_topics: 4                 # topics tried per day
-  attempts: 2                   # rewrites per topic
+  attempts: 3                   # drafts per topic
+  max_minutes: 90               # no new topic is started after this
   min_useful: 3                 # out of 5
   max_article_chars: 5500
   trusted_publishers: [hindustantimes.com, timesofindia.indiatimes.com, tribuneindia.com, indianexpress.com]
