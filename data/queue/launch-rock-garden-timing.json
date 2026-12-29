@@ -1,7 +1,7 @@
 {
  "id": "launch-rock-garden-timing",
  "ref": "TUE99C51",
- "status": "awaiting_approval",
+ "status": "approved",
  "created": "2026-12-29T15:47:57+05:30",
  "script": {
   "id": "launch-rock-garden-timing",
@@ -97,7 +97,8 @@
  "review_flags": [
   "Tricity updates are always reviewed"
  ],
- "scheduled_at": null,
+ "scheduled_at": "2027-01-04T12:30:00+05:30",
  "platforms": {},
- "issue": 12
+ "issue": 12,
+ "approved_at": "2026-12-29T17:51:37+05:30"
 }
