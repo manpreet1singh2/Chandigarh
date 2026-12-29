@@ -334,5 +334,31 @@
   ],
   "errors": [],
   "finished": "2026-12-30T03:15:16+05:30"
+ },
+ {
+  "workflow": "analytics",
+  "status": "completed",
+  "started": "2026-12-30T04:16:09+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "report written: 1 reels with numbers, queue {'approved': 6, 'published': 1}"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T04:16:12+05:30"
+ },
+ {
+  "workflow": "community",
+  "status": "completed",
+  "started": "2026-12-30T04:16:12+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "new comments: none"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T04:16:13+05:30"
  }
 ]
