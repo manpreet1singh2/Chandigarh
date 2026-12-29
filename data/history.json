@@ -40,5 +40,12 @@
   "pillar": "updates",
   "sha256": "106d7ad856e94a61cb3a7d59c941b0fcffc79e61c0e9f286b4643756405802ea",
   "created": "2026-12-29T15:48:04+05:30"
+ },
+ {
+  "id": "spot-rock-garden",
+  "title": "Rock Garden guide",
+  "pillar": "where_to_go",
+  "sha256": "bb471c8652e592c5db4a8cad8397d422024c086c4591c1ec0f47a7eb703ff264",
+  "created": "2026-12-29T16:53:42+05:30"
  }
 ]

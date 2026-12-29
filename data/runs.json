@@ -157,5 +157,38 @@
   ],
   "errors": [],
   "finished": "2026-12-29T16:00:43+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2026-12-29T16:01:27+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2026-12-29T16:01:27+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "completed",
+  "started": "2026-12-29T16:02:29+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "10 fresh topics worth a story",
+   "draft 1 of 'There’s no stopping them: 58% challans issued in Chandigarh ' rejected: not in the article: Agli baar signal par ruken kyunki ye maamle court mein jaate hain.; not in the article: Kya aapko lagta hai ki zebra crossing par rukna zyada mushkil hai?",
+   "draft 2 of 'There’s no stopping them: 58% challans issued in Chandigarh ' rejected: line 1: narration must be in Devanagari; line 2: narration must be in Devanagari; line 3: narration must be in Devanagari; line 4: narration must be in Devanagari; line 5: narration must be in Devanagari; narration must be fully in Devanagari",
+   "draft 1 of 'Property Tax, Water and Electricity Bills in Chandigarh: How' rejected: line 1: narration must be in Devanagari; line 2: narration must be in Devanagari; line 3: narration must be in Devanagari; line 4: narration must be in Devanagari; line 5: narration must be in Devanagari; narration must be fully in Devanagari",
+   "draft 2 of 'Property Tax, Water and Electricity Bills in Chandigarh: How' rejected: line 1: narration must be in Devanagari; line 2: narration must be in Devanagari; line 3: narration must be in Devanagari; line 4: narration must be in Devanagari; line 5: narration must be in Devanagari; the last line does not ask the viewer anything; narration must be fully in Devanagari",
+   "draft 1 of 'Chandigarh to Jibhi and Tirthan Valley: Distance, Route and ' rejected: line 1: narration must be in Devanagari; line 2: narration must be in Devanagari; line 3: narration must be in Devanagari; line 4: narration must be in Devanagari; line 5: narration must be in Devanagari; the last line does not ask the viewer anything; narration must be fully in Devanagari",
+   "draft 2 of 'Chandigarh to Jibhi and Tirthan Valley: Distance, Route and ' rejected: not in the article: Aut se Jibhi ka rasta kaafi dheema aur chunautipurn hai (The article describes it as the 'slowest stretch' and takes 'nearly an hour and a half' for 34.5 km, but it does not use the word 'challenging' or 'chunautipurn').",
+   "draft 1 of 'Tenant Verification in Chandigarh, Mohali and Panchkula: How' rejected: line 1: narration must be in Devanagari; line 2: narration must be in Devanagari; line 3: narration must be in Devanagari; line 4: narration must be in Devanagari; line 5: narration must be in Devanagari; narration must be fully in Devanagari",
+   "draft 2 of 'Tenant Verification in Chandigarh, Mohali and Panchkula: How' rejected: not in the article: The script implies that the police verification is a new requirement ('Ab police verification karana zaroori hai'), whereas the article describes a specific District Magistrate order valid from November 14, 2026, to January 12, 2027.",
+   "spot-rock-garden: 20.6s reel, voice kokoro, passed every video check"
+  ],
+  "errors": [],
+  "finished": "2026-12-29T16:53:42+05:30"
  }
 ]

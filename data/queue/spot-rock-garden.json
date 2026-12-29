@@ -1,0 +1,102 @@
+{
+ "id": "spot-rock-garden",
+ "ref": "TUAA6E30",
+ "status": "approved",
+ "created": "2026-12-29T16:53:35+05:30",
+ "script": {
+  "id": "spot-rock-garden",
+  "pillar": "where_to_go",
+  "format": "spotlight",
+  "title": "Rock Garden guide",
+  "cover_title": "Rock Garden jaane se pehle",
+  "mood": "warm",
+  "lines": [
+   {
+    "say": "रॉक गार्डन गए हो कभी?",
+    "text": "Rock Garden gaye ho kabhi?",
+    "head": "Rock Garden",
+    "art": "rock_garden",
+    "action": "walk",
+    "mood": "wow"
+   },
+   {
+    "say": "चूड़ियों, टाइल्स और पुराने सामान से बनी मूर्तियाँ, एक पूरे गार्डन में।",
+    "text": "Bangles, tiles aur purane saamaan se bani moortiyan, ek poore garden mein.",
+    "head": "Kabaad se kamaal",
+    "art": "rock_garden",
+    "action": "point",
+    "chip": "Sector 1"
+   },
+   {
+    "say": "बड़ों का टिकट सिर्फ़ 30 रुपये का है।",
+    "text": "Adults ka ticket sirf ₹30 ka hai.",
+    "head": "Entry kitni?",
+    "art": "wallet",
+    "action": "hold",
+    "chip": "₹30 per person"
+   },
+   {
+    "say": "सर्दियों में सुबह 9 से शाम 6 बजे तक खुला रहता है।",
+    "text": "Sardiyon mein subah 9 se shaam 6 baje tak khula rehta hai.",
+    "head": "Timing note karo",
+    "art": "clock",
+    "action": "point",
+    "chip": "9 AM to 6 PM"
+   },
+   {
+    "say": "तो किसके साथ जा रहे हो? उसे ये रील भेज दो।",
+    "text": "Toh kiske saath ja rahe ho? Usse ye reel bhej do.",
+    "head": "Plan pakka?",
+    "art": "city_map",
+    "action": "wave"
+   }
+  ],
+  "caption": "Rock Garden, Sector 1\n\nBangles, tiles aur purane saamaan se bani moortiyan, ek poore garden mein.\nAdult ticket ₹30 per person.\nTiming: 9 AM to 6 PM\n\nJaane se pehle timing ek baar confirm kar lena.",
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhDiaries",
+   "#RockGarden",
+   "#Update24Chandigarh"
+  ],
+  "pillar_label": "Where to go",
+  "facts": [
+   "Rock Garden is in Sector 1",
+   "entry ₹30",
+   "9 AM to 6 PM",
+   "Bangles, tiles aur purane saamaan se bani moortiyan, ek poore garden mein.",
+   "Rock Garden"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/rock-garden",
+    "checked_at": "2026-12-29T15:13:08+05:30"
+   }
+  ],
+  "verified_at": "2026-12-29T15:13:08+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "spot-rock-garden.mp4",
+  "cover": "spot-rock-garden-cover.jpg",
+  "story": "spot-rock-garden-story.jpg",
+  "subtitles": "spot-rock-garden.srt",
+  "slides": [
+   "spot-rock-garden-slide1.jpg",
+   "spot-rock-garden-slide2.jpg",
+   "spot-rock-garden-slide3.jpg",
+   "spot-rock-garden-slide4.jpg",
+   "spot-rock-garden-slide5.jpg"
+  ],
+  "seconds": 20.6,
+  "voice": "kokoro",
+  "sha256": "bb471c8652e592c5db4a8cad8397d422024c086c4591c1ec0f47a7eb703ff264"
+ },
+ "review_flags": [],
+ "scheduled_at": "2027-01-02T18:30:00+05:30",
+ "platforms": {},
+ "issue": 13,
+ "approved_at": "2026-12-29T16:53:40+05:30"
+}
