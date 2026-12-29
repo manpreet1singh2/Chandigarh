@@ -17,7 +17,7 @@ jobs:
       - uses: ./.github/actions/tricity
         env:
           GH_TOKEN: ${{ github.token }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN || secrets.META_PAGE_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FLAGS: ${{ inputs.mode == 'dry run' && '--now --dry-run' || inputs.mode == 'next approved reel now' && '--now' || '' }}

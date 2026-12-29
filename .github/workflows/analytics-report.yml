@@ -13,7 +13,7 @@ jobs:
         with: {ref: main}  # the newest state, even if this run waited in the queue
       - uses: ./.github/actions/tricity
         env:
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN || secrets.META_PAGE_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         with: {run: python -m tricity analytics && python -m tricity community}
