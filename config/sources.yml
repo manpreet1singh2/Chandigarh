@@ -6,12 +6,9 @@
 # refuses), Amar Ujala and Bhaskar (Hindi only, the English keyword filter finds nothing), Live Hindustan (503), chandigarh.gov.in (feed empty).
 feeds:
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml", trusted: true}
-  - {name: Indian Express Chandigarh, url: "https://indianexpress.com/section/cities/chandigarh/feed/", trusted: true}
   - {name: The Hindu Punjab, url: "https://www.thehindu.com/news/national/punjab/feeder/default.rss", trusted: true}
   - {name: Times of India Chandigarh, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms", trusted: true, lead_only: true}
-  - {name: Yes Punjab, url: "https://yespunjab.com/feed/", trusted: true}
   - {name: Chandigarh Bytes, url: "https://chandigarhbytes.com/feed", trusted: true}
-  - {name: Chandigarh City News, url: "https://chandigarhcitynews.com/feed/"}
   - {name: CHD Life, url: "https://chdlife.com/feed/"}
 # Pages that publish schema.org Event data. An event needs two separate sites to count as corroborated.
 event_pages:
