@@ -3,7 +3,7 @@ on:
   schedule: [{cron: "23 17 * * *"}]  # 10:53 PM IST
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: tricity-state}
+concurrency: {group: tricity-state, queue: max}  # a waiting approval is never dropped
 jobs:
   report:
     runs-on: ubuntu-latest

@@ -191,6 +191,7 @@ def decide(run, ref, approve=True):
     run.note(f"{item['id']}: {msg}")
     if item["issue"]:
         gh("issue", "comment", str(item["issue"]), "--body", msg, check=False)
+        gh("issue", "edit", str(item["issue"]), "--remove-label", "awaiting-approval", check=False)
         if not approve:
             gh("issue", "close", str(item["issue"]), check=False)
 

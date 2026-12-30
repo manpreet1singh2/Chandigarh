@@ -1,12 +1,13 @@
 name: Publishing
 on:
-  # shortly after each test window in config/settings.yml (12:30, 18:30, 20:30 IST)
-  schedule: [{cron: "3 7 * * *"}, {cron: "3 13 * * *"}, {cron: "3 15 * * *"}]
+  # GitHub starts scheduled runs hours late, so check every half hour from 12:37 to 23:07 IST.
+  # A run with nothing due does nothing, and max_posts_per_day still limits posting.
+  schedule: [{cron: "7,37 7-17 * * *"}]
   workflow_dispatch:
     inputs:
       mode: {description: What to do, type: choice, options: [dry run, due posts only, next approved reel now], default: dry run}
 permissions: {contents: write, issues: write}
-concurrency: {group: tricity-state}
+concurrency: {group: tricity-state, queue: max}  # a waiting approval is never dropped
 jobs:
   publish:
     runs-on: ubuntu-latest

@@ -6,7 +6,7 @@ on:
       count: {description: How many reels, default: "1"}
       engine: {description: Voice, type: choice, options: [kokoro, voxcpm], default: kokoro}
 permissions: {contents: write, issues: write}
-concurrency: {group: tricity-state}
+concurrency: {group: tricity-state, queue: max}  # a waiting approval is never dropped
 jobs:
   produce:
     runs-on: ubuntu-latest

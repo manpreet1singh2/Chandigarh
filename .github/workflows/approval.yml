@@ -2,7 +2,7 @@ name: Approval
 on:
   issues: {types: [labeled]}
 permissions: {contents: write, issues: write}
-concurrency: {group: tricity-state}
+concurrency: {group: tricity-state, queue: max}  # a waiting approval is never dropped
 jobs:
   decide:
     # Only the repository owner's label counts.
