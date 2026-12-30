@@ -1,28 +1,5 @@
 [
  {
-  "title": "KOMOHOUSE Presents Prem Dhillon",
-  "date": "2026-12-30",
-  "time": null,
-  "venue": "KOMO HOUSE | Sector 7, Chandigarh",
-  "address": "Sector 7, Chandigarh, Chandigarh",
-  "area": "Chandigarh",
-  "price_from": 2000.0,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/komohouse-presents-prem-dhillon/4100031386568722",
-  "source": "AllEvents",
-  "id": "komohouse-presents-prem-dhillon-2026-12-30",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/komohouse-presents-prem-dhillon/4100031386568722",
-    "checked_at": "2026-12-30T13:28:06+05:30"
-   }
-  ]
- },
- {
   "title": "The Philosophy of Resonance",
   "date": "2026-12-31",
   "time": null,
@@ -36,35 +13,35 @@
   "id": "the-philosophy-of-resonance-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/mohali/the-philosophy-of-resonance/4100030695332031",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
  {
-  "title": "NYE 2027 - ft UK BOILER ROOM",
+  "title": "PUNJABI HASAGYE OYE BY DEEPJOT BHULLAR",
   "date": "2026-12-31",
   "time": null,
-  "venue": "Pyramid Elante: Chandigarh",
-  "address": "310 - A, 178A, Purv Marg, Industrial Area Phase I, Chandigarh, Punjab 160002, India, Chandigarh",
-  "area": "Chandigarh",
+  "venue": "The Mad House: Mohali",
+  "address": "SECOND FLOOR, TDI PARK STREET MALL, SCO 1, Sector 118, Chandigarh, Sahibzada Ajit Singh Nagar, Chandigarh, Punjab 160055, India, Chandigarh",
+  "area": "Mohali",
   "price_from": null,
   "cancelled": false,
-  "url": "https://allevents.in/chandigarh/nye-2027-ft-uk-boiler-room/3900031402634951",
+  "url": "https://allevents.in/chandigarh/punjabi-hasagye-oye-by-deepjot-bhullar/3900031405910818",
   "source": "AllEvents",
-  "id": "nye-2027-ft-uk-boiler-room-2026-12-31",
+  "id": "punjabi-hasagye-oye-by-deepjot-bhullar-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/nye-2027-ft-uk-boiler-room/3900031402634951",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "url": "https://allevents.in/chandigarh/punjabi-hasagye-oye-by-deepjot-bhullar/3900031405910818",
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -82,12 +59,12 @@
   "id": "resolution-2027-india-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/resolution-2027-india/3900030707946619",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -105,12 +82,12 @@
   "id": "the-grandest-way-to-welcome-2027-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/the-grandest-way-to-welcome-2027/200031201623844",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -128,22 +105,22 @@
   "id": "new-year-s-eve-at-yazu-chandigarh-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/afro-bolly-lounge-·-new-years-eve-at-the-back-room/4100031395618109",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    },
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/new-years-eve-at-yazu-chandigarh/4100031345677316",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    },
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/midnight-in-monaco-new-years-eve-2027/4100031351633352",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -161,12 +138,12 @@
   "id": "upside-down-nye-special-2027-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/upside-down-nye-special-2027/4100031392409912",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -184,12 +161,12 @@
   "id": "tulum-after-dark-new-year-s-eve-2027-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/tulum-after-dark-new-years-eve-2027/4100031380566758",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -207,12 +184,12 @@
   "id": "spikememike-live-in-chandigarh-cosmic-pulse-2-0-new-year-s-o-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/spikememike-live-in-chandigarh-cosmic-pulse-20-new-years-open-air-gathering/200031295766637",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -230,12 +207,12 @@
   "id": "new-year-s-grand-countdown-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/new-years-grand-countdown/3900031353381608",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -253,12 +230,12 @@
   "id": "new-year-s-eve-winterdome-open-air-pop-up-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/new-years-eve-winterdome-open-air-pop-up/4100031361938620",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -276,12 +253,12 @@
   "id": "d-festival-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/d-festival/3900031303613849",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -299,12 +276,12 @@
   "id": "never-have-i-ever-new-years-eve-party-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/never-have-i-ever-new-years-eve-party/4100031343452052",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -322,12 +299,12 @@
   "id": "celebrate-from-the-heart-new-year-dinner-at-24-7-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/celebrate-from-the-heart-new-year-dinner-at-24-7/3900031345394134",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -345,12 +322,12 @@
   "id": "the-asian-midnight-table-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/the-asian-midnight-table/200031291127819",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -368,12 +345,12 @@
   "id": "the-final-countdown-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/the-final-countdown/3900031344921451",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -391,12 +368,12 @@
   "id": "midnight-around-the-world-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/midnight-around-the-world/4100031362974619",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -414,12 +391,12 @@
   "id": "the-finest-way-to-celebrate-new-year-s-eve-2027-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/the-finest-way-to-celebrate-new-years-eve-2027/4100031345664249",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -437,12 +414,12 @@
   "id": "unmask-2027-the-masquerade-nye-by-evantique-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/unmask-2027-the-masquerade-nye-by-evantique/3900031319630238",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -460,12 +437,12 @@
   "id": "11-59-run-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/11-59-run/3900031310072155",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -483,12 +460,12 @@
   "id": "new-year-s-eve-celebration-2027-the-game-palacio-chandigarh-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/new-years-eve-celebration-2027-the-game-palacio-chandigarh/4100031360984416",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -506,12 +483,12 @@
   "id": "new-year-eve-ft-wazir-singh-at-studio-xo-mohali-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/new-year-eve-ft-wazir-singh-at-studio-xo-mohali/3900031286091535",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -529,35 +506,35 @@
   "id": "kitty-su-chandigarh-presents-11-59-experience-2026-12-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/kitty-su-chandigarh-presents-11-59-experience/3900031344920726",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
  {
-  "title": "Ismat Ke Afsaane",
-  "date": "2027-01-02",
+  "title": "RANGLA PUNJAB ft GURI CHAHAL",
+  "date": "2027-01-01",
   "time": null,
-  "venue": "Tagore Mini Theatre: Chandigarh",
-  "address": "Sarovar Path, 18B, Sector 18, Chandigarh, Punjab 160018, India, Chandigarh",
-  "area": "Chandigarh",
+  "venue": "The Mad House: Mohali",
+  "address": "SECOND FLOOR, TDI PARK STREET MALL, SCO 1, Sector 118, Chandigarh, Sahibzada Ajit Singh Nagar, Chandigarh, Punjab 160055, India, Chandigarh",
+  "area": "Mohali",
   "price_from": null,
   "cancelled": false,
-  "url": "https://allevents.in/chandigarh/ismat-ke-afsaane/3900031326420434",
+  "url": "https://allevents.in/chandigarh/rangla-punjab-ft-guri-chahal/3900031405211532",
   "source": "AllEvents",
-  "id": "ismat-ke-afsaane-2027-01-02",
+  "id": "rangla-punjab-ft-guri-chahal-2027-01-01",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/ismat-ke-afsaane/3900031326420434",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "url": "https://allevents.in/chandigarh/rangla-punjab-ft-guri-chahal/3900031405211532",
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -575,12 +552,12 @@
   "id": "rage-therapy-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/rage-therapy/3900031398787539",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -598,12 +575,12 @@
   "id": "tbr-listening-night-events-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/tbr-listening-night-events/4100031359286103",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -621,12 +598,35 @@
   "id": "open-terrarium-workshop-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/open-terrarium-workshop/3900031397940919",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
+   }
+  ]
+ },
+ {
+  "title": "Jagparam Live -A Standup Comedy Show",
+  "date": "2027-01-03",
+  "time": null,
+  "venue": "North Studio Live: Mohali",
+  "address": "Ground Floor, Cinemix Labs, SCO No 2, Chandigarh Road, Opposite Kharar, Tehsil, Kharar, Mohali, Punjab 140301, India, Chandigarh",
+  "area": "Kharar",
+  "price_from": null,
+  "cancelled": false,
+  "url": "https://allevents.in/chandigarh/jagparam-live-a-standup-comedy-show/3900031406320002",
+  "source": "AllEvents",
+  "id": "jagparam-live-a-standup-comedy-show-2027-01-03",
+  "verification_status": "single_source",
+  "confidence": 0.4,
+  "verified_at": "2026-12-31T00:19:33+05:30",
+  "sources": [
+   {
+    "label": "AllEvents",
+    "url": "https://allevents.in/chandigarh/jagparam-live-a-standup-comedy-show/3900031406320002",
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -644,12 +644,12 @@
   "id": "enna-da-aukhha-a-stand-up-comedy-show-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/enna-da-aukhha-a-stand-up-comedy-show/3900031025674239",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -667,12 +667,12 @@
   "id": "stand-up-comedy-live-by-parvinder-singh-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/stand-up-comedy-live-by-parvinder-singh/3900031228066931",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -690,12 +690,12 @@
   "id": "oye-ishqa-by-roop-kaur-kooner-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/oye-ishqa-by-roop-kaur-kooner/3900031238161631",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -713,12 +713,12 @@
   "id": "vichaar-guftgu-jashn-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/vichaar-guftgu-jashn/3900031251740550",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -736,35 +736,12 @@
   "id": "lakhwinder-wadali-india-tour-chandigarh-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/lakhwinder-wadali-india-tour-chandigarh/3900030666791457",
-    "checked_at": "2026-12-30T13:28:06+05:30"
-   }
-  ]
- },
- {
-  "title": "INDIA NEXT MASTER KIDS – SEASON 6",
-  "date": "2027-01-10",
-  "time": null,
-  "venue": "Chandigarh ਚੰਡੀਗੜ੍ਹ",
-  "address": "175, Block A, Sector 20, Chandigarh 160020, India, Chandigarh",
-  "area": "Chandigarh",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/india-next-master-kids-season-6/200031374087223",
-  "source": "AllEvents",
-  "id": "india-next-master-kids-season-6-2027-01-10",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/india-next-master-kids-season-6/200031374087223",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -782,12 +759,35 @@
   "id": "farewell-an-entropy-of-separation-2027-01-15",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/farewell-an-entropy-of-separation/3900031253832109",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
+   }
+  ]
+ },
+ {
+  "title": "Aawaz Nahi Aa Rahi by Amandeep Singh",
+  "date": "2027-01-16",
+  "time": null,
+  "venue": "The Laugh Club: Chandigarh",
+  "address": "SCO 34, First Floor, Madhya Marg, Sector 26, Chandigarh, Punjab 160019, India, Chandigarh",
+  "area": "Chandigarh",
+  "price_from": null,
+  "cancelled": false,
+  "url": "https://allevents.in/chandigarh/aawaz-nahi-aa-rahi-by-amandeep-singh/3900031406697018",
+  "source": "AllEvents",
+  "id": "aawaz-nahi-aa-rahi-by-amandeep-singh-2027-01-16",
+  "verification_status": "single_source",
+  "confidence": 0.4,
+  "verified_at": "2026-12-31T00:19:33+05:30",
+  "sources": [
+   {
+    "label": "AllEvents",
+    "url": "https://allevents.in/chandigarh/aawaz-nahi-aa-rahi-by-amandeep-singh/3900031406697018",
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -805,12 +805,12 @@
   "id": "red-bull-speedster-powered-by-the-rajasthan-royals-is-a-comp-2027-01-16",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/red-bull-speedster-powered-by-the-rajasthan-royals-is-a-competition-to-find-indias/200031380171327",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -828,12 +828,12 @@
   "id": "family-remote-ft-harmeet-singh-kohli-2027-01-22",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/family-remote-ft-harmeet-singh-kohli/3900030994288504",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -851,12 +851,12 @@
   "id": "na-sar-na-pair-ft-manpreet-singh-one-last-tour-2027-01-24",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/na-sar-na-pair-ftmanpreet-singh-one-last-tour/3900031256105227",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -874,12 +874,12 @@
   "id": "aise-kaise-by-amit-tandon-2027-01-24",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/aise-kaise-by-amit-tandon/3900030965154055",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -897,12 +897,12 @@
   "id": "qissa-maujpur-ka-2027-01-29",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/qissa-maujpur-ka/3900031198692047",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -920,12 +920,12 @@
   "id": "tall-milenge-chandigarh-2027-01-30",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/tall-milenge-chandigarh/4100031069196315",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -943,40 +943,17 @@
   "id": "sonu-nigam-the-revolution-india-tour-2027-02-06",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/sonu-nigam-the-revolution-india-tour/4100031201649544",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    },
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/sonu-nigam-the-revolution-india-tour/4100031201649544",
-    "checked_at": "2026-12-30T13:28:06+05:30"
-   }
-  ]
- },
- {
-  "title": "Jalandhar Trade Expo",
-  "date": "2027-02-12",
-  "time": null,
-  "venue": "Desh Bhagat Yadgar Hall Jalandhar",
-  "address": "Jalandhar,Chandigarh, India, Chandigarh",
-  "area": "Chandigarh",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/jalandhar-trade-expo/200031192958202",
-  "source": "AllEvents",
-  "id": "jalandhar-trade-expo-2027-02-12",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/jalandhar-trade-expo/200031192958202",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -994,12 +971,12 @@
   "id": "khan-saab-roohdari-india-tour-2027-02-14",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/khan-saab-roohdari-india-tour/3900031263287225",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -1017,12 +994,12 @@
   "id": "the-philosophy-of-resonance-2027-02-19",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/panchkula/the-philosophy-of-resonance/4100031061462840",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  },
@@ -1040,12 +1017,12 @@
   "id": "bangr-festival-2027-02-26",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2026-12-30T13:28:06+05:30",
+  "verified_at": "2026-12-31T00:19:33+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/bangr-festival/3900030527796148",
-    "checked_at": "2026-12-30T13:28:06+05:30"
+    "checked_at": "2026-12-31T00:19:33+05:30"
    }
   ]
  }
