@@ -8,7 +8,7 @@ Every day it finds a fresh local topic people in Chandigarh, Mohali and Panchkul
 3. Reels about safety, politics, health, law, paid work, or a news topic that only one blog reports, wait until you add the label **approved**. Only the repository owner's labels count.
 4. After posting, the issue gets the live links.
 
-**Approve everything yourself:** set `mode: approval` in `config/settings.yml`.
+**No approval needed:** `mode: auto` posts whatever passes the fact gates. **Approve everything yourself:** set `mode: approval` in `config/settings.yml`.
 **Pause posting:** set `publishing_enabled: false` in `config/settings.yml`.
 **Stop everything:** Actions tab, open a workflow, "..." menu, Disable workflow.
 

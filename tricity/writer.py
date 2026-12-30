@@ -224,10 +224,16 @@ def candidates():
     return out
 
 
+REUSE_DAYS = 45
+
+
 def choose(run, count=1):
     """Highest value first; never the same idea twice, and spread the pillars."""
     hist = load("history.json", [])
-    used = {h["id"] for h in hist}
+    base = lambda i: re.sub(r"-r\d{8}$", "", i)
+    cut = iso(now() - timedelta(days=REUSE_DAYS))
+    seen = {base(h["id"]) for h in hist}
+    used = {base(h["id"]) for h in hist if h.get("created", cut) >= cut}  # older ideas may come round again
     recent = [h["pillar"] for h in hist[-6:]]
     places_used = [h.get("title", "") for h in hist[-8:]]
     picked, pool = [], [(v, s) for v, s in candidates() if s["id"] not in used]
@@ -235,7 +241,7 @@ def choose(run, count=1):
         def score(it):
             v, s = it
             stale = sum(1 for t in places_used if len(set(slug(t).split("-")) & set(slug(s["title"]).split("-"))) >= 3)
-            return v - 1.5 * recent[-3:].count(s["pillar"]) - .5 * recent.count(s["pillar"]) - stale
+            return v - 20 * (s["id"] in seen) - 1.5 * recent[-3:].count(s["pillar"]) - .5 * recent.count(s["pillar"]) - stale
         best = max(pool, key=score)
         pool.remove(best)
         s = best[1]
@@ -245,6 +251,8 @@ def choose(run, count=1):
             continue
         if s.get("format"):
             s = llm_polish(s, run)
+        if base(s["id"]) in seen:  # a new id, so publishing does not take it for the old post
+            s = {**s, "id": f"{base(s['id'])}-r{now():%Y%m%d}"}
         picked.append(s)
         recent.append(s["pillar"])
         places_used.append(s["title"])

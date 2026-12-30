@@ -261,7 +261,7 @@ def daily(run):
         s = draft(lead, leads, run)
         if s:
             picks.append(s)
-            if not writer.sensitive(s):
+            if config("settings")["mode"] == "auto" or not writer.sensitive(s):
                 break
         else:
             save_reject(f"story-{lead['id']}")

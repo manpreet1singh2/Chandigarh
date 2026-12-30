@@ -14,6 +14,7 @@ from . import quality, render, stories, voice, writer
 from .core import DATA, IST, OUT, config, iso, load, now, parse_dt, redact, save
 from .meta import Meta, TokenExpired
 
+MAX_TRIES = 12  # half-hourly runs: about six hours before a stuck post is dropped
 OPEN = ("awaiting_approval", "approved", "publishing")
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 
@@ -101,7 +102,7 @@ def produce(run, count=1):
             picks = stories.daily(run)
         except Exception as e:
             run.error(f"story writer: {type(e).__name__}: {e}")
-        if any(not writer.sensitive(s) for s in picks):
+        if picks and (config("settings")["mode"] == "auto" or any(not writer.sensitive(s) for s in picks)):
             count = 0
     else:
         run.note("no writing model today, so only built-in ideas can be used")
@@ -130,11 +131,12 @@ def produce(run, count=1):
                 gh("label", "create", name, "--color", col, "--force", check=False)
             url = gh("issue", "create", "--title", f"Reel: {s['cover_title']}", "--body-file", str(body), "--label", "awaiting-approval")
             item["issue"] = int(url.rsplit("/", 1)[-1])
-        if config("settings")["mode"] == "trusted" and not item["review_flags"]:
+        mode = config("settings")["mode"]
+        if mode == "auto" or (mode == "trusted" and not item["review_flags"]):
             schedule(item)
             if item["issue"]:
                 gh("issue", "edit", str(item["issue"]), "--remove-label", "awaiting-approval", check=False)
-                gh("issue", "comment", str(item["issue"]), "--body", f"Passed every check. Posts by itself after {item['scheduled_at'][:16].replace('T', ' ')} IST. Add the label **rejected** to stop it.", check=False)
+                gh("issue", "comment", str(item["issue"]), "--body", f"Passed the fact gates. Posts by itself after {item['scheduled_at'][:16].replace('T', ' ')} IST. Add the label **rejected** to stop it.", check=False)
         put(item)
         hist = load("history.json", [])
         save("history.json", hist + [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "sha256": media["sha256"], "created": iso()}])
@@ -273,6 +275,15 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
             if item["issue"]:
                 gh("issue", "comment", str(item["issue"]), "--body", "Held back: " + "; ".join(problems) + ". Fix the facts, then remove and re-add the **approved** label.", check=False)
             continue
+        if not dry:
+            item["tries"] = item.get("tries", 0) + 1
+            if item["tries"] > MAX_TRIES:  # one stuck reel must not hold up every reel behind it
+                out = any(p.get("id") for p in item["platforms"].values())
+                item.update(status="partial" if out else "failed", **({"published_at": iso()} if out else {}))
+                put(item)
+                run.error(f"{item['id']}: given up after {MAX_TRIES} tries")
+                continue
+            put(item)
         video = fetch_video(item, folder)
         if quality.sha(video) != item["media"]["sha256"]:
             run.error(f"{item['id']}: the video file differs from the one that was approved")
@@ -295,6 +306,7 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
                 run.r["published"] += 1
                 run.note(f"{name}: confirmed {st['permalink']}")
             except TokenExpired:
+                item["tries"] -= 1  # not the reel's fault
                 put(item)
                 raise
             except Exception as e:

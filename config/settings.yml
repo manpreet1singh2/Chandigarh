@@ -1,6 +1,7 @@
+# mode: auto     -> every post that passes the fact gates goes out by itself. Nobody has to approve.
 # mode: approval -> every post waits for the "approved" label on its GitHub issue.
 # mode: trusted  -> posts that pass every gate and hit no always_review topic go out by themselves.
-mode: trusted
+mode: auto
 publishing_enabled: true        # set to false to stop all posting
 max_posts_per_day: 1
 # Test windows (IST). Reports compare them once there is enough data.

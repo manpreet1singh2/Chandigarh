@@ -17,6 +17,8 @@ def sandbox(tmp_path, monkeypatch):
         monkeypatch.setattr(m, "DATA", tmp_path / "data")
         monkeypatch.setattr(m, "OUT", tmp_path / "out", raising=False)
     monkeypatch.setattr(ops, "REPO", "")
+    for m in (ops, writer):  # the tests below describe the reviewing modes; auto has its own tests
+        monkeypatch.setattr(m, "config", lambda name: {**core.config(name), "mode": "trusted"} if name == "settings" else core.config(name))
     for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE", "OLLAMA_MODEL"):
         monkeypatch.delenv(k, raising=False)
     return tmp_path
@@ -444,3 +446,32 @@ def test_stories_are_posted_and_retried_separately(ready):
     assert p["instagram"]["story"] and not p["facebook"].get("story") and len(fake.fb) == 1
     go(meta)
     assert ops.items()[0]["platforms"]["facebook"]["story"] and len(fake.fb) == 1
+
+
+# ---------------------------------------------------------------- fully automatic running
+def test_auto_mode_schedules_without_a_person(monkeypatch):
+    monkeypatch.setattr(ops, "config", lambda name: {**core.config(name), "mode": "auto"} if name == "settings" else core.config(name))
+    monkeypatch.setattr(ops.stories, "available", lambda: False)
+    monkeypatch.setattr(ops.writer, "choose", lambda run, n: [{**script(0), "needs_review": ["check me"]}])
+    monkeypatch.setattr(ops, "make", lambda *a: {"video": "v", "cover": "c", "story": "s", "subtitles": "t", "slides": [], "sha256": "x"})
+    with core.Run("produce") as run:
+        ops.produce(run)
+    assert ops.items()[0]["status"] == "approved" and ops.items()[0]["scheduled_at"]
+
+
+def test_a_stuck_reel_is_dropped(ready):
+    fake, meta = ready
+    approve()
+    ops.put({**ops.items()[0], "tries": ops.MAX_TRIES})
+    go(meta)
+    assert ops.items()[0]["status"] == "failed" and fake.ig == []
+
+
+def test_old_ideas_come_round_again_under_a_new_id(monkeypatch):
+    s = script(0)
+    monkeypatch.setattr(writer, "candidates", lambda: [(9, s)])
+    monkeypatch.setattr(writer, "check", lambda s: [])
+    core.save("history.json", [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "created": core.iso()}])
+    assert writer.choose(core.Run("t")) == []
+    core.save("history.json", [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "created": "2020-01-01T00:00:00+05:30"}])
+    assert writer.choose(core.Run("t"))[0]["id"].startswith(s["id"] + "-r")
