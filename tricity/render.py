@@ -10,12 +10,14 @@ import numpy as np
 import skia
 
 from . import draw as d
+from . import scenes
 from .draw import H, W
 
 FPS = 30
 SAFE_X, SAFE_TOP, SAFE_BOTTOM = 72, 230, 1560  # Reels UI covers the area outside this
 OUTRO = 1.3
-PANEL = (72, 770, 936, 560)  # x, y, w, h of the illustration panel
+WIPE = .4  # seconds the scene transition takes
+PANEL = (72, 770, 936, scenes.SH)  # x, y, w, h of the illustration panel
 FLOOR = 1300
 HOST_X, HOST_S, HOST_ROOM, ART_K = 176, .72, 126, .92  # presenter stands left in the panel, artwork on the right
 ACCENT = {"happening": 0xFFFF5A44, "where_to_go": 0xFF4C7DFF, "weekend": 0xFF2FBF82,
@@ -110,10 +112,10 @@ def _headline(pen, text, t, col, y=392, size=88, base=None):
     return y + h
 
 
-def _panel(pen, line, t, col, script, action=None, talking=True):
+def _panel(pen, line, t, col, script, action=None, talking=True, prev=None):
     c = pen.c
     x, y, w, h = PANEL
-    k = d.ease(t / .42)
+    k = d.ease(t / .42) if prev is None else 1
     with _fade(c, d.clamp(.1 + k)):
         with pen.scaled(x + w / 2, y + h / 2, .93 + .07 * k):
             d.shadow(c, x, y, w, h, 38, 30, 18)
@@ -124,21 +126,21 @@ def _panel(pen, line, t, col, script, action=None, talking=True):
             for i in range(5):
                 c.drawLine(x + 40, y + 70 + i * 100, x + w - 40, y + 70 + i * 100, skia.Paint(Color=0x14244066, StrokeWidth=2))
             c.restore()
-            # soft floor shadow, then the illustration itself
-            fp = skia.Paint(Color=0x22244066, AntiAlias=True)
-            c.drawOval(skia.Rect.MakeLTRB(x + 90, FLOOR - 16, x + w - 90, FLOOR + 22), fp)
             c.save()
             c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), 38, 38))
-            c.save()
-            c.translate(HOST_X + HOST_ROOM - 330 * ART_K, FLOOR)  # artwork sits right of the presenter
-            c.scale(ART_K, ART_K)
-            art = line.get("art", "sectors")
-            if art == "calendar":
-                d.calendar(pen, t, line.get("big", ""), line.get("small", ""))
+            c.translate(x, y)
+            host_fn = lambda: d.host(pen, HOST_X - x, scenes.GROUND, t, action or line.get("action", "talk"), 1,
+                                     line.get("mood", "happy"), HOST_S, talking=talking)
+            if prev is not None and t < WIPE:  # previous scene slides out under an accent bar
+                k = d.ease(t / WIPE)
+                scenes.draw_scene(pen, prev[0], prev[1], None)
+                c.save()
+                c.clipRect(skia.Rect.MakeLTRB(0, 0, w * k, h))
+                scenes.draw_scene(pen, line, t, host_fn)
+                c.restore()
+                c.drawRect(skia.Rect.MakeXYWH(w * k - 14, 0, 28, h), skia.Paint(Color=col, AntiAlias=True))
             else:
-                d.PROPS.get(art, d.PROPS["sectors"])(pen, t)
-            c.restore()
-            d.host(pen, HOST_X, FLOOR, t, action or line.get("action", "talk"), 1, line.get("mood", "happy"), HOST_S, talking=talking)
+                scenes.draw_scene(pen, line, t, host_fn)
             c.restore()
 
 
@@ -220,7 +222,11 @@ def frame(canvas, script, timing, cues, t):
     _brand_bar(pen, script)
     _category(pen, script, t=lt + .3, line=line, n=i + 1, total=len(script["lines"]))
     _headline(pen, line["head"], lt, col)
-    _panel(pen, line, lt, col, script, talking=any(a <= t < b for a, b, _ in cues))
+    prev = None
+    if i:
+        pt = timing[i - 1][1] + .12 - (timing[i - 1][0] - .12 if i > 1 else 0)
+        prev = (script["lines"][i - 1], pt + (.5 if i == 1 else 0))
+    _panel(pen, line, lt, col, script, talking=any(a <= t < b for a, b, _ in cues), prev=prev)
     _chip(pen, line.get("chip"), lt, col)
     for a, b, txt in cues:
         if a <= t < b:

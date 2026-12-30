@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 from hashlib import sha1
 from pathlib import Path
 
-from . import quality, render, stories, voice, writer
+from . import discover, quality, render, stories, voice, writer
 from .core import DATA, IST, OUT, HttpError, config, iso, load, now, parse_dt, redact, save
 from .meta import Meta, TokenExpired
 
@@ -110,7 +110,7 @@ def news_state():
 
 def covered_today():
     """Something has already gone out today, or today's news reel is made and waiting to go."""
-    return any((i.get("published_at") or "")[:10] == today() or (i["script"].get("kind") == "story" and i["created"][:10] == today()
+    return any((i.get("published_at") or "")[:10] == today() or (i["script"].get("kind") in ("story", "guide") and i["created"][:10] == today()
                and i["status"] in (*OPEN, "published", "partial")) for i in items())
 
 
@@ -121,10 +121,19 @@ def news_closed():
     return news_state()["attempts"] >= cfg["news_attempts"] or now() >= now().replace(hour=h, minute=m, second=0, microsecond=0)
 
 
+def guide_fallback():
+    return bool(config("settings")["stories"].get("guide_fallback"))
+
+
 def expire_stale_news(run):
-    """News that missed its day is dropped, never posted late."""
+    """News that missed its day is dropped, never posted late. A guide that waited three days makes way for a fresh one."""
     for i in items():
         s = i["script"]
+        if i["status"] in ("awaiting_approval", "approved") and s.get("kind") == "guide" and parse_dt(i["created"]) < now() - timedelta(days=3):
+            i.update(status="expired", why=["the guide waited too long; a fresh one is made when needed"])
+            put(i)
+            run.note(f"{i['id']} expired unposted: the guide is too old")
+            continue
         if i["status"] in ("awaiting_approval", "approved") and s.get("kind") == "story" and s.get("expires_at") and parse_dt(s["expires_at"]) < now():
             i.update(status="expired", why=["the news is too old to post"])
             put(i)
@@ -154,8 +163,16 @@ def produce(run, count=1):
         run.note("no writing model today, so no news can be written")
     if picks:
         save("news-state.json", {**st, "made": True})
-    elif st["attempts"] < cfg["stories"]["news_attempts"]:
+    elif not news_closed():
         return run.skip(f"no usable news yet (attempt {st['attempts']} of {cfg['stories']['news_attempts']}); the next run tries again")
+    elif guide_fallback() and st.get("guide_tries", 0) < 2:
+        # The last news attempt is over and found nothing: a guide stands in. News always had the first chance.
+        st["guide_tries"] = st.get("guide_tries", 0) + 1
+        save("news-state.json", st)
+        picks = writer.choose_guide(run, skip=st.get("guide_failed", []))
+        count = 0 if picks else count
+        if not picks:
+            run.note("no verified guide is ready")
     if news_only and not picks:
         return run.skip(f"no usable news after attempt {st['attempts']}; news_only is on, so no evergreen reel is made")
     waiting = sum(i["status"] in OPEN for i in items())
@@ -170,6 +187,8 @@ def produce(run, count=1):
             media = make(s, run)
         except Exception as e:
             run.error(f"{s['id']}: {e}")
+            if s.get("kind") == "guide":  # the next try takes a different guide
+                save("news-state.json", {**news_state(), "guide_failed": [*news_state().get("guide_failed", []), re.sub(r"-r\d{8}$", "", s["id"])]})
             continue
         item = {"id": s["id"], "ref": "TU" + sha1(s["id"].encode()).hexdigest()[:6].upper(), "status": "awaiting_approval", "created": iso(),
                 "script": s, "media": media, "review_flags": writer.sensitive(s), "scheduled_at": None, "platforms": {}, "issue": None}
@@ -221,6 +240,12 @@ def schedule(item, start=None):
                 schedule(i, datetime(at.year, at.month, at.day, 23, 59, tzinfo=IST))
                 put(i)
             return
+    if item["script"].get("kind") == "guide":
+        # A guide is made only after the news attempts failed, so it goes out now, unless today already has a post.
+        today_ = start.date().isoformat()
+        if not any((i.get("published_at") or "")[:10] == today_ or (i["scheduled_at"][:10] == today_ and i["status"] in OPEN) for i in others):
+            item.update(status="approved", approved_at=iso(), scheduled_at=iso(start))
+            return
     while True:
         at = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
         if at > start and per_day[day.isoformat()] < cfg["max_posts_per_day"]:
@@ -252,8 +277,21 @@ def decide(run, ref, approve=True):
 
 
 # ---------------------------------------------------------------- publish
-def refresh_facts(item):
+def refresh_facts(item, run):
     """Pull in the latest official-page check for this reel's sources."""
+    if item["script"].get("kind") == "guide":
+        gid = re.sub(r"-r\d{8}$", "", item["id"])
+        try:
+            st = discover.refresh_guides(run).get(gid)
+        except Exception:
+            st = load("guides-status.json", {}).get(gid)
+        if not st or st["status"] == "changed":
+            return f"{gid}: the source page has changed"
+        if st["status"] == "verified":
+            for src in item["script"]["sources"]:
+                src["checked_at"] = max(src["checked_at"], st["checked_at"])
+            item["script"]["verified_at"] = min(x["checked_at"] for x in item["script"]["sources"])
+        return None
     status = load("places-status.json", {})
     for src in item["script"]["sources"]:
         for p in config("places")["places"]:
@@ -304,7 +342,8 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
         return run.skip("publishing_enabled is false in config/settings.yml")
     expire_stale_news(run)
     news_only = bool(cfg["stories"].get("news_only"))
-    ready, recent = [i for i in due(force=force) if i["script"].get("kind") == "story" or (not news_only and (force or i["status"] == "publishing" or news_closed()))], iso(now() - timedelta(hours=20))
+    open_now = lambda i: force or i["status"] == "publishing" or news_closed()  # evergreen and guide reels wait until the news attempts are over
+    ready, recent = [i for i in due(force=force) if i["script"].get("kind") == "story" or (i["script"].get("kind") == "guide" and guide_fallback() and open_now(i)) or (not news_only and open_now(i))], iso(now() - timedelta(hours=20))
     no_story = [i for i in items() if cfg.get("post_story") and i["status"] == "published" and i["published_at"] > recent
                 and any(not p.get("story") and p.get("story_tries", 0) < 3 for p in i["platforms"].values())]
     if not ready and not no_story:
@@ -321,7 +360,7 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
     today = now().date().isoformat()
     done_today = sum(1 for i in items() if (i.get("published_at") or "")[:10] == today)
     for item in ready[: max(0, cfg["max_posts_per_day"] - done_today) or (1 if force else 0)]:
-        why = refresh_facts(item)
+        why = refresh_facts(item, run)
         problems = ([why] if why else []) + writer.check(item["script"])
         if problems:
             item["status"], item["why"] = ("expired" if any("passed" in p for p in problems) else "needs_recheck"), problems
@@ -504,9 +543,9 @@ def maintain(run, meta=None):
     stale = [i["id"] for i in items() if i["status"] == "awaiting_approval" and i["created"] < week]
     if stale:
         todo.append(f"Waiting for approval for over a week: {', '.join(stale)}")
-    changed = [k for k, v in load("places-status.json", {}).items() if v["status"] != "verified"]
+    changed = [k for k, v in {**load("places-status.json", {}), **load("guides-status.json", {})}.items() if v["status"] != "verified"]
     if changed:
-        todo.append(f"Official pages changed or unreadable for: {', '.join(changed)}. Update config/places.yml.")
+        todo.append(f"Official pages changed or unreadable for: {', '.join(changed)}. Update config/places.yml or config/guides.yml.")
     for i in items():
         if i["status"] in ("awaiting_approval", "approved") and i["script"].get("expires_at") and parse_dt(i["script"]["expires_at"]) < now():
             i["status"] = "expired"

@@ -77,3 +77,37 @@ def test_presenter_actions_and_labels_render(action, tmp_path):
     with surf as c:
         r.frame(c, s, timing, cues, 6.5)  # end card with the presenter
     assert surf.makeImageSnapshot() is not None
+
+
+from tricity import scenes as sc
+
+
+@pytest.mark.parametrize("art", sorted(d.PROPS) + ["calendar", "unknown_art"])
+def test_scene_for_every_art_and_time(art):
+    import skia
+    surf = skia.Surface(sc.SW, sc.SH)
+    line = {"art": art, "text": "Plain words here.", "head": "Head", "big": "31", "small": "DEC"}
+    for t in (0.0, 1.3, 4.5):
+        with surf as c:
+            sc.draw_scene(d.Pen(c, 0, 0), line, t, None)
+    assert sc.pick(line)[0] in sc.SCENES
+
+
+def test_scene_choice_is_keyword_driven_and_deterministic():
+    assert sc.pick({"art": "sectors", "text": "Red light challans rise", "head": ""})[0] == "drive"
+    assert sc.pick({"art": "city_map", "text": "Cricket match at the stadium", "head": ""})[0] == "cricket"
+    assert sc.pick({"art": "lake", "text": "cricket", "head": ""})[0] == "lake"
+    a = {"art": "bus", "text": "x", "head": "y"}
+    assert sc.pick(a) == sc.pick(a) and sc.camera(a, 1.0) == sc.camera(a, 1.0)
+
+
+def test_transition_frame_renders(tmp_path):
+    import skia
+    s = script("lake", 3)
+    s["lines"][1]["art"] = "concert"
+    timing = [(0, 2), (2.1, 4), (4.1, 6)]
+    cues = r.caption_cues(s, timing)
+    surf = skia.Surface(d.W, d.H)
+    with surf as c:
+        r.frame(c, s, timing, cues, 2.2)
+    assert surf.makeImageSnapshot() is not None

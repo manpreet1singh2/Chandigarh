@@ -17,7 +17,7 @@ Every day it finds a fresh local topic people in Chandigarh, Mohali and Panchkul
 |---|---|---|
 | Daily discovery | 6:47 AM | Reads feeds, event listings and official pages |
 | Daily content production | 7:17 AM and 12:43 PM | Reads the feeds, picks the newest, most talked-about Tricity news, writes, renders and checks one reel, **posts it in the same run**. The 12:43 PM run does nothing if news already went out today |
-| Publishing | every 30 min, 12:37 PM to 11:07 PM | Posts what is due (news first, evergreen reels only if no news could be made today), at most one a day |
+| Publishing | every 30 min, 12:37 PM to 11:07 PM | Posts what is due (news first; a verified Chandigarh guide reel only if the day's last news attempt found none), at most one a day |
 | Analytics report | 10:53 PM | Updates `data/report.md`, sorts comments |
 | Weekly maintenance | Monday 10:11 AM | Checks the token, sources, failures and old queue items |
 

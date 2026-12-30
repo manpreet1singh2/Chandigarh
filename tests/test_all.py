@@ -17,6 +17,7 @@ def sandbox(tmp_path, monkeypatch):
         monkeypatch.setattr(m, "DATA", tmp_path / "data")
         monkeypatch.setattr(m, "OUT", tmp_path / "out", raising=False)
     monkeypatch.setattr(ops, "REPO", "")
+    monkeypatch.setattr(discover, "fetch", lambda url: (_ for _ in ()).throw(core.HttpError("offline in tests")))  # no test touches the network
     for m in (ops, writer):  # the tests below describe the reviewing modes; auto has its own tests
         monkeypatch.setattr(m, "config", lambda name: {**core.config(name), "mode": "trusted", "stories": {**core.config(name)["stories"], "news_only": False}} if name == "settings" else core.config(name))
     for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE", "OLLAMA_MODEL"):
@@ -605,6 +606,7 @@ def test_news_only_never_makes_an_evergreen_reel(monkeypatch):
     monkeypatch.setattr(ops.stories, "available", lambda: True)
     monkeypatch.setattr(ops.stories, "daily", lambda run: [])
     monkeypatch.setattr(ops.writer, "choose", lambda run, n: pytest.fail("an evergreen reel was chosen"))
+    monkeypatch.setattr(ops.writer, "choose_guide", lambda run, skip=(): [])
     for _ in range(4):
         with core.Run("produce") as run:
             ops.produce(run)
@@ -728,3 +730,195 @@ def test_a_topic_failing_once_is_tried_again_later(newsroom):
     assert len(stories.ranked(core.load("discoveries.json"))) == 1
     stories.daily(core.Run("t"))
     assert stories.ranked(core.load("discoveries.json")) == []
+
+
+# ---------------------------------------------------------------- guide fallback
+PAGES = {}
+
+
+def guide_pages(monkeypatch, bad=()):
+    """Serve each guide's evidence strings as if the source pages still print them."""
+    for g in core.config("guides")["guides"]:
+        for src in g["sources"]:
+            PAGES.setdefault(src["url"], set()).update(src["evidence"])
+    pages = {u: "<html><script>x=1</script><p>" + "</p><p>".join(sorted(e - set(bad))) + "</p></html>" for u, e in PAGES.items()}
+    def fetch(url):
+        if url not in pages:
+            raise core.HttpError("offline")
+        return pages[url]
+    monkeypatch.setattr(discover, "fetch", fetch)
+
+
+def fresh_status(**kw):
+    core.save("guides-status.json", {g["id"]: {"status": "verified", "checked_at": core.iso(), "why": "", **kw} for g in core.config("guides")["guides"]})
+
+
+def test_guides_cover_five_themes_and_follow_the_script_format():
+    import re
+    cfg = core.config("guides")
+    assert cfg["themes"] == ["places", "cafes", "gedi", "night", "weekend"]
+    fresh_status()
+    pool = writer.guide_pool(core.load("guides-status.json"))
+    assert len(pool) == len(cfg["guides"])
+    for theme in cfg["themes"]:
+        assert sum(s["theme"] == theme for s in pool) >= 3, theme
+    for s in pool:
+        assert writer.check(s) == [], s["id"]
+        assert 5 <= len(s["lines"]) <= 7 and s["kind"] == "guide" and s["sources"]
+        shown = " ".join([s["cover_title"], s["caption"]] + [x[k] for x in s["lines"] for k in ("text", "head", "chip") if x.get(k)])
+        assert not re.search(r"[\u0900-\u097F]", shown), s["id"]
+        assert all(re.search(r"[\u0900-\u097F]", x["say"]) for x in s["lines"]) and all(x["art"] in __import__("tricity.draw", fromlist=["PROPS"]).PROPS for x in s["lines"])
+        assert s["caption"].count("?") == 1 and 3 <= len(s["hashtags"]) <= 6 and "?" in s["lines"][-1]["text"]
+        assert all(len(x["head"]) <= 26 and len(x.get("chip") or "") <= 22 for x in s["lines"]) and len(s["cover_title"]) <= 32
+    assert all("traffic rules" in " ".join(x["text"] for x in s["lines"]).lower() for s in pool if s["theme"] == "gedi")
+
+
+def test_guide_gate_rejects_unsafe_or_unsourced_wording():
+    fresh_status()
+    s = writer.guide_pool(core.load("guides-status.json"))[0]
+    for edit, reason in ((lambda x: x["lines"][1].update(text="Drunk driving is fun."), "unsafe wording"),
+                         (lambda x: x["lines"][1].update(chip="₹99 only"), "numbers without a source"),
+                         (lambda x: x.update(caption=x["caption"] + " Why not?"), "exactly one question"),
+                         (lambda x: x.update(hashtags=["#a"]), "3 to 6 hashtags"),
+                         (lambda x: x["lines"].__delitem__(slice(4, None)), "expected 5 to 7"),
+                         (lambda x: x.update(caption="This is the best in the world.\n\nOk?"), "banned phrase")):
+        t = json.loads(json.dumps(s))
+        edit(t)
+        assert any(reason in p for p in writer.check(t)), reason
+    gedi = next(x for x in writer.guide_pool(core.load("guides-status.json")) if x["theme"] == "gedi")
+    gedi["lines"] = [{**x, "text": x["text"].replace("traffic rules", "road")} for x in gedi["lines"]]
+    gedi["caption"] = gedi["caption"].replace("traffic rules", "road")
+    assert any("traffic rules" in p for p in writer.check(gedi))
+
+
+def test_guide_facts_are_rechecked_and_never_go_stale_for_good(monkeypatch):
+    guide_pages(monkeypatch)
+    with core.Run("discover") as run:
+        state = discover.refresh_guides(run)
+    assert {v["status"] for v in state.values()} == {"verified"}
+    # a changed page drops only the guides that read it
+    guide_pages(monkeypatch, bad=["Free of cost (ID proof required)"])
+    old = core.load("guides-status.json")
+    core.save("guides-status.json", {k: {**v, "checked_at": core.iso(core.now() - timedelta(days=7))} for k, v in old.items()})
+    with core.Run("discover") as run:
+        state = discover.refresh_guides(run)
+    assert state["guide-places-capitol"]["status"] == "changed" and state["guide-places-sukhna"]["status"] == "verified"
+    assert "guide-places-capitol" not in [s["id"] for s in writer.guide_pool(state)]
+    # the page is fixed: the next daily check brings the guide back by itself
+    guide_pages(monkeypatch)
+    with core.Run("discover") as run:
+        state = discover.refresh_guides(run)
+    assert state["guide-places-capitol"]["status"] == "verified"
+    # an outage keeps the last good check, which is what the 10-day gate then judges
+    monkeypatch.setattr(discover, "fetch", lambda url: (_ for _ in ()).throw(core.HttpError("down")))
+    core.save("guides-status.json", {k: {**v, "checked_at": core.iso(core.now() - timedelta(days=7))} for k, v in state.items()})
+    with core.Run("discover") as run:
+        kept = discover.refresh_guides(run)
+    assert kept["guide-places-capitol"]["checked_at"] == core.load("guides-status.json")["guide-places-capitol"]["checked_at"] and kept["guide-places-capitol"]["status"] == "verified"
+    core.save("guides-status.json", {k: {**v, "checked_at": core.iso(core.now() - timedelta(days=12))} for k, v in state.items()})
+    with core.Run("t") as run:
+        assert writer.choose_guide(run) == []   # stale and unreachable: held, with the reason in the run notes
+    assert any("re-checking" in n for n in run.r["notes"])
+
+
+def test_choose_guide_rotates_themes_and_does_not_repeat_for_weeks(monkeypatch):
+    guide_pages(monkeypatch)
+    seen, themes = [], []
+    for day in range(14):
+        with core.Run("t") as run:
+            g = writer.choose_guide(run)[0]
+        seen.append(g["id"])
+        themes.append(g["theme"])
+        core.save("history.json", core.load("history.json", []) + [{"id": g["id"], "title": g["title"], "pillar": g["pillar"], "created": core.iso(core.now() - timedelta(days=14 - day))}])
+    assert len(set(seen)) == 14
+    assert themes[:5] == core.config("guides")["themes"] and set(themes[:5]) == set(themes[5:10])
+
+
+def attempt(monkeypatch, picks_news=None):
+    monkeypatch.setattr(ops.stories, "available", lambda: True)
+    monkeypatch.setattr(ops.stories, "daily", lambda run: picks_news or [])
+    monkeypatch.setattr(ops, "make", lambda s, run, folder=None: {"video": "v.mp4", "cover": "c.jpg", "story": "s.jpg", "subtitles": "s.srt", "slides": [], "seconds": 20, "voice": "edge", "sha256": "x"})
+    with core.Run("produce") as run:
+        ops.produce(run)
+    return run
+
+
+def test_guide_is_made_only_after_the_last_news_attempt_fails(monkeypatch):
+    guide_pages(monkeypatch)
+    for n in (1, 2):
+        run = attempt(monkeypatch)
+        assert run.r["status"] == "skipped" and ops.items() == [], n
+    run = attempt(monkeypatch)
+    item = ops.items()[0]
+    assert len(ops.items()) == 1 and item["script"]["kind"] == "guide" and item["status"] == "approved" and run.r["status"] != "skipped"
+    assert abs((core.parse_dt(item["scheduled_at"]) - core.now()).total_seconds()) < 5   # goes out today, not tomorrow
+    assert ops.covered_today()
+    run = attempt(monkeypatch)                       # a later run never makes a second one
+    assert len(ops.items()) == 1 and run.r["status"] == "skipped"
+
+
+def test_news_beats_the_guide(monkeypatch):
+    guide_pages(monkeypatch)
+    news = {"id": "news-1", "pillar": "updates", "kind": "story", "title": "News", "cover_title": "News", "caption": "c", "hashtags": ["#a"], "lines": [], "sources": [], "facts": []}
+    monkeypatch.setattr(ops.writer, "choose_guide", lambda run, skip=(): pytest.fail("a guide was chosen although news exists"))
+    monkeypatch.setattr(ops.writer, "sensitive", lambda s: [])
+    attempt(monkeypatch, [news])
+    assert [i["script"]["kind"] for i in ops.items()] == ["story"]
+
+
+def test_guide_never_posts_before_the_news_window_closes_and_news_goes_first(monkeypatch):
+    evergreen_allowed(monkeypatch)
+    ops.put(item_for("g1", "guide", "approved", at="2020-01-01T12:30:00+05:30"))
+    monkeypatch.setattr(ops, "now", lambda: core.now().replace(hour=9, minute=0))
+    def go_publish():
+        with core.Run("publish") as run:
+            ops.publish(run, meta=Meta())
+        return run.r["notes"][-1]
+    assert "nothing is approved and due" in go_publish()
+    core.save("news-state.json", {"date": ops.today(), "attempts": 2, "made": False})
+    assert "secrets are not set" in go_publish()
+    ops.put(item_for("n1", "story", "approved", at="2020-01-01T12:30:00+05:30"))
+    assert [i["id"] for i in ops.due()][0] == "n1"
+    off = ops.config
+    monkeypatch.setattr(ops, "config", lambda name: {**off(name), "stories": {**off(name)["stories"], "guide_fallback": False, "news_only": True}} if name == "settings" else off(name))
+    ops.items()
+    for i in ops.items():
+        if i["id"] == "n1":
+            i.update(status="published", published_at=core.iso())
+            ops.put(i)
+    assert "nothing is approved and due" in go_publish()   # fallback switched off: no guide
+
+
+def test_cheap_check_allows_the_guide_run_once_attempts_are_used(tmp_path):
+    from tricity import needed
+    root = tmp_path / "r"
+    (root / "config").mkdir(parents=True)
+    (root / "data/queue").mkdir(parents=True)
+    today = core.now().date().isoformat()
+    cfg = lambda fb: (root / "config/settings.yml").write_text(f"stories:\n  news_attempts: 2\n  guide_fallback: {fb}\n")
+    cfg("true")
+    (root / "data/news-state.json").write_text(json.dumps({"date": today, "attempts": 2}))
+    assert needed.needed(root)
+    (root / "data/news-state.json").write_text(json.dumps({"date": today, "attempts": 3, "guide_tries": 2}))
+    assert not needed.needed(root)
+    (root / "data/news-state.json").write_text(json.dumps({"date": today, "attempts": 3, "guide_tries": 1}))
+    cfg("false")
+    assert not needed.needed(root)
+    (root / "data/queue/g.json").write_text(json.dumps({"status": "approved", "created": today, "script": {"kind": "guide"}}))
+    cfg("true")
+    assert not needed.needed(root)
+
+
+def test_a_guide_that_fails_to_render_is_replaced_by_another_one(monkeypatch):
+    guide_pages(monkeypatch)
+    monkeypatch.setattr(ops.stories, "available", lambda: True)
+    monkeypatch.setattr(ops.stories, "daily", lambda run: [])
+    tried = []
+    def broken(s, run, folder=None):
+        tried.append(s["id"])
+        raise RuntimeError("video rejected")
+    monkeypatch.setattr(ops, "make", broken)
+    for _ in range(4):
+        with core.Run("produce") as run:
+            ops.produce(run)
+    assert len(tried) == 2 and tried[0] != tried[1] and ops.items() == []   # two tries, then it stops for the day

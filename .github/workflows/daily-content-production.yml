@@ -2,6 +2,7 @@ name: Daily content production
 on:
   # Three news attempts a day. GitHub starts scheduled runs hours late, so each has wide margins:
   # 7:17 AM IST, 12:43 PM IST and 6:00 PM IST. Once a news reel is made or posted the later runs end in seconds.
+  # Only if the last attempt finds no news, a verified guide reel (config/guides.yml) is made and posted instead.
   schedule: [{cron: "47 1 * * *"}, {cron: "13 7 * * *"}, {cron: "30 12 * * *"}]
   workflow_dispatch:
     inputs:

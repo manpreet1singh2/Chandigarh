@@ -106,6 +106,85 @@ def event(e):
     return _finish(s, [json.dumps(e, ensure_ascii=False), when, lines[2].get("chip", "")], e["sources"], e["date"] + "T00:00:00+05:30", review)
 
 
+# ---------------------------------------------------------------- guides (fallback when a day has no news)
+GUIDE_BAD = re.compile(r"\b(drunk|drink|drinking|alcohol|liquor|booze|pub|race|racing|stunt|stunts|overspeed|overspeeding|rash|wheelie)\b", re.I)
+GUIDE_DAYS = 21
+
+
+def guide_script(g, status):
+    """One guide from config/guides.yml, dated by the latest successful read of its source pages."""
+    st = status[g["id"]]
+    s = {"id": g["id"], "pillar": config("guides")["pillars"][g["theme"]], "kind": "guide", "format": "guide", "theme": g["theme"], "title": g["title"],
+         "cover_title": g["cover_title"], "mood": "warm", "lines": json.loads(json.dumps(g["lines"])), "caption": g["caption"].strip(), "hashtags": list(g["hashtags"])}
+    srcs = [{"label": x["label"], "url": x["url"], "checked_at": st["checked_at"]} for x in g["sources"]]
+    return _finish(s, list(g["facts"]), list({x["url"]: x for x in srcs}.values()))
+
+
+def guide_problems(s):
+    """Extra rules for guide reels: shape, hook, one question, save/share prompt, 3 to 6 hashtags, safe driving."""
+    bad, ls = [], s["lines"]
+    if not 5 <= len(ls) <= 7:
+        bad.append(f"guide has {len(ls)} lines; expected 5 to 7")
+    if not ls or not 4 <= len(ls[0]["text"].split()) <= 16:
+        bad.append("guide needs a hook as its first line")
+    last = ls[-1]["text"] if ls else ""
+    if "?" not in last or not re.search(r"\b(save|share|send|comment|tell)\b", last, re.I):
+        bad.append("last line needs a question and a save/share prompt")
+    cap = s.get("caption", "")
+    first = cap.split("\n", 1)[0].strip()
+    if not first or len(first) > 110:
+        bad.append("caption needs a short strong first line")
+    if cap.count("?") != 1:
+        bad.append("caption needs exactly one question")
+    if not 3 <= len(s.get("hashtags", [])) <= 6:
+        bad.append("caption needs 3 to 6 hashtags")
+    body = " ".join([cap, s["cover_title"], *(x["text"] for x in ls)]).lower()
+    bad += [f"unsafe wording: {m}" for m in sorted({m.lower() for m in GUIDE_BAD.findall(body)})]
+    if s.get("theme") == "gedi" and "traffic rules" not in body:
+        bad.append("gedi route reel must say follow traffic rules")
+    if s.get("theme") == "night" and "way home" not in body:
+        bad.append("night reel must say to plan the way home")
+    return bad
+
+
+def guide_pool(status):
+    """Every guide whose source pages were read successfully."""
+    return [guide_script(g, status) for g in config("guides")["guides"] if status.get(g["id"], {}).get("status") == "verified"]
+
+
+def choose_guide(run, skip=()):
+    """The next guide: the theme used longest ago first, then the guide not seen for longest. One used in the last GUIDE_DAYS comes back only if nothing else is left."""
+    from . import discover
+    try:
+        status = discover.refresh_guides(run)  # re-reads only pages whose last check is older than 5 days, so facts cannot go stale quietly
+    except Exception as e:
+        run.note(f"guide sources could not be re-checked ({type(e).__name__}); using the last check")
+        status = load("guides-status.json", {})
+    cfg, hist = config("guides"), load("history.json", [])
+    base = lambda i: re.sub(r"-r\d{8}$", "", i)
+    last_used = {}
+    for h in hist:
+        last_used[base(h["id"])] = max(h.get("created", ""), last_used.get(base(h["id"]), ""))
+    theme_of = {g["id"]: g["theme"] for g in cfg["guides"]}
+    theme_last = {t: max([v for k, v in last_used.items() if theme_of.get(k) == t] or [""]) for t in cfg["themes"]}
+    ok = []
+    for s in guide_pool(status):
+        problems = check(s)
+        if problems:
+            run.note(f"guide {s['id']} not usable: {'; '.join(problems)}")
+        elif s["id"] not in skip:
+            ok.append(s)
+    if not ok:
+        return []
+    cut = iso(now() - timedelta(days=GUIDE_DAYS))
+    pool = [s for s in ok if last_used.get(s["id"], "") < cut] or ok
+    order = {t: i for i, t in enumerate(cfg["themes"])}
+    best = min(pool, key=lambda s: (theme_last[s["theme"]], last_used.get(s["id"], ""), order[s["theme"]], s["id"]))
+    if best["id"] in last_used:  # coming round again: a new id so publishing does not take it for the old post
+        best = {**best, "id": f"{best['id']}-r{now():%Y%m%d}"}
+    return [best]
+
+
 # ---------------------------------------------------------------- language model (optional)
 PROMPT = """You write short vertical-video scripts for Update24 Chandigarh, a local guide to Chandigarh, Mohali and Panchkula.
 Voice: a knowledgeable local friend. Plain, natural English. No hype, no filler, no emojis, no greeting, never claim you visited.
@@ -187,6 +266,8 @@ def check(s, today=None):
         bad.append("contains a phone number or email address")
     if not s.get("sources"):
         bad.append("no source")
+    if s.get("kind") == "guide":
+        bad += guide_problems(s)
     ref = parse_dt(today) if today else now()
     if s.get("expires_at") and parse_dt(s["expires_at"]) < ref:
         bad.append("event date has passed")

@@ -13,7 +13,8 @@ expected_accounts:              # publishing refuses every account not listed he
   instagram: [update24chandigarh]
   facebook: ["Update24 Chandigarh"]
 stories:                        # the daily story from real local news
-  news_only: true               # only real news is ever made or posted: evergreen/guide reels are switched off
+  news_only: true               # only real news is made or posted, plus the guide fallback below: places/budget/event evergreen reels stay off
+  guide_fallback: true          # if the day's last news attempt (or news_cutoff) finds no usable news, post one verified Chandigarh guide from config/guides.yml instead; news always goes first, still max_posts_per_day
   max_age_days: 2               # only the newest news is considered
   shelf_life_hours: 30          # news that has not gone out by then expires instead of posting late
   news_attempts: 3              # production runs a day that try to find news (later runs are cheap if an earlier one posted)

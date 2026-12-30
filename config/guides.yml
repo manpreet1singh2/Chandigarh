@@ -1,0 +1,458 @@
+# Evergreen "Chandigarh guide" reels. They are used ONLY when the day's last news attempt found no usable news
+# (stories.guide_fallback in settings.yml) and only while every `evidence` string is still printed on its source page.
+# The daily discovery run re-reads each page (robots.txt respected) and writes data/guides-status.json, so the facts never
+# go stale silently: a changed page drops the guide and the weekly check opens an issue; an unreachable page keeps the last good check.
+# Rules: facts come from the pages named in `sources` (official tourism pages, Wikipedia, ChandigarhBytes), areas and streets
+# are preferred to single businesses, no rankings, no "best in the world", no prices or timings that are not on the page.
+# Language: say = Hindi in Devanagari; text, head, chip, cover_title, caption are English. 5 to 7 lines, hook first, question and save/share last.
+# Verified on 2026-12-31 by reading each page. Theme order of rotation: places, cafes, gedi, night, weekend.
+themes: [places, cafes, gedi, night, weekend]
+pillars: {places: where_to_go, cafes: where_to_go, gedi: discoveries, night: weekend, weekend: weekend}
+guides:
+  # ------------------------------------------------------------ places
+  - id: guide-places-capitol
+    theme: places
+    title: Capitol Complex visiting guide
+    cover_title: A free World Heritage site
+    facts: ["Capitol Complex, Sector 1", "UNESCO World Heritage Site", "entry free, ID proof required", "guided tours at 10 AM, 12 noon and 3 PM", "reach 15 minutes before the tour", "Monday to Friday inside the buildings", "Saturday and Sunday view from outside only", "Open Hand Monument", "open to give, open to receive"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/capitol-complex"
+        evidence: ["UNESCO World Heritage", "Free of cost (ID proof required)", "Guided Tours : 10:00 a.m.; 12:00 noon and 3:00 p.m.", "reach 15 minutes before", "View from outside only", "open to give, open to receive"]
+    lines:
+      - {say: "चंडीगढ़ की एक जगह यूनेस्को की वर्ल्ड हेरिटेज लिस्ट में है। जानते हो कौन सी?", text: "One place in Chandigarh is a UNESCO World Heritage Site. Know which one?", head: "A World Heritage site", art: building, action: walk, chip: "Sector 1", mood: wow}
+      - {say: "कैपिटल कॉम्प्लेक्स, सेक्टर एक। एंट्री फ़्री है, बस आईडी प्रूफ़ साथ रखना।", text: "Capitol Complex, Sector 1. Entry is free, just carry an ID proof.", head: "Free, with ID", art: document, action: point, chip: "Free entry"}
+      - {say: "गाइडेड टूर सुबह दस, दोपहर बारह और तीन बजे होते हैं।", text: "Guided tours run at 10 AM, 12 noon and 3 PM.", head: "Tour timings", art: clock, action: hold, chip: "10 AM, 12, 3 PM"}
+      - {say: "टूर से पंद्रह मिनट पहले पहुँचो, रजिस्ट्रेशन होता है।", text: "Reach 15 minutes before the tour to register.", head: "Come 15 min early", art: checklist, action: think}
+      - {say: "सोमवार से शुक्रवार इमारतों के अंदर जा सकते हो। शनिवार और रविवार सिर्फ़ बाहर से देखना होगा।", text: "Monday to Friday you can go inside. On Saturday and Sunday it is outside view only.", head: "Weekday or weekend?", art: building, action: point, chip: "Weekends: outside only"}
+      - {say: "ओपन हैंड मॉन्यूमेंट का मतलब है, देने के लिए खुला, लेने के लिए खुला।", text: "The Open Hand Monument means open to give, open to receive.", head: "The Open Hand", art: sectors, action: talk}
+      - {say: "क्या तुमने कभी गाइडेड टूर लिया है? सेव कर लो और दोस्त को भेजो।", text: "Have you ever taken the guided tour? Save this and send it to a friend.", head: "Your turn", art: city_map, action: wave}
+    caption: |-
+      One of Chandigarh's most famous places is free to enter.
+
+      Capitol Complex, Sector 1, is a UNESCO World Heritage Site. Bring an ID proof. Guided tours run at 10 AM, 12 noon and 3 PM, so reach 15 minutes early. You can go inside the buildings Monday to Friday; on Saturday and Sunday it is outside view only.
+
+      Have you ever taken the guided tour?
+    hashtags: ["#CapitolComplex", "#Chandigarh", "#Tricity", "#LeCorbusier", "#ChandigarhDiaries"]
+
+  - id: guide-places-rock-garden
+    theme: places
+    title: Rock Garden visiting guide
+    cover_title: A garden made from waste
+    facts: ["Rock Garden, Sector 1", "35 acre garden", "made from home waste and industrial items", "bangles, ceramic pots, tiles, bottles and electric waste", "Nek Chand started in 1957", "14 chambers", "adult ticket Rs. 30", "children Rs. 10", "2 to 3 hours needed", "9 AM to 6 PM from 1 October to 31 March", "9 AM to 7:30 PM from 1 April to 30 September"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/rock-garden"
+        evidence: ["35 acre", "bangles, ceramic pots, tiles, bottles and Electric waste", "NEK CHAND", "in 1957", "14 different chambers", "Adults – Rs. 30", "Children – Rs. 10", "Time Needed : 2 to 3 hours", "9:00 AM to 6:00 PM (1st October to 31st March)"]
+    lines:
+      - {say: "बोलो, चूड़ियों और टूटे टाइल्स से पूरा गार्डन बन सकता है क्या?", text: "Can a whole garden be built from bangles and broken tiles?", head: "Garden from scrap", art: rock_garden, action: shrug, mood: wow}
+      - {say: "रॉक गार्डन, सेक्टर एक। पैंतीस एकड़ में फैला है।", text: "Rock Garden, Sector 1, spreads across 35 acres.", head: "35 acres", art: rock_garden, action: point, chip: "Sector 1"}
+      - {say: "सब कुछ घर और इंडस्ट्री के कचरे से बना है। चूड़ियाँ, चीनी मिट्टी के बर्तन, बोतलें।", text: "Everything is made from home and industrial waste. Bangles, ceramic pots, bottles.", head: "Made from waste", art: tree, action: hold}
+      - {say: "नेक चंद ने इसे उन्नीस सौ सत्तावन में चुपचाप बनाना शुरू किया था।", text: "Nek Chand began building it quietly in 1957.", head: "Nek Chand", art: rock_garden, action: think, chip: "Since 1957"}
+      - {say: "बड़ों का टिकट तीस रुपये का है, और बच्चों का दस रुपये।", text: "An adult ticket is ₹30, and a child's is ₹10.", head: "Ticket price", art: wallet, action: hold, chip: "₹30 adult, ₹10 child"}
+      - {say: "घूमने के लिए दो से तीन घंटे रखना। सर्दियों में गेट शाम छह बजे बंद होता है।", text: "Keep 2 to 3 hours free. In winter the gate closes at 6 PM.", head: "Plan your time", art: clock, action: point, chip: "2 to 3 hours"}
+      - {say: "तुम्हें सबसे ज़्यादा क्या पसंद आएगा, मूर्तियाँ या झरना? सेव करो और दोस्त को भेजो।", text: "What would you enjoy more, the sculptures or the waterfall? Save this and share it.", head: "Your pick?", art: city_map, action: wave}
+    caption: |-
+      A garden built from bangles, tiles and bottles is waiting in Sector 1.
+
+      Rock Garden, Sector 1, covers 35 acres and is made from home and industrial waste. Nek Chand began it in 1957. Adult ticket ₹30, children ₹10. Keep 2 to 3 hours. From 1 October to 31 March it is open 9 AM to 6 PM.
+
+      What would you enjoy more, the sculptures or the waterfall?
+    hashtags: ["#RockGarden", "#NekChand", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-places-sukhna
+    theme: places
+    title: Sukhna Lake visiting guide
+    cover_title: Sukhna Lake, beyond the walk
+    facts: ["Sukhna Lake, Sector 1", "3 sq km lake created in 1958", "Sukhna Choe stream from the Shivalik hills", "National Wetland", "migratory birds in winter", "2 seater and 4 seater pedal boats, shikara, solar cruise", "Garden of Silence at the end of the lake", "open daily 5 AM to 9 PM", "free entry"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/sukhna-lake"
+        evidence: ["3 sq. km rainfed lake created in 1958", "Sukhna Choe", "National Wetland", "Migratory Birds", "2 seater and 4 seater", "Shikara boat, Solar cruise", "Garden of Silence", "5:00 AM to 9:00 PM", "Free of cost"]
+    lines:
+      - {say: "सुखना लेक पर सिर्फ़ टहलना है, या कुछ और भी कर सकते हैं?", text: "Is Sukhna Lake only for a walk, or is there more to do?", head: "More than a walk", art: lake, action: shrug, mood: wow}
+      - {say: "ये लेक उन्नीस सौ अट्ठावन में बनी थी, शिवालिक की पहाड़ियों से आने वाली सुखना चोय को रोककर।", text: "The lake was created in 1958 by damming the Sukhna Choe from the Shivalik hills.", head: "Created in 1958", art: water, action: point, chip: "3 sq km"}
+      - {say: "ये नेशनल वेटलैंड घोषित है, और सर्दियों में यहाँ प्रवासी पंछी आते हैं।", text: "It is a declared National Wetland, and migratory birds visit in winter.", head: "A National Wetland", art: lake, action: think, chip: "Winter birds"}
+      - {say: "बोटिंग में दो और चार सीट वाली पैडल बोट, शिकारा और सोलर क्रूज़ हैं।", text: "Boating has 2 and 4 seater pedal boats, a shikara and a solar cruise.", head: "Boating options", art: lake, action: point}
+      - {say: "लेक के आख़िर में गार्डन ऑफ़ साइलेंस है, जहाँ बुद्ध की मूर्ति है।", text: "At the far end is the Garden of Silence, with a seated Buddha.", head: "Garden of Silence", art: garden, action: walk}
+      - {say: "एंट्री फ़्री है, और खुलने का समय सुबह पाँच से रात नौ बजे तक।", text: "Entry is free, and it is open from 5 AM to 9 PM.", head: "Free entry", art: clock, action: hold, chip: "5 AM to 9 PM"}
+      - {say: "तुम सुबह जाते हो या शाम को? सेव करो और साथ चलने वाले को भेजो।", text: "Morning or evening person? Save this and send it to your walking partner.", head: "Morning or evening?", art: city_map, action: wave}
+    caption: |-
+      Sukhna Lake is more than a walk.
+
+      Sector 1. Created in 1958 on the Sukhna Choe, a declared National Wetland, with migratory birds in winter. Boating has pedal boats, a shikara and a solar cruise. The Garden of Silence is at the far end. Free entry, open 5 AM to 9 PM.
+
+      Do you go in the morning or the evening?
+    hashtags: ["#SukhnaLake", "#Chandigarh", "#Tricity", "#ChandigarhDiaries", "#Update24Chandigarh"]
+
+  - id: guide-places-architecture-museum
+    theme: places
+    title: Chandigarh Architecture Museum guide
+    cover_title: How was Chandigarh planned?
+    facts: ["Chandigarh Architecture Museum, Sector 10C", "set up in 1997", "4 levels", "open Tuesday to Sunday", "10 AM to 5 PM", "adult ticket Rs. 10", "camera Rs. 10", "children below 18 free", "terrace with Shivalik hills in the backdrop", "Le Corbusier and his team"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/museums/chandigarh_architecture_museum"
+        evidence: ["set up in 1997", "Level 4", "Tuesday to Sunday", "10:00 AM to 05:00 PM", "Above 18 years - Rs. 10", "Children Below 18 years/School Groups - Free", "Le-Corbusier", "backdrop of Shivalik hills"]
+    lines:
+      - {say: "चंडीगढ़ जैसा शहर प्लान कैसे हुआ? इसका जवाब एक म्यूज़ियम में है।", text: "How was a city like Chandigarh planned? A museum has the answer.", head: "The city's blueprint", art: museum, action: think, mood: wow}
+      - {say: "चंडीगढ़ आर्किटेक्चर म्यूज़ियम, सेक्टर दस सी में है, और उन्नीस सौ सत्तानवे में बना।", text: "The Chandigarh Architecture Museum, in Sector 10C, was set up in 1997.", head: "Sector 10C", art: sectors, action: point, chip: "Set up in 1997"}
+      - {say: "ये चार मंज़िलों में बँटा है। नीचे बँटवारे की कहानी, ऊपर ले कॉर्बुज़िए की टीम।", text: "It has 4 levels: the Partition story below, Le Corbusier's team above.", head: "Four levels", art: building, action: hold, chip: "4 levels"}
+      - {say: "सबसे ऊपर छत है, जहाँ से शिवालिक की पहाड़ियाँ दिखती हैं।", text: "The top level is a terrace with the Shivalik hills behind it.", head: "A terrace view", art: tree, action: walk}
+      - {say: "ये मंगलवार से रविवार, सुबह दस से शाम पाँच बजे तक खुला है। सोमवार को बंद है।", text: "It is open Tuesday to Sunday, 10 AM to 5 PM. Closed on Monday.", head: "Check the day", art: clock, action: point, chip: "10 AM to 5 PM"}
+      - {say: "बड़ों का टिकट दस रुपये का है, और अठारह साल से छोटों की एंट्री फ़्री है।", text: "An adult ticket is ₹10, and entry is free below 18.", head: "Ticket price", art: wallet, action: hold, chip: "₹10 adult"}
+      - {say: "तुम्हारा फ़ेवरेट सेक्टर कौन सा है? सेव करो और अपने आर्किटेक्ट दोस्त को भेजो।", text: "Which sector is your favourite? Save this and send it to your architect friend.", head: "Your sector?", art: city_map, action: wave}
+    caption: |-
+      Chandigarh's planning story is told inside one museum.
+
+      The Chandigarh Architecture Museum, Sector 10C, was set up in 1997 and has 4 levels, from the Partition story to the work of Le Corbusier and his team. Open Tuesday to Sunday, 10 AM to 5 PM. Adult ticket ₹10, free below 18.
+
+      Which sector is your favourite?
+    hashtags: ["#ChandigarhMuseum", "#LeCorbusier", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  # ------------------------------------------------------------ cafes
+  - id: guide-cafes-sector17
+    theme: cafes
+    title: Sector 17 Plaza cafe area guide
+    cover_title: Coffee in the heart of the city
+    facts: ["Sector 17 Plaza", "open-air cafes and brand outlets", "shopping and entertainment hub", "Sector 17 entry free", "street shows, music performances and festive events on the plaza stage"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/shopping"
+        evidence: ["Sector 17 Plaza", "open-air cafés and brand outlets"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/theater-and-concerts"
+        evidence: ["Sector 17 Plaza Stage", "Street shows, music performances, festive events"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism"
+        evidence: ["Sector – 17 Free"]
+    lines:
+      - {say: "चाय या कॉफ़ी पीनी है, और साथ में खुली हवा चाहिए? सेक्टर सत्रह चलो।", text: "Want tea or coffee with open air? Head to Sector 17.", head: "Cafe time", art: cafe, action: walk, mood: wow, chip: "Sector 17"}
+      - {say: "टूरिज़्म डिपार्टमेंट इसे शहर का आइकॉनिक शॉपिंग और एंटरटेनमेंट हब कहता है।", text: "The tourism department calls it the city's iconic shopping and entertainment hub.", head: "The city's hub", art: shopping, action: point}
+      - {say: "सेक्टर सत्रह प्लाज़ा में खुले आसमान के नीचे बैठने वाले कैफ़े हैं।", text: "Sector 17 Plaza has open-air cafes where you can sit outside.", head: "Open-air cafes", art: cafe, action: hold, chip: "Open-air seating"}
+      - {say: "प्लाज़ा के स्टेज पर स्ट्रीट शो, म्यूज़िक और त्योहारों के प्रोग्राम होते हैं।", text: "The plaza stage hosts street shows, music and festive events.", head: "Shows on the plaza", art: concert, action: point}
+      - {say: "यहाँ घूमने की एंट्री फ़्री है, तो बजट बस आपकी कॉफ़ी का है।", text: "Walking in costs nothing, so your budget is only the coffee.", head: "Free to walk in", art: wallet, action: shrug, chip: "Free entry"}
+      - {say: "कैफ़े के टाइमिंग हर जगह अलग होते हैं, इसलिए जाने से पहले एक बार चेक कर लेना।", text: "Cafe timings differ, so check once before you go.", head: "Check timings", art: clock, action: think}
+      - {say: "तुम्हारी पहली कॉफ़ी डेट कहाँ हुई थी? सेव करो और उन्हें भेज दो।", text: "Where was your first coffee date? Save this and send it to them.", head: "Your story?", art: phone, action: wave}
+    caption: |-
+      Your next coffee plan is already free to walk into.
+
+      Sector 17 Plaza is described by Chandigarh Tourism as the city's iconic shopping and entertainment hub, with open-air cafes and brand outlets. Its stage hosts street shows, music and festive events. Timings differ by cafe, so check before you go.
+
+      Where was your first coffee date?
+    hashtags: ["#Sector17", "#ChandigarhCafes", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-cafes-malls
+    theme: cafes
+    title: Mall food courts and eateries in Chandigarh
+    cover_title: Cafe stops for any weather
+    facts: ["Elante Mall, Industrial Area Phase 1", "largest mall in the region, restaurants", "City Centre DLF Mall, IT Park area", "food court", "Centra Mall, Industrial Area Phase 2", "shopping and eateries", "3 malls"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/multiplexes-and-malls"
+        evidence: ["Elante Mall, Industrial Area Phase I", "Largest mall in the region", "international brands, entertainment, restaurants", "City Centre DLF Mall, IT Park area", "food court", "Centra Mall, Industrial Area Phase II", "shopping and eateries"]
+    lines:
+      - {say: "बारिश हो या गर्मी, कॉफ़ी का प्लान नहीं रुकना चाहिए। तीन इंडोर इलाके नोट करो।", text: "Rain or heat, the coffee plan should not stop. Note 3 indoor areas.", head: "Weather-proof plans", art: weather, action: shrug, mood: wow}
+      - {say: "पहला, एलांटे मॉल, इंडस्ट्रियल एरिया फ़ेज़ एक। टूरिज़्म साइट इसे इलाके का सबसे बड़ा मॉल बताती है।", text: "First, Elante Mall, Industrial Area Phase 1, the region's largest mall.", head: "Elante Mall", art: shopping, action: point, chip: "Industrial Area Ph 1"}
+      - {say: "वहाँ इंटरनेशनल ब्रांड्स, एंटरटेनमेंट और रेस्टोरेंट्स हैं।", text: "It has international brands, entertainment and restaurants.", head: "Food and fun", art: cafe, action: hold}
+      - {say: "दूसरा, सिटी सेंटर डीएलएफ मॉल, आईटी पार्क के पास। यहाँ फ़ूड कोर्ट है।", text: "Second, City Centre DLF Mall near the IT Park. It has a food court.", head: "City Centre", art: cafe, action: point, chip: "IT Park area"}
+      - {say: "तीसरा, सेंट्रा मॉल, इंडस्ट्रियल एरिया फ़ेज़ दो, जहाँ शॉपिंग के साथ खाने की जगहें हैं।", text: "Third, Centra Mall, Industrial Area Phase 2, with shopping and eateries.", head: "Centra Mall", art: shopping, action: walk, chip: "Industrial Area Ph 2"}
+      - {say: "कौन सा आउटलेट खुला है, ये जाने से पहले मॉल के पेज पर देख लेना।", text: "Check which outlets are open on the mall's own page before you go.", head: "Check before you go", art: phone, action: think}
+      - {say: "तुम्हारा मॉल वाला फ़ेवरेट कैफ़े कौन सा है? कमेंट में बताओ और दोस्त को भेजो।", text: "Which is your favourite mall cafe? Comment and share this with a friend.", head: "Your pick?", art: cafe, action: wave}
+    caption: |-
+      Rain or heat, here are 3 indoor spots for your next cafe plan.
+
+      Elante Mall (Industrial Area Phase 1) is called the largest mall in the region by Chandigarh Tourism. City Centre DLF Mall (IT Park area) has a food court. Centra Mall (Industrial Area Phase 2) has shopping and eateries. Check outlet timings first.
+
+      Which is your favourite mall cafe?
+    hashtags: ["#ChandigarhCafes", "#ChandigarhFood", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-cafes-sector8-9
+    theme: cafes
+    title: Sector 8 and 9 restaurant and cafe belt
+    cover_title: Where Chandigarh sits and eats
+    facts: ["Sector 8 has famous brands and restaurants", "Sector 9 has fine-dining restaurants and contemporary cafes", "Sector 10 has restaurants and dhabas", "sectors 8, 9 and 10", "3 sectors"]
+    sources:
+      - label: ChandigarhBytes
+        url: "https://chandigarhbytes.com/chandigarhs-top-5-authentic-gedi-routes/"
+        evidence: ["This area has lots of famous brands and restaurants", "fine-dining restaurants, and contemporary cafés", "restaurants and dhabas"]
+    lines:
+      - {say: "चंडीगढ़ में कैफ़े ढूँढ रहे हो? तीन सेक्टर एक साथ देखो।", text: "Looking for cafes in Chandigarh? Look at 3 sectors together.", head: "Three sectors", art: city_map, action: point, mood: wow, chip: "Sectors 8, 9, 10"}
+      - {say: "सेक्टर आठ में कई जाने-माने ब्रांड और रेस्टोरेंट हैं।", text: "Sector 8 has many well-known brands and restaurants.", head: "Sector 8", art: shopping, action: hold}
+      - {say: "सेक्टर नौ में फ़ाइन-डाइनिंग रेस्टोरेंट और मॉडर्न कैफ़े हैं।", text: "Sector 9 has fine-dining restaurants and contemporary cafes.", head: "Sector 9", art: cafe, action: point, chip: "Contemporary cafes"}
+      - {say: "सेक्टर दस में रेस्टोरेंट और ढाबे हैं, यानी सादे खाने के ऑप्शन भी हैं।", text: "Sector 10 has restaurants and dhabas, so there are casual options too.", head: "Sector 10", art: cafe, action: walk}
+      - {say: "ये जानकारी चंडीगढ़ बाइट्स की गाइड से है, और दुकानें बदलती रहती हैं।", text: "This comes from a ChandigarhBytes guide, and shops change over time.", head: "Where this is from", art: document, action: think}
+      - {say: "इसलिए जाने से पहले मैप में खुला है या नहीं, एक बार देख लेना।", text: "So check on the map that a place is open before you head out.", head: "Check first", art: phone, action: hold}
+      - {say: "तुम्हारा फ़ेवरेट कैफ़े वाला सेक्टर कौन सा है? कमेंट करो और दोस्त को भेजो।", text: "Which sector is your favourite for cafes? Comment and send this to a friend.", head: "Your sector?", art: cafe, action: wave}
+    caption: |-
+      A cafe afternoon sorted: 3 sectors to look at.
+
+      A ChandigarhBytes guide mentions famous brands and restaurants in Sector 8, fine-dining restaurants and contemporary cafes in Sector 9, and restaurants and dhabas in Sector 10. Shops change, so check the map before you go.
+
+      Which sector is your favourite for cafes?
+    hashtags: ["#ChandigarhCafes", "#ChandigarhFood", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  # ------------------------------------------------------------ gedi route
+  - id: guide-gedi-story
+    theme: gedi
+    title: The story of the Gedi route
+    cover_title: What is the Gedi route?
+    facts: ["Geri or Gedi means rounds", "Sectors 8, 9, 10 and 11", "used this way since the 1970s", "more popular in the 1980s as cars became common", "around DAV College, Home Science College in Sector 10 and Government College for Girls in Sector 11", "drive within traffic rules"]
+    sources:
+      - label: Wikipedia, Geri route
+        url: "https://en.wikipedia.org/wiki/Geri_route"
+        evidence: ["The word geri means \"rounds\"", "Sectors 8,9,10 to 11", "since the 1970s", "gaining popularity in the 1980s", "Home Science College for Girls in Sector-10", "Govt. College for Girls in Sector-11"]
+    lines:
+      - {say: "चंडीगढ़ वाले कहते हैं, गेड़ी मारने चलें। ये गेड़ी है क्या?", text: "Chandigarh folks say, let us go on a gedi. What is a gedi?", head: "What is a Gedi?", art: road, action: shrug, mood: wow}
+      - {say: "गेड़ी या गेरी का मतलब है चक्कर, यानी रूट के राउंड।", text: "Geri, or gedi, means rounds, the loops people make along a route.", head: "Gedi means rounds", art: road, action: point}
+      - {say: "ये रूट सेक्टर आठ, नौ, दस और ग्यारह की सड़कों से बनता है।", text: "The route runs through the streets of Sectors 8, 9, 10 and 11.", head: "Four sectors", art: city_map, action: hold, chip: "Sectors 8 to 11"}
+      - {say: "यहाँ कॉलेज स्टूडेंट्स की गेड़ी सत्तर के दशक से चलती आ रही है।", text: "College students have done it here since the 1970s.", head: "Since the 1970s", art: school, action: think, chip: "1970s"}
+      - {say: "अस्सी के दशक में गाड़ियाँ आम हुईं, तो ये और मशहूर हो गया।", text: "It became even more popular in the 1980s as cars became common.", head: "The 1980s boom", art: road, action: point}
+      - {say: "अगर जाओ, तो ट्रैफ़िक रूल्स मानो, धीरे चलो और दूसरों का ध्यान रखो।", text: "If you go, follow traffic rules, drive slowly and respect others.", head: "Follow the rules", art: checklist, action: hold, chip: "Traffic rules first"}
+      - {say: "तुम्हारी गेड़ी की सबसे पुरानी याद क्या है? सेव करो और पुराने दोस्त को भेजो।", text: "What is your oldest gedi memory? Save this and send it to an old friend.", head: "Your memory?", art: phone, action: wave}
+    caption: |-
+      Chandigarh calls it a "gedi", and the word has a simple meaning.
+
+      Geri, or gedi, means rounds. The route runs through Sectors 8, 9, 10 and 11, and students have used it since the 1970s. If you go, follow traffic rules, drive slowly and respect other people on the road.
+
+      What is your oldest gedi memory?
+    hashtags: ["#GediRoute", "#Chandigarh", "#Tricity", "#ChandigarhDiaries", "#Update24Chandigarh"]
+
+  - id: guide-gedi-colleges
+    theme: gedi
+    title: The colleges around the Gedi route
+    cover_title: The Gedi route and its colleges
+    facts: ["core around DAV College", "Home Science College for Girls in Sector 10", "Government College for Girls in Sector 11", "Panjab University lies along the route", "also called Azaadi Route", "follow traffic rules"]
+    sources:
+      - label: Wikipedia, Geri route
+        url: "https://en.wikipedia.org/wiki/Geri_route"
+        evidence: ["DAV College", "Home Science College for Girls in Sector-10", "Govt. College for Girls in Sector-11", "Panjab University", "Azaadi Route"]
+    lines:
+      - {say: "गेड़ी रूट सिर्फ़ सड़कें नहीं है। इसके पीछे पूरा कॉलेज कल्चर है।", text: "The gedi route is more than roads. There is a whole college culture behind it.", head: "More than roads", art: school, action: point, mood: wow}
+      - {say: "इसका केंद्र डीएवी कॉलेज के आसपास माना जाता है।", text: "Its core is around DAV College.", head: "Around DAV College", art: school, action: hold}
+      - {say: "सेक्टर दस में होम साइंस कॉलेज फ़ॉर गर्ल्स भी इसी इलाके में है।", text: "The Home Science College for Girls in Sector 10 is in the same area.", head: "Sector 10", art: school, action: point, chip: "Sector 10"}
+      - {say: "सेक्टर ग्यारह में गवर्नमेंट कॉलेज फ़ॉर गर्ल्स है।", text: "The Government College for Girls is in Sector 11.", head: "Sector 11", art: building, action: walk, chip: "Sector 11"}
+      - {say: "पंजाब यूनिवर्सिटी भी इसी रूट के किनारे पड़ती है।", text: "Panjab University also lies along this route.", head: "Panjab University", art: school, action: hold}
+      - {say: "गूगल मैप्स पर इसे आज़ादी रूट के नाम से भी देखा जा सकता है। जो भी जाओ, ट्रैफ़िक रूल्स मानो।", text: "Maps also show it as Azaadi Route. Whoever goes, follow traffic rules.", head: "Also: Azaadi Route", art: road, action: think, chip: "Traffic rules first"}
+      - {say: "तुम्हारा कॉलेज कौन सा था? सेव करो और अपने बैचमेट को भेजो।", text: "Which was your college? Save this and send it to your batchmate.", head: "Your college?", art: phone, action: wave}
+    caption: |-
+      The gedi route has a whole college story behind it.
+
+      Its core is around DAV College, with the Home Science College for Girls in Sector 10 and the Government College for Girls in Sector 11 in the same area, and Panjab University along the route. If you drive there, follow traffic rules and keep it slow.
+
+      Which was your college?
+    hashtags: ["#GediRoute", "#ChandigarhColleges", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-gedi-beyond
+    theme: gedi
+    title: Other gedi spots in the Tricity
+    cover_title: Gedi spots beyond Sector 10
+    facts: ["Sector 36 called the second gedi route in Chandigarh", "starts near the Fragrance Garden", "Sector 36 market", "Phase 3B2 market in Mohali called the gedi route of Mohali", "Sector 10", "follow traffic rules"]
+    sources:
+      - label: ChandigarhBytes
+        url: "https://chandigarhbytes.com/chandigarhs-top-5-authentic-gedi-routes/"
+        evidence: ["second gedi route in Chandigarh", "Fragrance Garden", "Sector 36 market", "Phase 3B2 market", "gedi route of Mohali"]
+    lines:
+      - {say: "क्या गेड़ी सिर्फ़ सेक्टर दस तक ही सीमित है? बिलकुल नहीं।", text: "Is the gedi limited to Sector 10? Not at all.", head: "Beyond Sector 10", art: city_map, action: shrug, mood: wow}
+      - {say: "चंडीगढ़ बाइट्स के मुताबिक सेक्टर छत्तीस को चंडीगढ़ का दूसरा गेड़ी रूट कहा जाने लगा है।", text: "ChandigarhBytes says Sector 36 is gaining fame as Chandigarh's second gedi route.", head: "Sector 36", art: road, action: point, chip: "Sector 36"}
+      - {say: "ये रूट फ़्रैगरेंस गार्डन के पास से शुरू होता है।", text: "That route starts near the Fragrance Garden.", head: "Start point", art: garden, action: walk}
+      - {say: "आगे सेक्टर छत्तीस की मार्केट आती है, जहाँ हमेशा रौनक रहती है।", text: "Next comes the Sector 36 market, which is usually busy.", head: "The market", art: shopping, action: hold}
+      - {say: "मोहाली में फ़ेज़ तीन बी टू की मार्केट को मोहाली की गेड़ी रूट कहा गया है।", text: "In Mohali, the Phase 3B2 market is called the gedi route of Mohali.", head: "Mohali's 3B2", art: shopping, action: point, chip: "Phase 3B2"}
+      - {say: "कहीं भी जाओ, ट्रैफ़िक रूल्स मानो, और भीड़ में धीरे चलो।", text: "Wherever you go, follow traffic rules and go slowly in a crowd.", head: "Drive safe", art: checklist, action: hold, chip: "Traffic rules first"}
+      - {say: "तुम्हारे शहर की गेड़ी कौन सी है? कमेंट करो और दोस्त को भेजो।", text: "Which is your area's gedi spot? Comment it and send this to a friend.", head: "Your spot?", art: phone, action: wave}
+    caption: |-
+      The gedi is not only in Sector 10.
+
+      ChandigarhBytes says Sector 36 is gaining fame as Chandigarh's second gedi route, starting near the Fragrance Garden, and calls the Phase 3B2 market the gedi route of Mohali. Follow traffic rules and go slowly in a crowd.
+
+      Which is your area's gedi spot?
+    hashtags: ["#GediRoute", "#Mohali", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  # ------------------------------------------------------------ night out
+  - id: guide-night-plaza
+    theme: night
+    title: An evening out at Sector 17 Plaza
+    cover_title: An evening out, no ticket needed
+    facts: ["Sector 17 Plaza", "street shows, music performances and festive events on the stage", "open-air cafes", "Sector 17 entry free", "plan your ride home before you leave"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/theater-and-concerts"
+        evidence: ["Sector 17 Plaza Stage", "Street shows, music performances, festive events"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/shopping"
+        evidence: ["open-air cafés and brand outlets"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism"
+        evidence: ["Sector – 17 Free"]
+    lines:
+      - {say: "शाम को कहीं घूमने जाना है, पर टिकट नहीं लेना? एक आइडिया है।", text: "Want an evening out without buying a ticket? Here is one idea.", head: "A free evening", art: city_map, action: shrug, mood: wow}
+      - {say: "सेक्टर सत्रह प्लाज़ा, जहाँ घूमने की एंट्री फ़्री है।", text: "Sector 17 Plaza, where walking in is free.", head: "Sector 17 Plaza", art: shopping, action: walk, chip: "Free entry"}
+      - {say: "खुले आसमान के नीचे कैफ़े हैं, तो बैठकर बातें भी हो सकती हैं।", text: "There are open-air cafes, so you can sit and talk.", head: "Open-air cafes", art: cafe, action: hold}
+      - {say: "प्लाज़ा के स्टेज पर स्ट्रीट शो, म्यूज़िक और त्योहारों के प्रोग्राम होते हैं।", text: "The plaza stage hosts street shows, music and festive events.", head: "Live on the stage", art: concert, action: point}
+      - {say: "प्रोग्राम हर दिन नहीं होते, इसलिए जाने से पहले चेक कर लेना।", text: "Programmes are not daily, so check before you go.", head: "Not every night", art: checklist, action: think}
+      - {say: "लौटने का इंतज़ाम पहले से कर लो, और ट्रैफ़िक रूल्स मानो।", text: "Plan your way home before you leave, and follow traffic rules.", head: "Plan the ride home", art: bus, action: hold}
+      - {say: "तुम्हारा प्लाज़ा वाला फ़ेवरेट कोना कौन सा है? सेव करो और दोस्तों को भेजो।", text: "What is your favourite corner of the plaza? Save this and send it to your friends.", head: "Your corner?", art: phone, action: wave}
+    caption: |-
+      An evening out in Chandigarh does not need a ticket.
+
+      Sector 17 Plaza is free to walk into, has open-air cafes, and its stage hosts street shows, music and festive events. Programmes are not daily, so check first. Plan your way home before you leave and follow traffic rules.
+
+      What is your favourite corner of the plaza?
+    hashtags: ["#Sector17", "#ChandigarhEvenings", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-night-cinema
+    theme: night
+    title: Movie night in Chandigarh
+    cover_title: Movie night, Chandigarh style
+    facts: ["PVR Cinemas, Elante Mall", "Cinepolis, TDI Mall, Sector 17", "recliners, luxury screens", "Piccadily Cinemas, Sector 34", "Wave Cinemas, Fun Republic Mall, Manimajra", "4 multiplexes listed by Chandigarh Tourism", "plan your way home"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/multiplexes-and-malls"
+        evidence: ["PVR Cinemas, Elante Mall", "Cinepolis, TDI Mall, sec 17", "Recliners, luxury screens", "Piccadily Cinemas, Sector 34", "Wave Cinemas, Fun Republic Mall"]
+    lines:
+      - {say: "आज रात फ़िल्म देखने का मन है? चंडीगढ़ टूरिज़्म चार मल्टीप्लेक्स गिनाता है।", text: "In the mood for a film tonight? Chandigarh Tourism lists 4 multiplexes.", head: "Movie night", art: ticket, action: walk, mood: wow, chip: "4 multiplexes"}
+      - {say: "पहला, पीवीआर सिनेमा, एलांटे मॉल में।", text: "First, PVR Cinemas at Elante Mall.", head: "PVR, Elante Mall", art: shopping, action: point}
+      - {say: "दूसरा, सिनेपोलिस, टीडीआई मॉल, सेक्टर सत्रह, जहाँ रिक्लाइनर और लग्ज़री स्क्रीन हैं।", text: "Second, Cinepolis at TDI Mall, Sector 17, with recliners and luxury screens.", head: "Cinepolis, Sector 17", art: ticket, action: hold, chip: "Recliners"}
+      - {say: "तीसरा, पिकैडिली सिनेमा, सेक्टर चौंतीस में।", text: "Third, Piccadily Cinemas in Sector 34.", head: "Piccadily, Sector 34", art: building, action: point, chip: "Sector 34"}
+      - {say: "चौथा, वेव सिनेमा, मनीमाजरा के फ़न रिपब्लिक मॉल में।", text: "Fourth, Wave Cinemas at Fun Republic Mall, Manimajra.", head: "Wave, Manimajra", art: shopping, action: walk}
+      - {say: "शो के टाइम और टिकट, थिएटर की ऐप पर देखना। लौटने का इंतज़ाम पहले से कर लो।", text: "Check show times and tickets on the cinema's app. Plan your way home first.", head: "Check the app", art: phone, action: think}
+      - {say: "तुम्हारी सबसे आख़िरी देखी फ़िल्म कौन सी थी? सेव करो और साथ चलने वाले को भेजो।", text: "What was the last film you watched? Save this and send it to your movie partner.", head: "Last film?", art: ticket, action: wave}
+    caption: |-
+      Movie night plan: 4 multiplexes in and around Chandigarh.
+
+      Chandigarh Tourism lists PVR Cinemas (Elante Mall), Cinepolis (TDI Mall, Sector 17), Piccadily Cinemas (Sector 34) and Wave Cinemas (Fun Republic Mall, Manimajra). Check show times on the cinema's app and plan your way home first.
+
+      What was the last film you watched?
+    hashtags: ["#MovieNight", "#ChandigarhEvenings", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-night-theatre
+    theme: night
+    title: Theatre and music evenings in Chandigarh
+    cover_title: A night of theatre and music
+    facts: ["Tagore Theatre, Sector 18", "Navrang Theatre and Open Air Theatre, Bal Bhawan, Sector 23-B", "Punjab Arts Council Auditoriums, Sector 16", "plays, classical dance and music concerts", "check the programme before you go"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/theater-and-concerts"
+        evidence: ["Tagore Theatre, Sector 18", "plays, classical dance, music concerts", "Open Air Theatre, Bal Bhawan, Sector 23-B", "Punjab Arts Council Auditoriums, Sector 16", "poetry recitals"]
+    lines:
+      - {say: "एक शाम स्क्रीन से दूर, लाइव परफ़ॉर्मेंस के साथ कैसी रहेगी?", text: "How about an evening away from screens, with a live show?", head: "A live evening", art: concert, action: shrug, mood: wow}
+      - {say: "टैगोर थिएटर, सेक्टर अठारह, नाटक, डांस और म्यूज़िक कॉन्सर्ट का बड़ा वेन्यू है।", text: "Tagore Theatre, Sector 18, is a venue for plays, dance and music concerts.", head: "Tagore Theatre", art: concert, action: point, chip: "Sector 18"}
+      - {say: "बाल भवन, सेक्टर तेईस बी में नवरंग थिएटर और ओपन एयर थिएटर हैं।", text: "Bal Bhawan, Sector 23-B, has Navrang Theatre and an Open Air Theatre.", head: "Bal Bhawan", art: concert, action: hold, chip: "Sector 23-B"}
+      - {say: "पंजाब आर्ट्स काउंसिल, सेक्टर सोलह में लोक कला और कविता के प्रोग्राम होते हैं।", text: "Punjab Arts Council, Sector 16, hosts folk arts and poetry recitals.", head: "Arts Council", art: building, action: point, chip: "Sector 16"}
+      - {say: "कौन सा शो कब है, ये हर वेन्यू के प्रोग्राम में देखना पड़ेगा।", text: "Which show is on when? Check each venue's programme.", head: "Check the programme", art: checklist, action: think}
+      - {say: "घर लौटने का इंतज़ाम पहले कर लो, और ट्रैफ़िक रूल्स मानो।", text: "Plan your way home first, and follow traffic rules.", head: "Plan the ride home", art: bus, action: hold}
+      - {say: "आख़िरी बार लाइव शो कब देखा था? सेव करो और अपने कला-प्रेमी दोस्त को भेजो।", text: "When did you last watch a live show? Save this and send it to a friend.", head: "Last live show?", art: phone, action: wave}
+    caption: |-
+      Skip the screen for one evening.
+
+      Chandigarh Tourism lists Tagore Theatre (Sector 18), Navrang Theatre and the Open Air Theatre at Bal Bhawan (Sector 23-B), and the Punjab Arts Council auditoriums (Sector 16) for plays, dance, music and poetry. Check each programme first and plan your way home.
+
+      When did you last watch a live show?
+    hashtags: ["#ChandigarhTheatre", "#ChandigarhEvenings", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  # ------------------------------------------------------------ weekend
+  - id: guide-weekend-leisure-valley
+    theme: weekend
+    title: Leisure Valley weekend walk
+    cover_title: A free 8 km weekend walk
+    facts: ["Leisure Valley, a series of parks and gardens", "starts at Rajendra Park, Sector 1", "ends at Sector 53", "8 km long", "open daily 5 AM to 9 PM", "free entry", "lungs of Chandigarh"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/gardens/leisurevalley"
+        evidence: ["lungs of Chandigarh", "start from Rajendra Park in Sector 1", "Sector 53", "8 km long", "05:00 AM to 09:00 PM", "Entry Fee : Not Applicable"]
+    lines:
+      - {say: "इस वीकेंड पर पैसे ख़र्च किए बिना कहाँ जाएँ? एक आठ किलोमीटर लंबा जवाब है।", text: "Where to go this weekend without spending? Here is an 8 km answer.", head: "A free weekend", art: garden, action: walk, mood: wow, chip: "8 km"}
+      - {say: "लेज़र वैली को चंडीगढ़ के फेफड़े कहा जाता है।", text: "Leisure Valley is called the lungs of Chandigarh.", head: "Lungs of the city", art: tree, action: point}
+      - {say: "ये पार्कों और बगीचों की एक लंबी कड़ी है।", text: "It is a long chain of parks and gardens.", head: "Parks in a chain", art: garden, action: hold}
+      - {say: "ये सेक्टर एक के राजेंद्र पार्क से शुरू होकर सेक्टर तिरेपन तक जाती है।", text: "It starts at Rajendra Park in Sector 1 and runs to Sector 53.", head: "Sector 1 to Sector 53", art: city_map, action: point, chip: "Sector 1 to 53"}
+      - {say: "सुबह पाँच से रात नौ बजे तक खुली रहती है, और एंट्री फ़्री है।", text: "It is open from 5 AM to 9 PM, and entry is free.", head: "Open and free", art: clock, action: hold, chip: "5 AM to 9 PM"}
+      - {say: "पूरा एक दिन में मत नापो। दो-तीन बगीचे चुनो और आराम से घूमो।", text: "Do not rush it in one go. Pick two or three gardens and take it easy.", head: "Take it easy", art: tree, action: think}
+      - {say: "तुम किस बगीचे से शुरू करोगे? सेव करो और वीकेंड के साथी को भेजो।", text: "Which garden would you start with? Save this and send it to your weekend partner.", head: "Where first?", art: phone, action: wave}
+    caption: |-
+      A free weekend plan, 8 km long.
+
+      Leisure Valley, called the lungs of Chandigarh, is a chain of parks and gardens from Rajendra Park in Sector 1 to Sector 53. Open 5 AM to 9 PM, no entry fee. Pick two or three gardens instead of rushing the whole stretch.
+
+      Which garden would you start with?
+    hashtags: ["#LeisureValley", "#ChandigarhWeekend", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-weekend-japanese-garden
+    theme: weekend
+    title: Japanese Garden weekend guide
+    cover_title: A slice of Japan in Sector 31
+    facts: ["Japanese Garden, Sector 31", "built in 2014 on 13 acres", "2 phases connected by a tunnel with Japanese paintings", "water bodies and waterfall, pagoda towers, Buddha idol among bamboo trees", "open daily 5 AM to 9 PM", "no entry fee"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/gardens/japanesegarden"
+        evidence: ["Built in 2014 on 13 acres", "2 phases", "tunnel decorated by beautiful Japanese paintings", "Pagoda Towers", "Buddha idol placed among bamboo trees", "05:00 AM to 09:00 PM", "Entry Fee : Not Applicable"]
+    lines:
+      - {say: "जापान घूमने का बजट नहीं है? चंडीगढ़ में उसकी एक झलक मिल जाएगी।", text: "No budget for Japan? Chandigarh has a glimpse of it.", head: "Japan, in Sector 31", art: garden, action: shrug, mood: wow, chip: "Sector 31"}
+      - {say: "जापानी गार्डन, सेक्टर इकत्तीस में है, तेरह एकड़ में, और दो हज़ार चौदह में बना।", text: "The Japanese Garden in Sector 31 was built in 2014 on 13 acres.", head: "13 acres", art: garden, action: point, chip: "Built in 2014"}
+      - {say: "इसके दो हिस्से हैं, जो जापानी पेंटिंग्स से सजी एक सुरंग से जुड़ते हैं।", text: "It has 2 phases, joined by a tunnel decorated with Japanese paintings.", head: "A painted tunnel", art: building, action: walk}
+      - {say: "पानी के झरने, पगोडा टावर और बाँस के बीच बैठे बुद्ध भी यहाँ हैं।", text: "There are waterfalls, pagoda towers and a Buddha idol among bamboo trees.", head: "Waterfall and pagoda", art: water, action: hold}
+      - {say: "ये रोज़ सुबह पाँच से रात नौ बजे तक खुला है, और एंट्री का कोई टिकट नहीं।", text: "It is open daily from 5 AM to 9 PM, with no entry fee.", head: "Open and free", art: clock, action: point, chip: "5 AM to 9 PM"}
+      - {say: "गेट सुबह पाँच बजे खुल जाता है, इसलिए चाहो तो जल्दी निकल सकते हो।", text: "The gate opens at 5 AM, so you can head out early.", head: "Go early", art: phone, action: think}
+      - {say: "तुम्हारे साथ यहाँ कौन जाएगा? सेव करो और उसे अभी भेज दो।", text: "Who would you go with? Save this and send it to them now.", head: "Who is coming?", art: phone, action: wave}
+    caption: |-
+      Japan in Chandigarh, almost.
+
+      The Japanese Garden in Sector 31 was built in 2014 on 13 acres. It has 2 phases joined by a painted tunnel, waterfalls, pagoda towers and a Buddha idol among bamboo. Open 5 AM to 9 PM, no entry fee.
+
+      Who would you take along this weekend?
+    hashtags: ["#JapaneseGarden", "#ChandigarhWeekend", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-weekend-rose-garden
+    theme: weekend
+    title: Rose Garden weekend guide
+    cover_title: 1600 flower varieties
+    facts: ["Zakir Hussain Rose Garden, Sector 16", "set up in 1967", "about 40.23 acres", "1600 varieties of flowers", "Festival of Gardens in February or March"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/gardens/rose"
+        evidence: ["Zakir Hussain", "set up in 1967", "40.23 acres", "1600 varieties", "festival of gardens", "Sector 16"]
+    lines:
+      - {say: "एक बगीचा, सोलह सौ क़िस्म के फूल। कहाँ? चंडीगढ़ में।", text: "One garden, 1600 varieties of flowers. Where? In Chandigarh.", head: "1600 varieties", art: garden, action: shrug, mood: wow, chip: "1600 varieties"}
+      - {say: "ये ज़ाकिर हुसैन रोज़ गार्डन है, जो सेक्टर सोलह में है।", text: "This is the Zakir Hussain Rose Garden in Sector 16.", head: "Rose Garden", art: garden, action: point, chip: "Sector 16"}
+      - {say: "ये उन्नीस सौ सड़सठ में बना था।", text: "It was set up in 1967.", head: "Set up in 1967", art: clock, action: hold}
+      - {say: "ये क़रीब चालीस एकड़ में फैला है, इसलिए आराम से घूमने का टाइम रखना।", text: "It spreads over about 40.23 acres, so keep time for a slow walk.", head: "About 40 acres", art: tree, action: walk, chip: "40.23 acres"}
+      - {say: "हर साल फ़रवरी या मार्च में यहाँ फ़ेस्टिवल ऑफ़ गार्डन्स होता है।", text: "The Festival of Gardens is held here in February or March.", head: "Festival of Gardens", art: concert, action: point}
+      - {say: "फ़ेस्टिवल की तारीख़ हर साल बदलती है, इसलिए जाने से पहले चेक कर लेना।", text: "The festival dates change each year, so check before you go.", head: "Check the dates", art: checklist, action: think}
+      - {say: "तुम्हारा फ़ेवरेट फूल कौन सा है? सेव करो और उसे भेज दो जिसे गुलाब पसंद है।", text: "What is your favourite flower? Save this and send it to someone who loves roses.", head: "Favourite flower?", art: phone, action: wave}
+    caption: |-
+      One garden. 1600 varieties of flowers.
+
+      The Zakir Hussain Rose Garden in Sector 16 was set up in 1967 and spreads over about 40.23 acres. The Festival of Gardens is held there in February or March; dates change, so check first.
+
+      What is your favourite flower?
+    hashtags: ["#RoseGarden", "#ChandigarhWeekend", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]
+
+  - id: guide-weekend-saturday-plan
+    theme: weekend
+    title: A Saturday plan from the official itinerary
+    cover_title: One Saturday in Chandigarh
+    facts: ["official Architectural Tour itinerary", "Capitol Complex at 10 AM", "Rock Garden at 12 noon", "lunch 1:30 PM to 2:30 PM", "Maison Jeanneret, Sector 5, 2:45 PM to 3:45 PM", "Sukhna Lake 4 PM to 5:30 PM", "Capitol Complex is outside view only on Saturday", "best time to visit September to April"]
+    sources:
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/itineraries"
+        evidence: ["10:00 AM to 11:45 AM", "12:00 Noon to 2:00 PM", "01:30 PM to 02:30 PM", "02:45 PM to 03:45 PM", "Maison Jeanneret, #57, Sector 5", "04.00 PM to 5:30 PM", "Sukhna Lake, Sector 1"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/capitol-complex"
+        evidence: ["Saturday and Sunday - 10:00 a.m. to 5:00 p.m. (View from outside only)"]
+      - label: Chandigarh Tourism
+        url: "https://chandigarhtourism.gov.in/page/best-time-to-visit"
+        evidence: ["September to April"]
+    lines:
+      - {say: "एक शनिवार में चंडीगढ़ कैसे घूमें? टूरिज़्म डिपार्टमेंट का आइडिया देखो।", text: "How to see Chandigarh in one Saturday? Here is the tourism department's idea.", head: "One Saturday plan", art: city_map, action: walk, mood: wow}
+      - {say: "सुबह दस बजे कैपिटल कॉम्प्लेक्स से शुरू करो। शनिवार को वहाँ बाहर से ही देखना होता है।", text: "Start at Capitol Complex at 10 AM. On Saturday it is outside view only.", head: "10 AM, Capitol", art: building, action: point, chip: "10 AM"}
+      - {say: "दोपहर बारह बजे रॉक गार्डन, सेक्टर एक।", text: "At 12 noon, Rock Garden, Sector 1.", head: "12 noon, Rock Garden", art: rock_garden, action: hold, chip: "12 noon"}
+      - {say: "डेढ़ बजे लोकल खाना, और पौने तीन बजे सेक्टर पाँच का मेसन जेनरे।", text: "Lunch at 1:30 PM, then Maison Jeanneret in Sector 5 from 2:45 PM.", head: "Lunch, then Sector 5", art: cafe, action: walk, chip: "Sector 5"}
+      - {say: "चार बजे से साढ़े पाँच तक सुखना लेक पर शाम बिताओ।", text: "From 4 PM to 5:30 PM, spend the evening at Sukhna Lake.", head: "Evening at the lake", art: lake, action: point, chip: "4 PM to 5:30 PM"}
+      - {say: "चंडीगढ़ घूमने का सबसे अच्छा टाइम टूरिज़्म साइट के हिसाब से सितंबर से अप्रैल है।", text: "The tourism site gives September to April as the ideal time to visit.", head: "Ideal months", art: weather, action: think, chip: "September to April"}
+      - {say: "तुम इसमें क्या बदलोगे? सेव करो और वीकेंड के साथी को भेजो।", text: "What would you change in this plan? Save this and send it to your weekend partner.", head: "Your version?", art: phone, action: wave}
+    caption: |-
+      One Saturday is enough for a good Chandigarh plan.
+
+      The tourism department's itinerary: Capitol Complex at 10 AM (outside view only on Saturday), Rock Garden at 12 noon, local lunch from 1:30 PM, Maison Jeanneret in Sector 5 from 2:45 PM, then Sukhna Lake from 4 PM to 5:30 PM. It names September to April as the ideal time to visit.
+
+      What would you change in this plan?
+    hashtags: ["#ChandigarhWeekend", "#ChandigarhItinerary", "#Chandigarh", "#Tricity", "#ChandigarhDiaries"]

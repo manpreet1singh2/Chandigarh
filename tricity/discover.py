@@ -197,6 +197,44 @@ def verify_place(p):
     return ("changed", f"not found on page: {missing}") if missing else ("verified", "")
 
 
+def verify_guide(g, cache=None):
+    """Re-read every source page of a guide (robots.txt respected) and confirm each evidence string is still printed there."""
+    cache = {} if cache is None else cache
+    squash = lambda t: re.sub(r"[\s–—-]+", "", t.lower())
+    missing, unreachable = [], ""
+    for src in g["sources"]:
+        try:
+            if src["url"] not in cache:
+                body = re.sub(r"(?s)<(script|style).*?</\1>", " ", fetch(src["url"]))
+                cache[src["url"]] = squash(re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", body))))
+        except HttpError as e:
+            unreachable = str(e)
+            continue
+        missing += [f for f in src["evidence"] if squash(f) not in cache[src["url"]]]
+    if missing:
+        return "changed", f"not found on page: {missing}"
+    return ("unreachable", unreachable) if unreachable else ("verified", "")
+
+
+def refresh_guides(run, max_age_days=5):
+    """Keep data/guides-status.json fresh so guide facts never go stale unnoticed.
+    A page that changed drops its guide until config/guides.yml is fixed; an unreachable page keeps the last good check."""
+    state, cache = load("guides-status.json", {}), {}
+    for g in config("guides")["guides"]:
+        st = state.get(g["id"])
+        if st and st["status"] == "verified" and parse_dt(st["checked_at"]) > now() - timedelta(days=max_age_days):
+            continue
+        status, why = verify_guide(g, cache)
+        if status == "unreachable" and st:
+            run.note(f"guide {g['id']}: source unreachable, keeping check from {st['checked_at'][:10]}")
+            continue
+        state[g["id"]] = {"status": status, "checked_at": iso(), "why": why}
+        if status != "verified":
+            run.error(f"guide {g['id']}: {status} {why}")
+    save("guides-status.json", state)
+    return state
+
+
 def discover(run):
     cfg, leads, events = config("sources"), [], []
     for src in cfg["feeds"]:
@@ -239,6 +277,11 @@ def discover(run):
         if status != "verified":
             run.error(f"{p['name']}: {status} {why}")
     save("places-status.json", state)
+    try:
+        gs = refresh_guides(run)
+        run.note(f"{sum(v['status'] == 'verified' for v in gs.values())}/{len(config('guides')['guides'])} guides confirmed on their source pages")
+    except Exception as e:  # guides are a fallback; they must never break news discovery
+        run.error(f"guide check: {type(e).__name__}: {e}")
     run.r["processed"] = len(leads) + len(events)
     run.note(f"{len(fresh)} new leads, {len(load('events.json', []))} upcoming events, "
              f"{sum(v['status'] == 'verified' for v in state.values())}/{len(places)} places confirmed on official pages")
