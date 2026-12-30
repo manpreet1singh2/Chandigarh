@@ -17,6 +17,7 @@ SAFE_X, SAFE_TOP, SAFE_BOTTOM = 72, 230, 1560  # Reels UI covers the area outsid
 OUTRO = 1.3
 PANEL = (72, 770, 936, 560)  # x, y, w, h of the illustration panel
 FLOOR = 1300
+HOST_X, HOST_S, HOST_ROOM, ART_K = 176, .72, 126, .92  # presenter stands left in the panel, artwork on the right
 ACCENT = {"happening": 0xFFFF5A44, "where_to_go": 0xFF4C7DFF, "weekend": 0xFF2FBF82,
           "budget": d.MARIGOLD, "discoveries": 0xFFFF5A44, "updates": 0xFF4C7DFF}
 MUTED = 0xFFB8C2E0
@@ -56,12 +57,31 @@ def _brand_bar(pen, script, y=SAFE_TOP):
     pen.text(_date(script), W - SAFE_X, y + 46, 30, d.WHITE, "SemiBold", "right")
 
 
-def _category(pen, script, y=318, t=1.0):
+def _category(pen, script, y=318, t=1.0, line=None, n=0, total=0):
     col = _accent(script)
     label = script["pillar_label"].upper()
     k = d.ease(t / .3)
     with pen.scaled(SAFE_X, y + 26, .85 + .15 * k):
         w = d.pill(pen, SAFE_X, y, 52, label, 28, col, _on(col), "Bold", 26)
+    right = W - SAFE_X
+    if total > 1:  # point counter, e.g. 2/5
+        cw = d.font(28, "Bold").measureText(f"{n}/{total}") + 44
+        with pen.scaled(right - cw / 2, y + 26, d.pop(t, .1, .3)):
+            pen.rect(right - cw, y, cw, 52, 26, 3, 0x66FFFFFF, 0x22FFFFFF)
+            pen.text(f"{n}/{total}", right - cw / 2, y + 26 + 10, 28, d.WHITE, "Bold")
+        right -= cw + 14
+    tag = (line or {}).get("label")
+    if tag:  # logical step tag: WHAT HAPPENED, WHY IT MATTERS ...
+        tag = str(tag).upper()
+        size = 26
+        while size > 18 and d.font(size, "Bold").measureText(tag) + 44 > right - SAFE_X - w - 14:
+            size -= 2
+        tw = d.font(size, "Bold").measureText(tag) + 44
+        x = SAFE_X + w + 14
+        if x + tw <= right + 1:
+            with pen.scaled(x, y + 26, d.pop(t, .2, .3)):
+                pen.rect(x, y, tw, 52, 26, 3, col, 0xFF0F1736)
+                pen.text(tag, x + tw / 2, y + 26 + size * .36, size, d.WHITE, "Bold")
     return w
 
 
@@ -90,7 +110,7 @@ def _headline(pen, text, t, col, y=392, size=88, base=None):
     return y + h
 
 
-def _panel(pen, line, t, col, script):
+def _panel(pen, line, t, col, script, action=None, talking=True):
     c = pen.c
     x, y, w, h = PANEL
     k = d.ease(t / .42)
@@ -109,12 +129,16 @@ def _panel(pen, line, t, col, script):
             c.drawOval(skia.Rect.MakeLTRB(x + 90, FLOOR - 16, x + w - 90, FLOOR + 22), fp)
             c.save()
             c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), 38, 38))
-            c.translate(540 - 705, FLOOR)
+            c.save()
+            c.translate(HOST_X + HOST_ROOM - 330 * ART_K, FLOOR)  # artwork sits right of the presenter
+            c.scale(ART_K, ART_K)
             art = line.get("art", "sectors")
             if art == "calendar":
                 d.calendar(pen, t, line.get("big", ""), line.get("small", ""))
             else:
-                d.PROPS[art](pen, t)
+                d.PROPS.get(art, d.PROPS["sectors"])(pen, t)
+            c.restore()
+            d.host(pen, HOST_X, FLOOR, t, action or line.get("action", "talk"), 1, line.get("mood", "happy"), HOST_S, talking=talking)
             c.restore()
 
 
@@ -194,9 +218,9 @@ def frame(canvas, script, timing, cues, t):
         lt += .5  # the first frame is already built: it is the hook
     _progress(pen, t / end)
     _brand_bar(pen, script)
-    _category(pen, script, t=lt + .3)
+    _category(pen, script, t=lt + .3, line=line, n=i + 1, total=len(script["lines"]))
     _headline(pen, line["head"], lt, col)
-    _panel(pen, line, lt, col, script)
+    _panel(pen, line, lt, col, script, talking=any(a <= t < b for a, b, _ in cues))
     _chip(pen, line.get("chip"), lt, col)
     for a, b, txt in cues:
         if a <= t < b:
@@ -212,6 +236,7 @@ def _end_card(pen, script, t, y0=480):
     k = .7 + .3 * d.pop(t, 0, .3)
     with pen.scaled(W / 2, y0 + 150, k):
         d.mini_mark(pen, W / 2 - 150, y0, 300)
+    d.host(pen, 150, y0 + 330, t, "wave", 1, "happy", .72, d.WHITE, 0xFFF4F8FF, False)
     pen.text("UPDATE24", W / 2, y0 + 520, 96, d.WHITE, "Bold")
     pen.text("CHANDIGARH", W / 2, y0 + 596, 56, col, "Bold")
     pen.text(TAGLINE, W / 2, y0 + 690, 34, MUTED, "SemiBold")
@@ -271,7 +296,7 @@ def cover(script, path):
         top = int(486 + h + 40)
         c.save()
         _place(c, top, 1600)
-        _panel(pen, line, 3.0, col, script)
+        _panel(pen, line, 3.0, col, script, "wave", False)
         c.restore()
         pen.text(TAGLINE, W / 2, 1652, 28, MUTED, "SemiBold")
     _jpeg(s, path)
@@ -295,7 +320,7 @@ def story(script, path):
         top = int(480 + h + 50)
         c.save()
         _place(c, top, 1530)
-        _panel(pen, script["lines"][0], 3.0, col, script)
+        _panel(pen, script["lines"][0], 3.0, col, script, "point", False)
         c.restore()
         pen.rect(W / 2 - 250, 1560, 500, 84, 42, 0, fillc=d.MARIGOLD)
         pen.text("NEW REEL ON THE PAGE", W / 2, 1560 + 42 + 12, 32, d.INK, "Bold")
@@ -337,7 +362,7 @@ def carousel(script, folder):
                 c.save()
                 c.translate(0, ty - PANEL[1] - 40)
                 c.scale(1, 1)
-                _panel(pen, line, 3.0, col, script)
+                _panel(pen, line, 3.0, col, script, talking=False)
                 c.restore()
                 ts, tl = d.fit(line["text"], 44, 920, 3, "SemiBold", 28)
                 for i, ln in enumerate(tl):

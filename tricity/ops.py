@@ -135,8 +135,9 @@ def expire_stale_news(run):
 
 
 def produce(run, count=1):
-    """Today's news first. Evergreen reels are made only when the last news attempt of the day found nothing."""
+    """Today's news first. Evergreen reels are made only when news_only is false and the last news attempt of the day found nothing."""
     cfg, picks = config("settings"), []
+    news_only = bool(cfg["stories"].get("news_only"))
     if covered_today():
         return run.skip("today already has a post or a news reel, nothing to make")
     st = news_state()
@@ -155,6 +156,8 @@ def produce(run, count=1):
         save("news-state.json", {**st, "made": True})
     elif st["attempts"] < cfg["stories"]["news_attempts"]:
         return run.skip(f"no usable news yet (attempt {st['attempts']} of {cfg['stories']['news_attempts']}); the next run tries again")
+    if news_only and not picks:
+        return run.skip(f"no usable news after attempt {st['attempts']}; news_only is on, so no evergreen reel is made")
     waiting = sum(i["status"] in OPEN for i in items())
     count = min(count, config("settings")["queue_target"] - waiting)
     if count <= 0 and not picks:
@@ -300,7 +303,8 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
     if not cfg["publishing_enabled"]:
         return run.skip("publishing_enabled is false in config/settings.yml")
     expire_stale_news(run)
-    ready, recent = [i for i in due(force=force) if force or i["status"] == "publishing" or i["script"].get("kind") == "story" or news_closed()], iso(now() - timedelta(hours=20))
+    news_only = bool(cfg["stories"].get("news_only"))
+    ready, recent = [i for i in due(force=force) if i["script"].get("kind") == "story" or (not news_only and (force or i["status"] == "publishing" or news_closed()))], iso(now() - timedelta(hours=20))
     no_story = [i for i in items() if cfg.get("post_story") and i["status"] == "published" and i["published_at"] > recent
                 and any(not p.get("story") and p.get("story_tries", 0) < 3 for p in i["platforms"].values())]
     if not ready and not no_story:

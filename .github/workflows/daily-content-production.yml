@@ -1,8 +1,8 @@
 name: Daily content production
 on:
-  # Two news attempts a day. GitHub starts scheduled runs hours late, so both have wide margins:
-  # 7:17 AM IST (found nothing or posted? the 12:43 PM run then does nothing), and 12:43 PM IST as the safety net.
-  schedule: [{cron: "47 1 * * *"}, {cron: "13 7 * * *"}]
+  # Three news attempts a day. GitHub starts scheduled runs hours late, so each has wide margins:
+  # 7:17 AM IST, 12:43 PM IST and 6:00 PM IST. Once a news reel is made or posted the later runs end in seconds.
+  schedule: [{cron: "47 1 * * *"}, {cron: "13 7 * * *"}, {cron: "30 12 * * *"}]
   workflow_dispatch:
     inputs:
       count: {description: How many reels, default: "1"}

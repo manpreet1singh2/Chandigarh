@@ -4,9 +4,10 @@
 
 ## Every day, with no one touching it
 1. 7:17 AM IST: the production workflow reads the feeds, ranks leads (newest first, then how many publishers ran the story, then the topic), writes and checks the best one, renders it, schedules it for now and publishes it in the same run.
-2. 12:43 PM IST: a second run. A cheap check (`python3 -m tricity.needed`, no install) says whether today already has a post or a news reel; if so the run ends in seconds. Otherwise it tries again, and only if that finds nothing too does it make an evergreen reel.
-3. The publishing workflow runs every 30 minutes. News goes first. Evergreen reels are held until both news attempts are over (or 7 PM IST), so they post only on days when no news could be made. `max_posts_per_day` still applies.
+2. 12:43 PM IST and 6:00 PM IST: two more attempts (GitHub starts crons hours late). A cheap check (`python3 -m tricity.needed`, no install) says whether today already has a post or a news reel; if so the run ends in seconds. Otherwise it tries again, with up to `max_topics` topics and `max_minutes` of local model time (the job timeout is 180 minutes).
+3. `stories.news_only: true` means only news is ever made or posted. Evergreen/guide reels are not produced and not published. Set it to `false` to let evergreen reels fill days with no news (they wait for the news attempts or `news_cutoff`). `max_posts_per_day` still applies.
 4. News not posted within `shelf_life_hours` (30) expires instead of going out stale. Run state is in `data/news-state.json`.
+Each line carries a `label` (WHAT HAPPENED, KEY DETAIL, WHY IT MATTERS, WHAT TO DO, YOUR VIEW) set by code, never by the model. The picture of a line is chosen from keywords in its English text, with the model's pick only as a fallback; rock_garden, lake and museum appear only when the line names them. A topic that fails is tried again on a later attempt and dropped after two failures.
 Subtitles, headings, chips, cover title and caption are English; the voice-over (`say`) is Hindi in Devanagari. Blocked topics (crime, accident, politics, health, legal, sponsored) are skipped by title, as before.
 
 ## Rules the code enforces
@@ -29,7 +30,7 @@ Subtitles, headings, chips, cover title and caption are English; the voice-over 
 | Add a place | `config/places.yml`, with an official page and the exact words to look for |
 | Use VoxCPM2 voice every day | repository variable `VOICE_ENGINE` = `voxcpm` (much slower) |
 | What counts as a good topic | `story_topics` in `config/sources.yml` |
-| News attempts a day, expiry, evergreen cut-off | `stories.news_attempts`, `shelf_life_hours`, `news_cutoff` in `config/settings.yml`, and the two crons in `daily-content-production.yml` |
+| News attempts a day, expiry, evergreen cut-off | `stories.news_attempts`, `shelf_life_hours`, `news_cutoff` in `config/settings.yml`, and the three crons in `daily-content-production.yml` |
 | Which publishers can post without you | `trusted_publishers` in `config/settings.yml` |
 | The writing model | `writer:` in `daily-content-production.yml` |
 

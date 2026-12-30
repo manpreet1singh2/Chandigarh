@@ -26,7 +26,7 @@ def needed(root=ROOT, at=None):
     except (OSError, ValueError):
         state = {}
     m = re.search(r"news_attempts:\s*(\d+)", (root / "config" / "settings.yml").read_text(encoding="utf-8"))
-    limit = int(m.group(1)) if m else 2
+    limit = int(m.group(1)) if m else 3
     return not (state.get("date") == today and state.get("attempts", 0) >= limit)
 
 

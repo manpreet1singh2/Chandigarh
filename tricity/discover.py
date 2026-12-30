@@ -21,7 +21,7 @@ def allowed(url):
     if p.netloc not in _robots:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            r = http("GET", f"{p.scheme}://{p.netloc}/robots.txt", retries=1, timeout=20, ok_json=False)
+            r = http("GET", f"{p.scheme}://{p.netloc}/robots.txt", retries=2, timeout=20, ok_json=False)
             rp.parse(r.text.splitlines())
         except HttpError as e:
             if e.status in (404, 410):  # no robots.txt means no restrictions
@@ -36,6 +36,40 @@ def fetch(url):
     if not allowed(url):
         raise HttpError(f"robots.txt does not allow {url}")
     return http("GET", url, retries=2, timeout=40, ok_json=False).text
+
+
+def publisher(url):
+    """Registrable site name, so www.x.com, m.x.com and x.com count as one publisher."""
+    parts = urlparse(url).netloc.split(":")[0].lower().split(".")
+    return ".".join(parts[-3:] if len(parts) > 2 and parts[-2] in ("co", "com", "gov", "nic", "ac", "org") else parts[-2:])
+
+
+NEWS_STOP = {"with", "from", "after", "over", "this", "that", "have", "will", "says", "said", "amid", "into", "news", "live", "updates",
+             "chandigarh", "mohali", "panchkula", "tricity", "punjab", "haryana", "police", "their", "about", "been", "more", "than"}
+
+
+def story_words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if (len(w) > 3 or w.isdigit()) and w not in NEWS_STOP}
+
+
+def same_story(a, b):
+    """Two different publishers carrying the same news: enough distinctive words in common."""
+    if publisher(a["source_url"]) == publisher(b["source_url"]):
+        return False
+    x, y = story_words(a["title"]), story_words(b["title"])
+    common = x & y
+    return len(common) >= 3 and len(common) / max(1, min(len(x), len(y))) >= .5 or (len(common) >= 2 and SequenceMatcher(None, a["title"].lower(), b["title"].lower()).ratio() > .6)
+
+
+def link_leads(leads):
+    """Record which other publishers carry each lead, so a story can show independent confirmation."""
+    for a in leads:
+        seen = {}
+        for b in leads:
+            if b is not a and same_story(a, b):
+                seen.setdefault(publisher(b["source_url"]), {"source": b["source"], "url": b["source_url"]})
+        a["also_reported_by"] = list(seen.values())
+    return leads
 
 
 def area_of(text):
@@ -59,7 +93,7 @@ def parse_feed(xml, src):
         area, pillar = area_of(blob) or src.get("area"), pillar_of(blob)
         if title and e.get("link") and area and pillar:
             items.append({"id": slug(title), "title": title, "category": pillar, "location": area, "source": src["name"],
-                          "source_url": e["link"], "discovered_at": iso(), "source_published": e.get("published"),
+                          "source_url": e["link"], "publisher": publisher(e["link"]), "discovered_at": iso(), "source_published": e.get("published"),
                           "verification_status": "lead_only", "confidence": None})
     return items
 
@@ -176,6 +210,7 @@ def discover(run):
             run.note(f"{src['name']}: {len(got)} events")
         except HttpError as e:
             run.error(f"{src['name']}: {e}")
+    link_leads(leads)
     old = load("discoveries.json", [])
     seen = {x["id"] for x in old}
     fresh = [x for x in {x["id"]: x for x in leads}.values() if x["id"] not in seen]

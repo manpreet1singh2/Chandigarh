@@ -4,6 +4,7 @@ The look follows the "minimal line art" direction of
 github.com/doorlessai/stickman-video-director (MIT): warm paper, fine ink lines,
 whole-body acting. All drawing code here is original.
 """
+import contextlib
 import math
 import os
 from pathlib import Path
@@ -235,12 +236,20 @@ def _ik(a, b, l1, l2, bend):
     return (a[0] + along * dx / d - bend * h * dy / d, a[1] + along * dy / d + bend * h * dx / d), b
 
 
-def host(pen, x, ground, t, action="talk", face=1, mood="happy", s=1.0):
-    """Slender stickman with a marigold scarf. `face` is 1 (looks right) or -1."""
+ACTIONS = ("talk", "walk", "point", "wave", "jump", "shrug", "think", "hold")
+
+
+def host(pen, x, ground, t, action="talk", face=1, mood="happy", s=1.0, line=INK, skin=WHITE, talking=True):
+    """Slender stickman presenter with a marigold scarf. `face` is 1 (looks right) or -1.
+
+    `line` is the stroke colour (INK on the light panel, WHITE on the dark studio); `talking` moves the mouth."""
+    if action not in ACTIONS:
+        action = "talk"
     c = pen.c
     c.save()
     c.translate(x, ground)
     c.scale(face * s, s)
+    lw = 11
     bob = math.sin(t * 3.1) * 3
     hip, lean, jump = [0, -190 + bob * .4], 4, 0
     feet = [(-34, 0), (38, 0)]
@@ -277,38 +286,46 @@ def host(pen, x, ground, t, action="talk", face=1, mood="happy", s=1.0):
     sh = (hip[0] + math.sin(a) * 140, hip[1] - math.cos(a) * 140)
     head = (sh[0] + math.sin(a) * 74 + 4, sh[1] - 74 + math.sin(t * 2.3) * 2)
     if action != "jump":
-        c.drawOval(skia.Rect.MakeLTRB(-84, -8, 84, 12), fill(0x18000000))
+        c.drawOval(skia.Rect.MakeLTRB(-84, -8, 84, 12), fill(0x26000000))
     for i, f in enumerate(feet):
         knee, f = _ik(hip, f, 100, 102, -1)
-        pen.poly([hip, knee, f, (f[0] + 26, f[1])], 9)
-    pen.poly([hip, sh], 9)
+        pen.poly([hip, knee, f, (f[0] + 28, f[1])], lw, line)
+    pen.poly([hip, sh], lw, line)
     for i, h in enumerate(hands):
         elbow, h = _ik((sh[0], sh[1] + 16), h, 88, 88, 1 if i else -1)
-        pen.poly([(sh[0], sh[1] + 16), elbow, h], 9)
-        pen.oval(h[0], h[1], 9, width=0, fillc=INK)
-    pen.oval(head[0], head[1], 58, 60, 8, fillc=WHITE)
+        pen.poly([(sh[0], sh[1] + 16), elbow, h], lw, line)
+        pen.oval(h[0], h[1], 11, width=0, fillc=line)
+    if action == "hold":  # a news card held in both hands
+        pen.rect(hands[0][0] - 10, hands[0][1] - 74, 74, 92, 10, 5, line, WHITE)
+        for k in range(3):
+            pen.poly([(hands[0][0] + 2, hands[0][1] - 52 + k * 20), (hands[0][0] + 44 - k * 8, hands[0][1] - 52 + k * 20)], 5, GREY)
+        pen.oval(hands[1][0], hands[1][1], 11, width=0, fillc=line)
+    pen.oval(head[0], head[1], 58, 60, lw - 2, line, skin)
     for dx in (-12, 10):
-        pen.curve([(head[0] + dx, head[1] - 58), (head[0] + dx + 6, head[1] - 92), (head[0] + dx + 28, head[1] - 88)], 7)
+        pen.curve([(head[0] + dx, head[1] - 58), (head[0] + dx + 6, head[1] - 92), (head[0] + dx + 28, head[1] - 88)], 7, line)
+    if action == "think":  # thought dots
+        for k in range(3):
+            pen.oval(head[0] + 80 + k * 30, head[1] - 80 - k * 34 - 4 * math.sin(t * 4 + k), 6 + 4 * k, width=5, color=line, fillc=skin)
     # scarf
     sw = math.sin(t * 5) * 10
     pen.poly([(sh[0] - 30, sh[1] - 14), (sh[0] + 32, sh[1] - 14), (sh[0] + 28, sh[1] + 14), (sh[0] - 28, sh[1] + 14)],
-             5, close=True, fillc=MARIGOLD)
+             5, line, close=True, fillc=MARIGOLD)
     pen.poly([(sh[0] - 22, sh[1] + 6), (sh[0] - 74 - sw, sh[1] + 38), (sh[0] - 64 - sw, sh[1] + 64), (sh[0] - 8, sh[1] + 16)],
-             5, close=True, fillc=MARIGOLD)
-    # face
+             5, line, close=True, fillc=MARIGOLD)
+    # face: features stay dark because the head is always filled light
     blink = 0.12 if (t % 3.3) < .12 else 1
     for ex in (8, 32):
         pen.oval(head[0] + ex, head[1] - 8, 6, 11 * blink, 0, fillc=INK)
-    talk = abs(math.sin(t * 11)) * abs(math.sin(t * 2.7 + 1))
+    talk = abs(math.sin(t * 11)) * abs(math.sin(t * 2.7 + 1)) if talking else 0
     mx, my = head[0] + 20, head[1] + 24
     if mood == "wow":
-        pen.oval(mx, my + 4, 11, 15, 0, fillc=INK)
+        pen.oval(mx, my + 4, 11, 15 + 5 * talk, 0, fillc=INK)
         brow = 14
     else:
         pen.c.drawPath(skia.Path().moveTo(mx - 19, my - 3).quadTo(mx, my + 14 + 14 * talk, mx + 19, my - 3).quadTo(mx, my + 5, mx - 19, my - 3), fill(INK))
         brow = 4 if mood == "happy" else -4
     for ex in (6, 32):
-        pen.curve([(head[0] + ex - 9, head[1] - 28 - brow), (head[0] + ex, head[1] - 34 - brow), (head[0] + ex + 9, head[1] - 28 - brow)], 5)
+        pen.curve([(head[0] + ex - 9, head[1] - 28 - brow), (head[0] + ex, head[1] - 34 - brow), (head[0] + ex + 9, head[1] - 28 - brow)], 5, INK)
     c.restore()
 
 
@@ -567,6 +584,350 @@ def weather(p, t):
         p.curve([(430, y), (600, y - 26 + 14 * math.sin(t * 2 + i)), (790, y + 26), (1000, y)], 7, GREY)
 
 
+@contextlib.contextmanager
+def _rot(p, cx, cy, deg):
+    p.c.save()
+    p.c.translate(cx, cy)
+    p.c.rotate(deg)
+    p.c.translate(-cx, -cy)
+    try:
+        yield
+    finally:
+        p.c.restore()
+
+
+def _ground(p, x0=330, x1=1080, col=0xFFB9CBA6):
+    p.rect(x0, -14, x1 - x0, 30, 10, 0, fillc=col)
+
+
+def sports(p, t):
+    """Cricket: stumps, a swinging bat and a ball flying off in an arc."""
+    _ground(p)
+    for i in range(3):
+        p.rect(872 + i * 38, -230, 16, 230, 6, 5, fillc=SAND)
+    p.poly([(868, -238), (904, -238)], 8, BRICK)
+    p.poly([(910, -238), (946, -238)], 8, BRICK)
+    sw = (t * .9) % 2.4
+    ang = -55 + 100 * ease(sw / .55) if sw < .55 else 45 - 10 * ease((sw - .55) / 1.2)
+    with _rot(p, 560, -430, ang):
+        p.poly([(560, -430), (560, -300)], 16, 0xFFC99A5B)
+        p.rect(530, -320, 60, 70, 12, 0, fillc=BRICK)
+        p.rect(524, -300, 72, 240, 26, 8, fillc=0xFFE2B878)
+        p.poly([(560, -270), (560, -90)], 5, 0xFFB9894A)
+    k = clamp((sw - .55) / 1.5)
+    if sw >= .55:
+        for j in range(4, 0, -1):
+            kk = max(0, k - j * .04)
+            p.oval(640 + 300 * kk, -130 - 330 * math.sin(kk * math.pi * .85), 11 - j, width=0, fillc=0x55E4432D)
+        bx, by = 640 + 300 * k, -130 - 330 * math.sin(k * math.pi * .85)
+    else:
+        bx, by = 640, -130
+    p.oval(bx, by, 24, width=7, fillc=BRICK)
+    p.curve([(bx - 16, by - 6), (bx, by - 13), (bx + 16, by - 6)], 4, WHITE)
+    with p.scaled(980, -380, 1 + .06 * math.sin(t * 4)):  # trophy
+        p.rect(944, -430, 72, 64, 14, 6, fillc=MARIGOLD)
+        p.poly([(980, -366), (980, -330)], 8)
+        p.rect(950, -330, 60, 20, 6, 6, fillc=MARIGOLD)
+
+
+def hospital(p, t):
+    """Hospital block with a pulsing cross sign and a heartbeat line."""
+    _ground(p)
+    p.rect(430, -380, 560, 380, 20, 8, fillc=WHITE)
+    p.rect(430, -380, 560, 60, 20, 8, fillc=SKY)
+    for r in range(2):
+        for i in range(5):
+            if r == 1 and i == 2:
+                continue
+            p.rect(466 + i * 102, -290 + r * 120, 66, 76, 10, 6, fillc=SKY)
+    p.rect(660, -150, 100, 150, 14, 7, fillc=COBALT)
+    p.poly([(710, -150), (710, 0)], 5)
+    k = 1 + .09 * math.sin(t * 5)
+    with p.scaled(710, -450, k):
+        p.oval(710, -450, 78, width=8, fillc=WHITE)
+        p.rect(692, -500, 36, 100, 6, 0, fillc=BRICK)
+        p.rect(660, -468, 100, 36, 6, 0, fillc=BRICK)
+    # heartbeat line: a pulse travels along a flat line
+    pos = 450 + ((t * .5) % 1) * 520
+    pts = [(446, -332)]
+    for x in range(460, 980, 10):
+        dx = (x - pos) / 26
+        y = -332 - (70 * math.exp(-dx * dx) - 34 * math.exp(-(dx - 1.1) ** 2) if abs(dx) < 4 else 0)
+        pts.append((x, y))
+    p.poly(pts + [(990, -332)], 7, BRICK)
+
+
+def school(p, t):
+    _ground(p)
+    p.rect(420, -300, 520, 300, 12, 8, fillc=BRICK)
+    p.poly([(400, -300), (680, -440), (960, -300)], 8, close=True, fillc=MARIGOLD)
+    p.oval(680, -352, 30, width=6, fillc=WHITE)
+    p.poly([(680, -352), (680, -370)], 5)
+    p.poly([(680, -352), (696, -352)], 5)
+    for x in (470, 800):
+        p.rect(x, -240, 90, 90, 10, 6, fillc=SKY)
+        p.poly([(x + 45, -240), (x + 45, -150)], 5)
+    p.rect(628, -170, 104, 170, 14, 7, fillc=0xFF8E6A4A)
+    # flag on a pole
+    p.poly([(980, 0), (980, -440)], 9)
+    w = math.sin(t * 5) * 12
+    p.poly([(982, -440), (1050, -428 + w), (1042, -388), (982, -384)], 6, close=True, fillc=LEAF)
+    # books and pencil
+    for i, (col, wd) in enumerate(((COBALT, 150), (MARIGOLD, 130), (LEAF, 140))):
+        p.rect(350 + (i % 2) * 8, -34 - i * 34, wd, 34, 6, 6, fillc=col)
+    p.poly([(540, -26), (700, -26)], 0)
+
+
+def rupee(p, t):
+    """A spinning rupee coin, a coin stack and a rising arrow."""
+    for i in range(4):
+        p.rect(400, -(i + 1) * 30, 190, 32, 14, 7, fillc=MARIGOLD)
+    cw = abs(math.cos(t * 2.2)) * .9 + .1
+    cx, cy, r = 800, -250, 160
+    p.c.save()
+    p.c.translate(cx, cy)
+    p.c.scale(cw, 1)
+    p.c.translate(-cx, -cy)
+    p.oval(cx, cy, r, width=10, fillc=MARIGOLD)
+    p.oval(cx, cy, r - 28, width=6, color=0xFFB27A00)
+    p.text("₹", cx, cy + 54, 160, INK)
+    p.c.restore()
+    k = ease((t % 2.4) / 1.2)
+    p.poly([(410, -200), (470, -270 - 20 * k), (520, -240 - 10 * k), (590, -340 - 40 * k)], 11, LEAF)
+    p.poly([(550, -346 - 40 * k), (596, -346 - 40 * k), (594, -300 - 40 * k)], 11, LEAF)
+
+
+def train(p, t):
+    """Metro train rolling along a track with passing poles."""
+    p.rect(330, -34, 750, 16, 6, 5, fillc=GREY)
+    p.poly([(330, 0), (1080, 0)], 8, GREY)
+    for i in range(8):
+        x = 330 + ((i * 100 - t * 160) % 800)
+        p.poly([(x, -18), (x - 18, 8)], 6, GREY)
+    for i in range(3):
+        x = 330 + ((i * 280 - t * 70) % 840)
+        p.poly([(x, -34), (x, -430)], 7, 0xFF9AA7C4)
+        p.poly([(x - 40, -430), (x + 40, -430)], 7, 0xFF9AA7C4)
+    bob = 2.5 * math.sin(t * 14)
+    for j in range(2):
+        x = 390 + j * 330
+        p.rect(x, -290 + bob, 316, 240, 26, 8, fillc=WHITE if j else COBALT)
+        for q in range(3):
+            p.rect(x + 22 + q * 94, -250 + bob, 74, 82, 12, 6, fillc=SKY)
+        p.rect(x, -130 + bob, 316, 22, 4, 0, fillc=MARIGOLD)
+        p.oval(x + 70, -40, 26, width=7, fillc=INK)
+        p.oval(x + 246, -40, 26, width=7, fillc=INK)
+    p.oval(1030, -90, 9, width=0, fillc=0xFFFFE08A)
+
+
+def flight(p, t):
+    """Aeroplane climbing over clouds, trailing a dotted route to a pin."""
+    for i in range(7):
+        k = ((i * .14 + t * .3) % 1)
+        p.oval(430 + 520 * k, -120 - 330 * k + 330 * 0, 6, width=0, fillc=0x55244066)
+    for i, (x, y) in enumerate(((520, -80), (860, -150))):
+        dx = 22 * math.sin(t * .8 + i * 2)
+        for ox, oy, r in ((-60, 8, 42), (0, -18, 58), (62, 8, 46)):
+            p.oval(x + ox + dx, y + oy, r, width=6, fillc=WHITE)
+        p.rect(x - 98 + dx, y + 6, 200, 46, 23, 0, fillc=WHITE)
+    cx, cy = 720 + 20 * math.sin(t * 1.3), -330 + 14 * math.sin(t * 2)
+    with _rot(p, cx, cy, -14):
+        p.poly([(cx - 190, cy + 10), (cx - 190, cy - 100), (cx - 130, cy - 100), (cx - 60, cy - 20)], 8, close=True, fillc=BRICK)
+        p.oval(cx, cy, 220, 54, 8, fillc=WHITE)
+        p.poly([(cx - 40, cy + 10), (cx - 140, cy + 130), (cx - 80, cy + 134), (cx + 60, cy + 22)], 8, close=True, fillc=COBALT)
+        p.poly([(cx - 10, cy - 8), (cx - 90, cy - 110), (cx - 40, cy - 110), (cx + 70, cy - 20)], 8, close=True, fillc=0xFF1D3DAA)
+        for i in range(6):
+            p.oval(cx + 20 + i * 24, cy - 12, 8, width=0, fillc=SKY)
+        p.oval(cx + 176, cy - 4, 20, 22, 0, fillc=SKY)
+    p.poly([(900, -490), (940, -430), (980, -490)], 6, close=True, fillc=BRICK)
+    p.oval(940, -500, 26 + 3 * math.sin(t * 5), width=6, fillc=BRICK)
+    p.oval(940, -500, 9, width=0, fillc=WHITE)
+
+
+def electricity(p, t):
+    """Pylon, power line, a lightning bolt and a glowing bulb."""
+    x0 = 470
+    p.poly([(x0 - 90, 0), (x0 - 20, -440), (x0 + 20, -440), (x0 + 90, 0)], 8)
+    for i in range(1, 5):
+        y = -i * 85
+        f = 1 - i * .19
+        p.poly([(x0 - 90 * f - 6, y), (x0 + 90 * f + 6, y)], 6)
+        p.poly([(x0 - 90 * f - 6, y), (x0 + 90 * f + 6, y + 85)], 5)
+    p.poly([(x0 - 120, -400), (x0 + 120, -400)], 9)
+    p.poly([(x0 - 100, -330), (x0 + 100, -330)], 9)
+    p.curve([(x0 + 120, -400), (690, -300), (860, -400)], 6, GREY)
+    glow_k = .6 + .4 * abs(math.sin(t * 3))
+    glow(p.c, 880, -340, 190, MARIGOLD, int(0x77 * glow_k))
+    p.oval(880, -360, 90, 98, 8, fillc=0xFFFFE9A0)
+    p.rect(850, -270, 60, 52, 8, 7, fillc=GREY)
+    p.poly([(860, -250), (900, -250)], 5)
+    p.poly([(860, -232), (900, -232)], 5)
+    p.poly([(868, -340), (880, -380), (892, -340)], 6, BRICK)
+    for i in range(8):
+        a = -math.pi + i * math.pi / 7
+        p.poly([(880 + 112 * math.cos(a), -360 + 112 * math.sin(a)), (880 + (128 + 8 * math.sin(t * 6 + i)) * math.cos(a), -360 + (128 + 8 * math.sin(t * 6 + i)) * math.sin(a))], 6, MARIGOLD)
+    on = (t * 2) % 1 < .75
+    bolt = [(690, -130), (650, -60), (690, -60), (640, 20)]
+    bolt = [(700, -250), (640, -130), (690, -130), (630, -10), (760, -170), (704, -170), (770, -250)]
+    with p.scaled(700, -130, 1 + (.1 if on else 0)):
+        p.poly(bolt, 7, close=True, fillc=MARIGOLD if on else 0xFFFFE08A)
+
+
+def water(p, t):
+    """Tap dripping into a bucket that slowly fills."""
+    p.rect(420, -470, 330, 62, 20, 8, fillc=0xFFB7C3D9)
+    p.rect(700, -470, 62, 160, 20, 8, fillc=0xFFB7C3D9)
+    p.rect(680, -330, 102, 38, 12, 8, fillc=0xFF9AA7C4)
+    p.poly([(478, -470), (478, -520)], 9)
+    p.rect(440, -540, 80, 28, 12, 7, fillc=BRICK)
+    fill_k = ease((t % 4) / 3.4)
+    bx, by, bw, bh = 600, 0, 330, 270
+    lvl = 24 + (bh - 80) * fill_k
+    bucket = skia.Path().moveTo(bx, by - bh).lineTo(bx + 30, by).lineTo(bx + bw - 30, by).lineTo(bx + bw, by - bh).close()
+    p.c.save()
+    p.c.clipPath(bucket)
+    p.c.drawRect(skia.Rect.MakeLTRB(bx, by - lvl, bx + bw, by), fill(0xFF5BA8F2))
+    for k in range(3):
+        p.curve([(bx - 20 + k * 150, by - lvl), (bx + 55 + k * 150, by - lvl - 12 * math.sin(t * 4 + k)), (bx + 130 + k * 150, by - lvl)], 5, 0xFFBFE0FF)
+    p.c.restore()
+    p.poly([(bx, by - bh), (bx + 30, by), (bx + bw - 30, by), (bx + bw, by - bh)], 9)
+    p.curve([(bx - 6, by - bh), (bx + bw / 2, by - bh - 120), (bx + bw + 6, by - bh)], 7, INK)
+    p.oval(bx + bw / 2, by - bh - 90, 0.1, width=0)
+    for i in range(3):
+        k = ((t * 1.1 + i / 3) % 1)
+        y = -410 + k * (410 - 0 - lvl - 20 + 0) + 0
+        y = -430 + k * (430 - lvl - 20)
+        d_ = skia.Path().moveTo(478, y - 26).quadTo(500, y + 6, 478, y + 12).quadTo(456, y + 6, 478, y - 26)
+        p.c.drawPath(d_, fill(0xFF3C8DE0))
+        p.c.drawPath(d_, ink(5, INK, p.seed, p.rough))
+    p.oval(900, -60, 0.1, width=0)
+    for i in range(3):  # ripples
+        k = (t * .9 + i / 3) % 1
+        p.oval(760, -lvl - 4, 20 + 70 * k, 6 + 14 * k, 4, color=0x00FFFFFF if k > .95 else 0xFF3C8DE0)
+
+
+def tree(p, t):
+    """Plantation drive: a big tree, saplings growing, and a spade."""
+    _ground(p)
+    p.c.save()
+    p.c.translate(640, 0)
+    p.c.scale(.8, .8)
+    p.c.translate(-640, 0)
+    sw = math.sin(t * 1.4) * 5
+    p.poly([(640, 0), (638, -250)], 28, 0xFF8E6A4A)
+    p.poly([(640, -170), (580, -250)], 14, 0xFF8E6A4A)
+    p.poly([(640, -210), (704, -290)], 14, 0xFF8E6A4A)
+    for ox, oy, r in ((-90, -300, 110), (110, -310, 104), (0, -420, 120), (-30, -330, 100)):
+        p.oval(640 + ox + sw, oy - 40, r, r * .92, 7, fillc=LEAF)
+    p.oval(610 + sw, -470, 28, 18, 0, fillc=0x55FFFFFF)
+    p.c.restore()
+    for i, x in enumerate((880, 980)):
+        k = pop(t, .3 + i * .4, .6)
+        with p.scaled(x, 0, k):
+            p.poly([(x, 0), (x, -110 - 20 * i)], 8, 0xFF8E6A4A)
+            for sgn in (-1, 1):
+                p.oval(x + sgn * 30, -120 - 20 * i, 30, 18, 6, fillc=0xFF7DB88F)
+    p.oval(420, -4, 40, 12, 0, fillc=0xFF8E6A4A)
+    with _rot(p, 400, -10, -6 + 4 * math.sin(t * 2)):
+        p.poly([(400, -300), (400, -80)], 10, 0xFFC99A5B)
+        p.poly([(374, -300), (426, -300)], 10, 0xFFC99A5B)
+        p.poly([(372, -80), (428, -80), (418, -8), (400, 8), (382, -8)], 6, close=True, fillc=GREY)
+
+
+def building(p, t):
+    """Skyline of towers with twinkling windows."""
+    _ground(p)
+    specs = ((380, 250, 300, COBALT), (610, 220, 430, 0xFF2D3F7E), (840, 230, 340, BRICK))
+    for bi, (x, w, h, col) in enumerate(specs):
+        p.rect(x, -h, w, h, 10, 8, fillc=col)
+        cols = int((w - 30) // 50)
+        rows = int((h - 40) // 62)
+        for r in range(rows):
+            for q in range(cols):
+                lit = math.sin(t * 1.5 + r * 1.7 + q * 2.3 + bi) > -.2
+                p.rect(x + 22 + q * 50, -h + 24 + r * 62, 32, 38, 6, 0, fillc=0xFFFFE08A if lit else 0xFF5C6B9A)
+    p.poly([(725, -430), (725, -500)], 7)
+    p.oval(725, -508, 9, width=0, fillc=BRICK if int(t * 2) % 2 else 0xFF8A2A1E)
+    p.rect(660, -30, 110, 30, 6, 0, fillc=WHITE)
+
+
+def ticket(p, t):
+    """Two admit-one tickets with a barcode and a star."""
+    for k, (ang, col, x, y) in enumerate(((7, BRICK, 760, -310), (-9, MARIGOLD, 640, -220))):
+        a = ang + 2.5 * math.sin(t * 1.8 + k)
+        with _rot(p, x, y, a):
+            with p.scaled(x, y, pop(t, .1 + k * .25)):
+                tp = skia.Path().addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 250, y - 130, 500, 260), 24, 24))
+                p.c.drawPath(tp, fill(col))
+                p.c.drawPath(tp, ink(8, INK, p.seed, p.rough))
+                for sgn in (-1, 1):
+                    p.oval(x + 90 * 0 + sgn * 0, y + sgn * 130, 24, width=0, fillc=0xFFE2E9F7) if False else None
+                p.oval(x + 120, y - 130, 26, width=0, fillc=0xFF0F1736)
+                p.oval(x + 120, y + 130, 26, width=0, fillc=0xFF0F1736)
+                for i in range(9):
+                    p.poly([(x + 120, y - 100 + i * 25), (x + 120, y - 90 + i * 25)], 5, INK)
+                if not k:
+                    p.text("ADMIT ONE", x - 30, y - 62, 50, WHITE, "Bold")
+                else:
+                    p.text("₹ 499", x - 70, y + 12, 72, INK)
+                    for i, wd in enumerate((18, 8, 14, 6, 20, 10, 8, 16)):
+                        p.rect(x + 160 - 0, y - 90 + i * 24, wd + 30, 10, 3, 0, fillc=INK) if False else None
+    sx, sy = 960, -470
+    with p.scaled(sx, sy, 1 + .12 * math.sin(t * 4)):
+        pts = []
+        for i in range(10):
+            r = 44 if i % 2 == 0 else 20
+            a = -math.pi / 2 + i * math.pi / 5
+            pts.append((sx + r * math.cos(a), sy + r * math.sin(a)))
+        p.poly(pts, 6, close=True, fillc=MARIGOLD)
+
+
+def shopping(p, t):
+    """Shopping bags with a sale tag."""
+    for i, (x, col, h) in enumerate(((470, BRICK, 250), (690, COBALT, 300), (880, LEAF, 220))):
+        k = pop(t, .1 + i * .18)
+        with p.scaled(x + 80, 0, k):
+            p.rect(x, -h, 170, h, 14, 8, fillc=col)
+            p.curve([(x + 45, -h), (x + 45, -h - 80), (x + 125, -h - 80), (x + 125, -h)], 8)
+            p.oval(x + 85, -h * .5, 34, width=0, fillc=0x66FFFFFF)
+    with _rot(p, 660, -405, 10 * math.sin(t * 2.4)):
+        p.poly([(550, -405), (606, -460), (790, -460), (790, -350), (606, -350)], 7, close=True, fillc=MARIGOLD)
+        p.oval(596, -405, 9, width=5, fillc=WHITE)
+        p.text("SALE", 704, -386, 56, INK)
+    # percent badge
+    with p.scaled(420, -120, 1 + .08 * math.sin(t * 4)):
+        p.oval(420, -120, 54, width=7, fillc=WHITE)
+        p.text("%", 420, -100, 66, BRICK)
+
+
+def construction(p, t):
+    """Tower crane lifting a girder above a half-built block."""
+    _ground(p)
+    p.rect(440, -250, 330, 250, 6, 8, fillc=0xFFD8DEEC)
+    for i in range(3):
+        p.poly([(440, -i * 83), (770, -i * 83)], 5, GREY)
+        for x in (440, 550, 660, 770):
+            p.poly([(x, -i * 83), (x, -(i + 1) * 83)], 5, GREY)
+    p.poly([(900, 0), (900, -440)], 12, 0xFFE8A200)
+    for i in range(7):
+        p.poly([(890, -i * 63), (910, -(i + 1) * 63)], 4, 0xFFE8A200)
+    p.poly([(520, -440), (1040, -440)], 12, 0xFFE8A200)
+    p.poly([(900, -480), (900, -440)], 10, 0xFFE8A200)
+    p.poly([(520, -440), (900, -480), (1000, -440)], 5)
+    p.rect(940, -440, 50, 44, 6, 6, fillc=GREY)
+    hx = 640 + 40 * math.sin(t * 1.1)
+    ly = -440 + 150 + 30 * math.sin(t * 1.7)  # top of the swinging load
+    p.poly([(hx, -440), (hx, ly)], 5)
+    p.poly([(hx - 2, ly), (hx - 66, ly + 44)], 4)
+    p.poly([(hx + 2, ly), (hx + 66, ly + 44)], 4)
+    p.rect(hx - 70, ly + 44, 140, 26, 6, 7, fillc=BRICK)
+    # hard hat and cones
+    p.c.drawPath(skia.Path().addArc(skia.Rect.MakeLTRB(980, -100, 1060, -20), 180, 180), fill(MARIGOLD))
+    p.rect(970, -62, 100, 18, 8, 6, fillc=MARIGOLD)
+    for x in (800, 460):
+        p.poly([(x - 30, 0), (x, -80), (x + 30, 0)], 6, close=True, fillc=0xFFFF7A33)
+
+
 def mark(pen, size):
     """Sector grid with the host's face in the middle sector."""
     c = pen.c
@@ -587,4 +948,4 @@ def mark(pen, size):
 
 
 
-PROPS = {f.__name__: f for f in (lake, rock_garden, museum, garden, concert, cafe, city_map, wallet, clock, calendar, road, checklist, sectors, phone, document, bus, weather)}
+PROPS = {f.__name__: f for f in (lake, rock_garden, museum, garden, concert, cafe, city_map, wallet, clock, calendar, road, checklist, sectors, phone, document, bus, weather, sports, hospital, school, rupee, train, flight, electricity, water, tree, building, ticket, shopping, construction)}

@@ -18,7 +18,7 @@ def sandbox(tmp_path, monkeypatch):
         monkeypatch.setattr(m, "OUT", tmp_path / "out", raising=False)
     monkeypatch.setattr(ops, "REPO", "")
     for m in (ops, writer):  # the tests below describe the reviewing modes; auto has its own tests
-        monkeypatch.setattr(m, "config", lambda name: {**core.config(name), "mode": "trusted"} if name == "settings" else core.config(name))
+        monkeypatch.setattr(m, "config", lambda name: {**core.config(name), "mode": "trusted", "stories": {**core.config(name)["stories"], "news_only": False}} if name == "settings" else core.config(name))
     for k in ("META_ACCESS_TOKEN", "FB_PAGE_ID", "IG_USER_ID", "OPENROUTER_API_KEY", "VOICE_ENGINE", "OLLAMA_MODEL"):
         monkeypatch.delenv(k, raising=False)
     return tmp_path
@@ -162,7 +162,7 @@ def test_video_gate(sandbox):
 
 def test_render_failure_is_recorded_not_queued(monkeypatch):
     monkeypatch.setattr(ops, "make", lambda *a: (_ for _ in ()).throw(RuntimeError("ffmpeg failed")))
-    core.save("news-state.json", {"date": ops.today(), "attempts": 1, "made": False})   # the day's last news attempt
+    core.save("news-state.json", {"date": ops.today(), "attempts": 2, "made": False})   # the day's last news attempt
     with core.Run("produce") as run:
         ops.produce(run)
     assert run.r["status"] == "failed" and ops.items() == [] and core.load("runs.json")[-1]["errors"]
@@ -504,11 +504,11 @@ def test_stories_are_posted_and_retried_separately(ready):
 
 # ---------------------------------------------------------------- fully automatic running
 def test_auto_mode_schedules_without_a_person(monkeypatch):
-    monkeypatch.setattr(ops, "config", lambda name: {**core.config(name), "mode": "auto"} if name == "settings" else core.config(name))
+    monkeypatch.setattr(ops, "config", lambda name: {**core.config(name), "mode": "auto", "stories": {**core.config(name)["stories"], "news_only": False}} if name == "settings" else core.config(name))
     monkeypatch.setattr(ops.stories, "available", lambda: False)
     monkeypatch.setattr(ops.writer, "choose", lambda run, n: [{**script(0), "needs_review": ["check me"]}])
     monkeypatch.setattr(ops, "make", lambda *a: {"video": "v", "cover": "c", "story": "s", "subtitles": "t", "slides": [], "sha256": "x"})
-    core.save("news-state.json", {"date": ops.today(), "attempts": 1, "made": False})   # this is the day's last news attempt
+    core.save("news-state.json", {"date": ops.today(), "attempts": 2, "made": False})   # this is the day's last news attempt
     with core.Run("produce") as run:
         ops.produce(run)
     assert ops.items()[0]["status"] == "approved" and ops.items()[0]["scheduled_at"]
@@ -590,7 +590,38 @@ def test_produce_does_nothing_when_today_already_has_news(monkeypatch):
     assert run.r["status"] == "skipped"
 
 
+def evergreen_allowed(monkeypatch):
+    real = ops.config
+    monkeypatch.setattr(ops, "config", lambda name: {**real(name), "stories": {**real(name)["stories"], "news_attempts": 2}} if name == "settings" else real(name))
+
+
+def news_only_on(monkeypatch):
+    monkeypatch.setattr(ops, "config", core.config)
+
+
+def test_news_only_never_makes_an_evergreen_reel(monkeypatch):
+    assert core.config("settings")["stories"]["news_only"] is True
+    news_only_on(monkeypatch)
+    monkeypatch.setattr(ops.stories, "available", lambda: True)
+    monkeypatch.setattr(ops.stories, "daily", lambda run: [])
+    monkeypatch.setattr(ops.writer, "choose", lambda run, n: pytest.fail("an evergreen reel was chosen"))
+    for _ in range(4):
+        with core.Run("produce") as run:
+            ops.produce(run)
+        assert run.r["status"] == "skipped"
+
+
+def test_news_only_never_publishes_an_evergreen_reel(monkeypatch):
+    news_only_on(monkeypatch)
+    ops.put(item_for("evergreen", status="approved", at="2020-01-01T12:30:00+05:30"))
+    core.save("news-state.json", {"date": ops.today(), "attempts": 3, "made": False})
+    with core.Run("publish") as run:
+        ops.publish(run, meta=Meta(), force=True)
+    assert "nothing is approved and due" in run.r["notes"][-1]
+
+
 def test_first_attempt_without_news_makes_no_evergreen_and_the_last_one_does(monkeypatch):
+    evergreen_allowed(monkeypatch)
     monkeypatch.setattr(ops.stories, "available", lambda: True)
     monkeypatch.setattr(ops.stories, "daily", lambda run: [])
     chosen = []
@@ -604,6 +635,7 @@ def test_first_attempt_without_news_makes_no_evergreen_and_the_last_one_does(mon
 
 
 def test_evergreen_waits_for_the_news_attempts_but_news_does_not(monkeypatch):
+    evergreen_allowed(monkeypatch)
     ops.put(item_for("evergreen", status="approved", at="2020-01-01T12:30:00+05:30"))
     monkeypatch.setattr(ops, "now", lambda: core.now().replace(hour=9, minute=0))
     def go_publish():
@@ -656,3 +688,43 @@ def test_built_in_scripts_show_english_and_speak_hindi():
         assert not re.search(r"[\u0900-\u097F]", shown), s["id"]
         assert not re.search(r"\b(hai|nahi|mein|karo|kar lo|ka|ke|ki|aur|toh|phir|jaao)\b", shown.lower()), (s["id"], shown)
         assert all(re.search(r"[\u0900-\u097F]", x["say"]) for x in s["lines"]), s["id"]
+
+
+def test_art_follows_the_words_of_the_line():
+    from tricity import stories
+    from tricity.draw import PROPS
+    pick = stories.art_for
+    assert pick("Flights from Chandigarh airport are delayed.", "rock_garden") in {"flight", "city_map", "checklist", "clock", "phone", "document"}
+    assert pick("Bus fares go up by 5 rupees.", "lake") in {"bus", "rupee", "wallet", "city_map", "checklist", "clock", "phone", "document"}
+    assert pick("The festival is at Rock Garden this week.", "city_map") == "rock_garden"
+    assert pick("The festival is at Sukhna Lake this week.", "city_map") == "lake"
+    for text in ("Residents wait for the notice.", "Nothing here matches", ""):
+        assert pick(text, "lake") not in {"lake", "rock_garden", "museum"} and pick(text, "museum") in PROPS
+    assert pick("Residents wait for the notice.", "clock") == "clock" or pick("Residents wait for the notice.", "clock") in PROPS
+
+
+def test_every_line_gets_a_heading_set_by_code():
+    from tricity import stories
+    for n in (5, 6, 8):
+        lines = [{"text": "x", "label": "INVENTED"} for _ in range(n)]
+        stories.label_lines(lines)
+        got = [x["label"] for x in lines]
+        assert got[0] == "WHAT HAPPENED" and got[-1] == "YOUR VIEW" and got[-2] == "WHAT TO DO" and got[-3] == "WHY IT MATTERS"
+        assert set(got[1:-3]) <= {"KEY DETAIL"} and "INVENTED" not in got
+
+
+def test_story_lines_carry_headings_and_matching_art(newsroom):
+    stories, _ = newsroom
+    s = stories.daily(core.Run("t"))[0]
+    assert s["lines"][0]["label"] == "WHAT HAPPENED" and s["lines"][-1]["label"] == "YOUR VIEW"
+    assert all(x["art"] in __import__("tricity.draw", fromlist=["PROPS"]).PROPS for x in s["lines"])
+    assert any(x["art"] != "document" for x in s["lines"])
+
+
+def test_a_topic_failing_once_is_tried_again_later(newsroom):
+    stories, box = newsroom
+    box["verdict"].update(useful=1)
+    stories.daily(core.Run("t"))
+    assert len(stories.ranked(core.load("discoveries.json"))) == 1
+    stories.daily(core.Run("t"))
+    assert stories.ranked(core.load("discoveries.json")) == []

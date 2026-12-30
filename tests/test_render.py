@@ -56,3 +56,24 @@ def test_video(tmp_path):
     s = script(n=2)
     cues, total = r.video(s, [(0, .7), (.8, 1.5)], wav, tmp_path / "v.mp4")
     assert (tmp_path / "v.mp4").stat().st_size > 10000 and total > 2
+
+
+def test_new_props_present():
+    for name in "sports hospital school rupee train flight electricity water tree building ticket shopping construction".split():
+        assert name in d.PROPS
+
+
+@pytest.mark.parametrize("action", d.ACTIONS + ("bogus",))
+def test_presenter_actions_and_labels_render(action, tmp_path):
+    import skia
+    s = script("hospital", 3)
+    for i, ln in enumerate(s["lines"]):
+        ln["action"], ln["label"] = action, ["WHAT HAPPENED", "WHY IT MATTERS", "A VERY LONG LABEL THAT SHOULD SHRINK OR DROP"][i]
+    timing = [(0, 2), (2.1, 4), (4.1, 6)]
+    cues = r.caption_cues(s, timing)
+    surf = skia.Surface(d.W, d.H)
+    with surf as c:
+        r.frame(c, s, timing, cues, 1.0)
+    with surf as c:
+        r.frame(c, s, timing, cues, 6.5)  # end card with the presenter
+    assert surf.makeImageSnapshot() is not None
