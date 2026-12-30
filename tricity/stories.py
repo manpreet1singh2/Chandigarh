@@ -176,7 +176,9 @@ def coverage(lead, leads):
 def hot(lead, leads):
     """Newest and most talked about first: recency (up to 6 points), other publishers (3 each, up to 2), then the topic itself."""
     age = (now() - published(lead)).total_seconds() / 3600
-    return max(0, 6 - age / 8) + 3 * min(coverage(lead, leads), 2) + score(lead) + (1 if trusted(lead) else 0)
+    title = lead["title"].lower()
+    searched = any(re.search(rf"\b{re.escape(t)}\b", title) for t in load("trends.json", []) if len(t) > 3)
+    return 4 * searched + max(0, 6 - age / 8) + 3 * min(coverage(lead, leads), 2) + score(lead) + (1 if trusted(lead) else 0)
 
 
 def ranked(leads):
@@ -188,7 +190,7 @@ def ranked(leads):
     for x in leads:
         words = {w for w in slug(x["title"]).split("-") if len(w) > 3}
         repeat = any(len(words & d) >= 4 for d in done)
-        if f"story-{x['id']}" in ids or repeat or not fresh(x, cfg["max_age_days"]) or blocked(x["title"]) or not score(x):
+        if x.get("signal_only") or f"story-{x['id']}" in ids or repeat or not fresh(x, cfg["max_age_days"]) or blocked(x["title"]) or not score(x):
             continue
         out.append((hot(x, leads), x))
     return [x for s, x in sorted(out, key=lambda p: -p[0])]

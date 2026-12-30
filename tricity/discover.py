@@ -5,7 +5,7 @@ import re
 import urllib.robotparser
 from datetime import timedelta
 from difflib import SequenceMatcher
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import feedparser
 
@@ -91,9 +91,12 @@ def parse_feed(xml, src):
         title = html.unescape(re.sub("<[^>]+>", "", e.get("title", ""))).strip()
         blob = f"{title} {re.sub('<[^>]+>', ' ', e.get('summary', ''))}"
         area, pillar = area_of(blob) or src.get("area"), pillar_of(blob)
-        if title and e.get("link") and area and pillar:
-            items.append({"id": slug(title), "title": title, "category": pillar, "location": area, "source": src["name"],
-                          "source_url": e["link"], "publisher": publisher(e["link"]), "discovered_at": iso(), "source_published": e.get("published"),
+        link = e.get("link")
+        if link and src.get("unwrap"):
+            link = parse_qs(urlparse(link).query).get("url", [link])[0]
+        if title and link and area and pillar:
+            items.append({"id": slug(title), "title": title, "category": pillar, "location": area, "source": e.get("news_source") or src["name"],
+                          "source_url": link, "publisher": publisher(link), "signal_only": bool(src.get("signal_only")), "discovered_at": iso(), "source_published": e.get("published"),
                           "verification_status": "lead_only", "confidence": None})
     return items
 
@@ -202,7 +205,7 @@ def discover(run):
             leads += got
             run.note(f"{src['name']}: {len(got)} relevant leads")
         except HttpError as e:
-            run.error(f"{src['name']}: {e}")
+            (run.note if src.get("optional") else run.error)(f"{src['name']}: {e}")
     for src in cfg["event_pages"]:
         try:
             got = parse_events(fetch(src["url"]), src)
@@ -211,6 +214,11 @@ def discover(run):
         except HttpError as e:
             run.error(f"{src['name']}: {e}")
     link_leads(leads)
+    if cfg.get("trends"):
+        try:
+            save("trends.json", [e.get("title", "").lower() for e in feedparser.parse(fetch(cfg["trends"])).entries])
+        except HttpError as e:
+            run.note(f"trends: {e}")
     old = load("discoveries.json", [])
     seen = {x["id"] for x in old}
     fresh = [x for x in {x["id"]: x for x in leads}.values() if x["id"] not in seen]

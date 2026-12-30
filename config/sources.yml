@@ -5,6 +5,13 @@
 # (403, so TOI is a lead and cross-check only), NDTV (robots.txt refuses articles), Tricity Today (robots.txt refuses), PIB (robots.txt
 # refuses), Amar Ujala and Bhaskar (Hindi only, the English keyword filter finds nothing), Live Hindustan (503), chandigarh.gov.in (feed empty).
 feeds:
+  # Platforms. Listed first, so a publisher's own feed wins when both carry the same headline.
+  # unwrap: the real article address is inside the link. signal_only: counts how widely a story runs, never written from.
+  # optional: a platform that is down or rate limited is noted, not counted as a failure.
+  - {name: Bing News Chandigarh, url: "https://www.bing.com/news/search?q=Chandigarh&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Mohali, url: "https://www.bing.com/news/search?q=Mohali&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Panchkula, url: "https://www.bing.com/news/search?q=Panchkula&format=rss", unwrap: true, optional: true}
+  - {name: GDELT, url: "https://api.gdeltproject.org/api/v2/doc/doc?query=(Chandigarh%20OR%20Mohali%20OR%20Panchkula)%20sourcelang:english&mode=artlist&format=rss&timespan=1d&maxrecords=75", signal_only: true, optional: true}
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml", trusted: true}
   - {name: The Hindu Punjab, url: "https://www.thehindu.com/news/national/punjab/feeder/default.rss", trusted: true}
   - {name: Times of India Chandigarh, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms", trusted: true, lead_only: true}
@@ -30,3 +37,5 @@ story_topics:
   chances: {points: 2, words: [job, recruitment, admission, scheme, apply, draw, flat, plot, housing, train, flight, airport]}
   outings: {points: 1, words: [festival, fair, mela, concert, trip, route, snow, opens, new]}
   city:    {points: 1, words: [announce, approve, launch, inaugurat, administration, municipal, gmada, university, project, record, first, plan]}
+# What people in Chandigarh are searching for today. A headline that matches is ranked higher.
+trends: "https://trends.google.com/trending/rss?geo=IN-CH"

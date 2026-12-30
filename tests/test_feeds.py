@@ -53,3 +53,11 @@ def test_parse_feed_records_publisher():
     rss = "<rss><channel><item><title>Water supply cut in Sector 17 Chandigarh</title><link>https://www.thehindu.com/n/1</link></item></channel></rss>"
     got = discover.parse_feed(rss, {"name": "The Hindu"})
     assert got[0]["publisher"] == "thehindu.com"
+
+
+def test_platform_links_are_unwrapped_and_signals_are_marked():
+    xml = """<rss><channel><item><title>New bus route in Chandigarh</title>
+    <link>http://www.bing.com/news/apiclick.aspx?url=https%3a%2f%2fwww.hindustantimes.com%2fa&amp;c=1</link></item></channel></rss>"""
+    got = discover.parse_feed(xml, {"name": "Bing News", "unwrap": True})[0]
+    assert got["source_url"] == "https://www.hindustantimes.com/a" and not got["signal_only"]
+    assert discover.parse_feed(xml, {"name": "GDELT", "signal_only": True})[0]["signal_only"]
