@@ -1,7 +1,7 @@
 {
  "id": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad",
  "ref": "TUB6C041",
- "status": "approved",
+ "status": "published",
  "created": "2026-12-30T16:20:57+05:30",
  "script": {
   "id": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad",
@@ -96,7 +96,26 @@
   "sensitive topic: politics"
  ],
  "scheduled_at": "2026-12-30T20:30:00+05:30",
- "platforms": {},
+ "platforms": {
+  "instagram": {
+   "container": "18020715572775756",
+   "id": "18110701538006269",
+   "permalink": "https://www.instagram.com/reel/DhkwtcshGxk/",
+   "published_at": "2026-12-30T18:59:32+05:30",
+   "story_tries": 1,
+   "story": "18117027953243280"
+  },
+  "facebook": {
+   "container": "1516054877141491",
+   "id": "1516054877141491",
+   "permalink": "https://www.facebook.com/reel/1516054877141491/",
+   "published_at": "2026-12-30T19:00:04+05:30",
+   "story_tries": 1,
+   "story": "1509142704690181"
+  }
+ },
  "issue": 14,
- "approved_at": "2026-12-30T18:54:31+05:30"
+ "approved_at": "2026-12-30T18:54:31+05:30",
+ "tries": 1,
+ "published_at": "2026-12-30T19:00:04+05:30"
 }

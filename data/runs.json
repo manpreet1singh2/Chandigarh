@@ -441,5 +441,22 @@
    "HttpError: GET https://graph.facebook.com/v27.0/debug_token -> HTTP 400 {\"error\": {\"message\": \"(#100) You must provide an app access token, or a user access token that is an owner or developer of the app\", \"type\": \"OAuthException\", \"code\": 100, \"fbtrace_id\": \"A6u1HXGmobdoR4z7EXgKwF9\"}}"
   ],
   "finished": "2026-12-30T18:54:58+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed",
+  "started": "2026-12-30T18:58:54+05:30",
+  "processed": 1,
+  "published": 2,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "instagram: confirmed https://www.instagram.com/reel/DhkwtcshGxk/",
+   "facebook: confirmed https://www.facebook.com/reel/1516054877141491/",
+   "instagram story posted",
+   "facebook story posted"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T19:00:43+05:30"
  }
 ]
