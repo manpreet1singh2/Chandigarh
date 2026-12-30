@@ -458,5 +458,33 @@
   ],
   "errors": [],
   "finished": "2026-12-30T19:00:43+05:30"
+ },
+ {
+  "workflow": "maintain",
+  "status": "completed",
+  "started": "2026-12-30T19:01:16+05:30",
+  "processed": 30,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "token expiry could not be checked: GET https://graph.facebook.com/v27.0/debug_token -> HTTP 400 {\"error\": {\"message\": \"(#100) You must provide an app access token, or a user access token that is an owner or developer of the app\", \"type\": \"OAuthException\", \"code\": 100, \"fbtrace_id\": \"AOhDn72TQCHH-er27QS2uCc\"}}",
+   "discover: 1 run(s) with errors this week",
+   "maintain: 1 run(s) with errors this week"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T19:01:18+05:30"
+ },
+ {
+  "workflow": "carousel",
+  "status": "skipped",
+  "started": "2026-12-30T19:01:18+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "skipped: no carousel is due"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T19:01:18+05:30"
  }
 ]
