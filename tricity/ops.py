@@ -48,7 +48,10 @@ LOCAL_TAGS = ["#Chandigarh", "#Tricity", "#Mohali", "#Panchkula", "#ChandigarhDi
 def full_caption(item):
     s = item["script"]
     tags = list(dict.fromkeys(t for t in [*s["hashtags"], *LOCAL_TAGS] if t))[:10]
-    return f"{s['caption']}\n\nLocation: Chandigarh, India\n\n{' '.join(tags)}\n\n{item['ref']}"
+    text = s["caption"]
+    if "follow" not in text.lower():
+        text += f"\n\nSave karo, dost ko bhejo, aur aisi local updates ke liye @{config('settings')['expected_accounts']['instagram'][0]} follow karo."
+    return f"{text}\n\nLocation: Chandigarh, India\n\n{' '.join(tags)}\n\n{item['ref']}"
 
 
 # ---------------------------------------------------------------- produce
@@ -90,7 +93,7 @@ def issue_body(item):
     srcs = "\n".join(f"- [{x['label']}]({x['url']}), checked {x['checked_at'][:10]}" for x in s["sources"])
     flags = "\n".join(f"- {f}" for f in item["review_flags"]) or "- none"
     return (f"**[Watch the reel]({asset_url(m['video'])})** ({m['seconds']} s) · [cover]({asset_url(m['cover'])}) · [story]({asset_url(m['story'])})\n\n"
-            f"![cover]({asset_url(m['cover'])})\n\n### Approve or reject\nAdd the label **approved** to schedule it, or **rejected** to drop it.\n\n"
+            f"![cover]({asset_url(m['cover'])})\n\n### Nothing to do\nIt posts by itself. To stop it, add the label **rejected** before its time.\n\n"
             f"### Caption\n```\n{full_caption(item)}\n```\n### Script\n| # | Narration | On screen |\n|---|---|---|\n{rows}\n\n### Sources\n{srcs}\n\n### Check these first\n{flags}\n\n"
             f"Pillar: {s['pillar_label']} · Voice: {m['voice']} · Item: `{item['id']}`")
 

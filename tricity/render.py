@@ -129,6 +129,7 @@ def outro(pen, script, t):
         pen.c.restore()
     pen.text("Update24 Chandigarh", W / 2, 1190, 86)
     pen.text("Kahan jaana hai, yahan dekho.", W / 2, 1270, 48, d.GREY, "SemiBold")
+    pen.text("Follow karo, roz nayi reel", W / 2, 1400, 56)
 
 
 def _surface():
