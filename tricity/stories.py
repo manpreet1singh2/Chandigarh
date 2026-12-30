@@ -35,7 +35,7 @@ WRITE = """TASK: write a 25-second video script in English. Turn the ARTICLE int
 1 the news in one line, 2 what changed or what is true, 3 the detail that matters most, 4 what it means for residents or what to do, 5 a specific question that locals will have an opinion on.
 Rules:
 - Use only facts in the ARTICLE. Never add a number, date, name, place, price, reason or consequence that is not there. If a detail is missing, leave it out. If a rule has an end date, do not present it as permanent.
-- Write in your own words. Never copy a sentence.
+- Write in your own words. Never copy a sentence, and never repeat more than 5 words in a row from the ARTICLE.\n- Use the art rock_garden, lake or museum only when the line is about that place. Otherwise pick a general one such as city_map, checklist, clock or phone.
 - "text" is plain, natural English as spoken, 6 to 15 words, one thought per line. Each line must follow from the one before.
 - "head" has at most 24 characters. "chip" has at most 22 characters, or is empty. "cover_title" has at most 40 characters. Everything is English.
 - No emojis, no hype, no greeting, no insults, no blaming a person or community. Never say we visited or tested anything.
@@ -168,7 +168,7 @@ def copied(s, source, n=8):
     words = lambda t: re.findall(r"[a-z0-9]+", t.lower())
     src = " ".join(words(source))
     mine = words(" ".join([x["text"] for x in s["lines"]] + [s["caption"]]))
-    return any(" ".join(mine[i:i + n]) in src for i in range(len(mine) - n + 1))
+    return next((" ".join(mine[i:i + n]) for i in range(len(mine) - n + 1) if " ".join(mine[i:i + n]) in src), "")
 
 
 def problems(s, source):
@@ -176,8 +176,9 @@ def problems(s, source):
     names = strangers(s, source)
     if names:
         bad.append(f"names that are not in the article: {names}")
-    if copied(s, source):
-        bad.append("copies the article's wording")
+    phrase = copied(s, source)
+    if phrase:  # naming the words lets the next draft rephrase them
+        bad.append(f"copies the article's wording; say this differently: '{phrase}'")
     if "?" not in s["lines"][-1]["text"]:
         bad.append("the last line does not ask the viewer anything")
     if len(s["cover_title"]) > 40 or any(len(x["head"]) > 30 or len(x.get("chip") or "") > 26 for x in s["lines"]):

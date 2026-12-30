@@ -4,7 +4,6 @@ feeds:
   - {name: CHD Life, url: "https://chdlife.com/feed/"}
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml"}
   - {name: Times of India Chandigarh, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms"}
-  - {name: Yes Punjab, url: "https://yespunjab.com/feed/"}   # Punjab-wide: only items that name a Tricity place are kept
 # Pages that publish schema.org Event data. An event needs two separate sites to count as corroborated.
 event_pages:
   - {name: AllEvents, url: "https://allevents.in/chandigarh/concerts"}
