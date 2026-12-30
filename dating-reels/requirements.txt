@@ -1,4 +1,0 @@
-skia-python
-numpy
-soundfile
-edge-tts
