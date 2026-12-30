@@ -38,7 +38,7 @@ voice:
 graph_version: v27.0
 banned_phrases: ["best in the world", "guaranteed", "must visit", "you won't believe", "we visited", "humne try kiya", "hum gaye the", "viral ho raha"]
 always_review:
-  safety or crime: [accident, murder, dead, death, died, killed, fire, blast, arrested, arrest, attack, missing, rape, suicide, robbery, stabbed, shot, gang, drug, injured, crash]
+  safety or crime: [firing, fired, gunshot, shooting, gunfire, gangster, stabbing, assault, theft, snatching, fraud, scam, raid, booked, nabbed, molestation, kidnapping, extortion, accident, murder, dead, death, died, killed, fire, blast, arrested, arrest, attack, missing, rape, suicide, robbery, stabbed, shot, gang, drug, injured, crash]
   politics: [election, minister, mla, mp, bjp, congress, aap, protest, mayor, polls, farmers, akali]
   health: [hospital, disease, virus, medicine, cure, dengue, patient]
   legal: [high court, supreme court, lawsuit, fir, bail, accused]

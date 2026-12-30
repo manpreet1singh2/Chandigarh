@@ -61,3 +61,8 @@ def test_platform_links_are_unwrapped_and_signals_are_marked():
     got = discover.parse_feed(xml, {"name": "Bing News", "unwrap": True})[0]
     assert got["source_url"] == "https://www.hindustantimes.com/a" and not got["signal_only"]
     assert discover.parse_feed(xml, {"name": "GDELT", "signal_only": True})[0]["signal_only"]
+
+
+def test_gun_crime_headlines_are_blocked():
+    from tricity import stories
+    assert stories.blocked("On Camera, Firing Outside Chandigarh Nightclub") and stories.blocked("8 Rounds Fired Outside Club")
