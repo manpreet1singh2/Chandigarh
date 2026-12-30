@@ -47,5 +47,26 @@
   "pillar": "where_to_go",
   "sha256": "bb471c8652e592c5db4a8cad8397d422024c086c4591c1ec0f47a7eb703ff264",
   "created": "2026-12-29T16:53:42+05:30"
+ },
+ {
+  "id": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad",
+  "title": "8 flights cancelled at Chandigarh airport, 3 delayed amid bad weather",
+  "pillar": "updates",
+  "sha256": "3059df067650c4de45573c29424ac210903425b5937a4c28c103bd7ee5d3dd4d",
+  "created": "2026-12-30T16:21:03+05:30"
+ },
+ {
+  "id": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve",
+  "title": "Panchkula police tighten vigil ahead of New Year eve",
+  "pillar": "updates",
+  "sha256": "30320a91bfe51e19f5349ccf745a1da5e71cadeb292929b41b9d309d25228558",
+  "created": "2026-12-30T16:21:27+05:30"
+ },
+ {
+  "id": "budget-rock-garden-sukhna-lake-govt-museum",
+  "title": "Chandigarh plan under ₹50: Rock Garden, Sukhna Lake, Government Museum",
+  "pillar": "budget",
+  "sha256": "dfa72d35fb827146ebf06420e253b6944e871f85a2800b4d91e40c00e201ff19",
+  "created": "2026-12-30T16:21:49+05:30"
  }
 ]

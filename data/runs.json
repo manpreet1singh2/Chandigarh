@@ -380,5 +380,40 @@
   ],
   "errors": [],
   "finished": "2026-12-30T13:28:06+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2026-12-30T16:01:40+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2026-12-30T16:01:40+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "completed",
+  "started": "2026-12-30T16:03:07+05:30",
+  "processed": 3,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "14 fresh topics worth a story",
+   "draft 1 of 'Cops to control Mohali traffic lights via app' rejected: numbers without a source: ['4']",
+   "cut and checked again: line 6 is not in the article: The script lists 'CP-67, Sohana chowk, Bawa White House Road aur Airport Road' as the junctions, but the article specifies more precise locations: the CP-67 junction conn",
+   "draft 2 of 'Cops to control Mohali traffic lights via app' rejected: unusable answer (ValueError: no Devanagari narration)",
+   "cut and checked again: line 6 is not in the article: The script lists 'CP-67, Sohana chowk, Bawa White House Road aur Airport Road' as the junctions. While these are the locations, the article specifies more precise descrip",
+   "draft 3 of 'Cops to control Mohali traffic lights via app' rejected: unusable answer (ValueError: no Devanagari narration)",
+   "cut and checked again: line 4 is not in the article: The script implies only IndiGo and Air India flights were delayed, but the article mentions specific delays for IndiGo flights to Indore and Mumbai, while not explicitly ",
+   "story ready: 8 flights cancelled at Chandigarh airport, 3 delayed amid bad weather",
+   "story ready: Panchkula police tighten vigil ahead of New Year eve",
+   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad: 18.3s reel, voice kokoro, passed every video check",
+   "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve: 25.0s reel, voice kokoro, passed every video check",
+   "budget-rock-garden-sukhna-lake-govt-museum: 20.7s reel, voice kokoro, passed every video check"
+  ],
+  "errors": [],
+  "finished": "2026-12-30T16:21:49+05:30"
  }
 ]

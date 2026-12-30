@@ -1,0 +1,101 @@
+{
+ "id": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad",
+ "ref": "TUB6C041",
+ "status": "awaiting_approval",
+ "created": "2026-12-30T16:20:57+05:30",
+ "script": {
+  "id": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad",
+  "pillar": "updates",
+  "kind": "story",
+  "title": "8 flights cancelled at Chandigarh airport, 3 delayed amid bad weather",
+  "cover_title": "Airport Weather Update",
+  "lines": [
+   {
+    "text": "Aapne airport par flight ka wait kiya hoga.",
+    "head": "Airport ka wait",
+    "art": "phone",
+    "action": "think",
+    "mood": "wow",
+    "say": "आपने एयरपोर्ट पर फ्लाइट का वेट किया होगा।"
+   },
+   {
+    "text": "Lekin aaj hill states mein mausam kharab hai.",
+    "head": "Maosam kharab",
+    "art": "weather",
+    "action": "point",
+    "mood": "happy",
+    "say": "लेकिन आज हिल स्टेट्स में मौसम खराब है।"
+   },
+   {
+    "text": "Is wajah se 8 flights cancel ho gayi hain.",
+    "head": "8 Flights Cancel",
+    "art": "cafe",
+    "action": "shrug",
+    "mood": "happy",
+    "say": "इस वजह से 8 फ्लाइट्स कैंसिल हो गई हैं।"
+   },
+   {
+    "text": "Aap apni flight ka status check kar lo.",
+    "head": "Status Check",
+    "art": "phone",
+    "action": "point",
+    "mood": "happy",
+    "say": "आप अपनी फ्लाइट का स्टेटस चेक कर लो।"
+   },
+   {
+    "text": "Kya Leh ki flight cancel hona normal hai?",
+    "head": "Aapka kya khayal?",
+    "art": "phone",
+    "action": "shrug",
+    "mood": "happy",
+    "say": "क्या लेह की फ्लाइट कैंसिल होना नॉर्मल है?"
+   }
+  ],
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhNews",
+   "#Chandigarh",
+   "#Update24Chandigarh"
+  ],
+  "caption": "Lekin aaj hill states mein mausam kharab hai. Is wajah se 8 flights cancel ho gayi hain. Aap apni flight ka status check kar lo.\n\nKya Leh ki flight cancel hona normal hai?\n\nSource: Hindustan Times Chandigarh\nRoz ek kaam ki baat, follow @update24chandigarh",
+  "pillar_label": "Tricity updates",
+  "facts": [
+   "8 flights cancelled at Chandigarh airport, 3 delayed amid bad weather\nCricket Live Cricket Score\nHT Business Income Tax Calculator\nEducation News Engineering Exams\nAssembly Elections: Latest News West Bengal\nPhotos Entertainment Photos\nDiabetes Management Journey\nReal Estate INDIA NEXT REAL ESTATE EXPO\nSubscription - Terms of Use\nPrivacy and Cookie Settings\nMijia Smart Air Purifier 6 Review\n+ 6 more Mijia Smart Air Purifier 6 Review\nPoor flying conditions in Leh, Srinagar, and Dharamshala triggered a domino effect throughout the day, pushing evening departures behind schedule.\nInclement weather in nearby hill states led to eight flights being cancelled and three others being delayed at the Shaheed Bhagat Singh International Airport, Mohali, on Tuesday, leaving hundreds of passengers stranded. Poor flying conditions in Leh, Srinagar, and Dharamshala triggered a domino effect throughout the day, pushing evening departures, even to other cities, behind schedule.\nThe trouble began in the morning when incoming flights from the mountains were grounded at their points of origin. Two early flights from Leh – Air India’s AI 2427, scheduled to land at 9.50 am, and IndiGo’s 6E 2356, due at 10.50 am – were the first to be called off. As the weather failed to clear, IndiGo was also forced to cancel flight 6E 7722 from Dharamshala, scheduled for 2.30 pm, and flight 6E 2148 from Srinagar, expected at 6.40 pm.\nWith no incoming aircraft arriving from the hills, Chandigarh-based passengers waiting to fly north faced immediate setbacks. Outbound Leh travellers were hit first as Air India cancelled its 10.20 am service, flight AI 2448, followed closely by IndiGo grounding its 11.20 am departure, flight 6E 6092. Afternoon operations fared no better, as IndiGo flight 6E 7721 to Dharamshala at 2.50 pm and flight 6E 2145 to Srinagar at 3.50 pm were both cancelled.\nIndiGo’s 4.25 pm flight 6E 6738 to Indore was delayed by over an hour, finally taking off at 5.35 pm. Mumbai-bound passengers on flight 6E 5234 waited nearly an hour past their 6.25 pm departure before lifting off at 7.24 pm. Another Indore service, flight 6E 497, scheduled for 6.40 pm, did not depart until 7.41 pm, pushing its estimated arrival back to 8.59 pm.",
+   "Source: Hindustan Times Chandigarh",
+   "24"
+  ],
+  "sources": [
+   {
+    "label": "Hindustan Times Chandigarh",
+    "url": "https://www.hindustantimes.com/cities/chandigarh-news/chandigarh-8-flights-cancelled-3-delayed-amid-bad-weather-101798573248490.html",
+    "checked_at": "2026-12-30T16:13:33+05:30"
+   }
+  ],
+  "verified_at": "2026-12-30T16:13:33+05:30",
+  "expires_at": "2027-01-02T16:16:41+05:30",
+  "needs_review": [
+   "sensitive topic: politics"
+  ]
+ },
+ "media": {
+  "video": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad.mp4",
+  "cover": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad-cover.jpg",
+  "story": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad-story.jpg",
+  "subtitles": "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad.srt",
+  "slides": [
+   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad-slide1.jpg",
+   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad-slide2.jpg"
+  ],
+  "seconds": 18.3,
+  "voice": "kokoro",
+  "sha256": "3059df067650c4de45573c29424ac210903425b5937a4c28c103bd7ee5d3dd4d"
+ },
+ "review_flags": [
+  "politics",
+  "sensitive topic: politics"
+ ],
+ "scheduled_at": null,
+ "platforms": {},
+ "issue": 14
+}

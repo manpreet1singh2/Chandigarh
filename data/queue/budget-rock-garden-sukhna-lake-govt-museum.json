@@ -1,0 +1,113 @@
+{
+ "id": "budget-rock-garden-sukhna-lake-govt-museum",
+ "ref": "TU6B4AEF",
+ "status": "approved",
+ "created": "2026-12-30T16:21:41+05:30",
+ "script": {
+  "id": "budget-rock-garden-sukhna-lake-govt-museum",
+  "pillar": "budget",
+  "format": "budget_day",
+  "title": "Chandigarh plan under ₹50: Rock Garden, Sukhna Lake, Government Museum",
+  "cover_title": "₹50 mein Chandigarh",
+  "lines": [
+   {
+    "say": "50 रुपये में चंडीगढ़ का पूरा प्लान? हाँ, पॉसिबल है।",
+    "text": "₹50 mein Chandigarh ka poora plan? Haan, possible hai.",
+    "head": "₹50 mein plan?",
+    "art": "wallet",
+    "action": "shrug",
+    "mood": "wow"
+   },
+   {
+    "say": "पहले रॉक गार्डन, टिकट 30 रुपये।",
+    "text": "Pehle Rock Garden, ticket ₹30.",
+    "head": "Rock Garden",
+    "art": "rock_garden",
+    "action": "walk",
+    "chip": "₹30 per person"
+   },
+   {
+    "say": "फिर सुखना लेक, एंट्री फ़्री।",
+    "text": "Phir Sukhna Lake, entry free.",
+    "head": "Sukhna Lake",
+    "art": "lake",
+    "action": "point",
+    "chip": "Free entry"
+   },
+   {
+    "say": "और आख़िर में गवर्नमेंट म्यूज़ियम, टिकट 10 रुपये।",
+    "text": "Aur aakhir mein Government Museum, ticket ₹10.",
+    "head": "Government Museum",
+    "art": "museum",
+    "action": "hold",
+    "chip": "₹10 per person"
+   },
+   {
+    "say": "एंट्री का टोटल, 40 रुपये पर पर्सन। खाना और आना-जाना अलग।",
+    "text": "Entry ka total, ₹40 per person. Khana aur aana-jaana alag.",
+    "head": "Total ₹40",
+    "art": "checklist",
+    "action": "jump",
+    "chip": "Sirf entry tickets"
+   }
+  ],
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#BudgetTravel",
+   "#ChandigarhDiaries",
+   "#Update24Chandigarh"
+  ],
+  "caption": "Entry ka total: ₹40 per person (adult)\n\n1. Rock Garden, Sector 1: ₹30\n2. Sukhna Lake, Sector 1: free\n3. Government Museum, Sector 10: ₹10\n\nKhana, travel aur camera ticket isme shamil nahi hai. Kaunsi jagah add karni chahiye?",
+  "pillar_label": "Budget & luxury",
+  "facts": [
+   "₹30 Rock Garden Sector 1",
+   "₹0 Sukhna Lake Sector 1",
+   "₹10 Government Museum Sector 10",
+   "total ₹40",
+   "under ₹50"
+  ],
+  "sources": [
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/rock-garden",
+    "checked_at": "2026-12-29T15:13:08+05:30"
+   },
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/sukhna-lake",
+    "checked_at": "2026-12-29T15:13:09+05:30"
+   },
+   {
+    "label": "Chandigarh Tourism",
+    "url": "https://chandigarhtourism.gov.in/pages/page/pocketfriendlytourism",
+    "checked_at": "2026-12-29T15:13:11+05:30"
+   }
+  ],
+  "verified_at": "2026-12-29T15:13:08+05:30",
+  "expires_at": null,
+  "needs_review": []
+ },
+ "media": {
+  "video": "budget-rock-garden-sukhna-lake-govt-museum.mp4",
+  "cover": "budget-rock-garden-sukhna-lake-govt-museum-cover.jpg",
+  "story": "budget-rock-garden-sukhna-lake-govt-museum-story.jpg",
+  "subtitles": "budget-rock-garden-sukhna-lake-govt-museum.srt",
+  "slides": [
+   "budget-rock-garden-sukhna-lake-govt-museum-slide1.jpg",
+   "budget-rock-garden-sukhna-lake-govt-museum-slide2.jpg",
+   "budget-rock-garden-sukhna-lake-govt-museum-slide3.jpg",
+   "budget-rock-garden-sukhna-lake-govt-museum-slide4.jpg",
+   "budget-rock-garden-sukhna-lake-govt-museum-slide5.jpg",
+   "budget-rock-garden-sukhna-lake-govt-museum-slide6.jpg"
+  ],
+  "seconds": 20.7,
+  "voice": "kokoro",
+  "sha256": "dfa72d35fb827146ebf06420e253b6944e871f85a2800b4d91e40c00e201ff19"
+ },
+ "review_flags": [],
+ "scheduled_at": "2027-01-05T18:30:00+05:30",
+ "platforms": {},
+ "issue": 16,
+ "approved_at": "2026-12-30T16:21:47+05:30"
+}

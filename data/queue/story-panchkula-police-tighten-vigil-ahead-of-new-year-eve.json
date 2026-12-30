@@ -1,0 +1,110 @@
+{
+ "id": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve",
+ "ref": "TUE93D9A",
+ "status": "awaiting_approval",
+ "created": "2026-12-30T16:21:19+05:30",
+ "script": {
+  "id": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve",
+  "pillar": "updates",
+  "kind": "story",
+  "title": "Panchkula police tighten vigil ahead of New Year eve",
+  "cover_title": "New Year Vigil",
+  "lines": [
+   {
+    "text": "New Year ki planning toh sab ne kar li hai.",
+    "head": "New Year Plans",
+    "art": "city_map",
+    "action": "think",
+    "mood": "wow",
+    "say": "न्यू ईयर की प्लानिंग तो सब ने कर ली है।"
+   },
+   {
+    "text": "Lekin ab police ne vigil kaafi tight kar di hai.",
+    "head": "Police Vigil",
+    "art": "sectors",
+    "action": "point",
+    "mood": "happy",
+    "say": "लेकिन अब पुलिस ने विजिल काफी टाइट कर दी है।"
+   },
+   {
+    "text": "Major roads aur hotels par patrolling badha di gayi hai.",
+    "head": "High Alert",
+    "art": "road",
+    "action": "walk",
+    "mood": "happy",
+    "say": "मेजर रोड्स और होटल्स पर पेट्रोलिंग बढ़ा दी गई है।"
+   },
+   {
+    "text": "Drunk driving aur illegal activities par sakti action hai.",
+    "head": "Strict Rules",
+    "art": "sectors",
+    "action": "point",
+    "mood": "happy",
+    "say": "ड्रंक ड्राइविंग और इल्लीगल एक्टिविटीज पर सख्ती एक्शन है।"
+   },
+   {
+    "text": "Traffic rules follow karo aur safe raho.",
+    "head": "Stay Safe",
+    "art": "road",
+    "action": "point",
+    "mood": "happy",
+    "say": "ट्रैफिक रूल्स फॉलो करो और सेफ रहो।"
+   },
+   {
+    "text": "Kya extra checking se celebrations zyada safe ho jaate hain?",
+    "head": "Your Opinion?",
+    "art": "city_map",
+    "action": "shrug",
+    "mood": "happy",
+    "say": "क्या एक्स्ट्रा चेकिंग से सेलिब्रेशंस ज्यादा सेफ हो जाते हैं?"
+   }
+  ],
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhNews",
+   "#Panchkula",
+   "#Update24Chandigarh"
+  ],
+  "caption": "Police have intensified patrolling and surveillance for New Year. Strict action will be taken against drunk driving and disturbances.\n\nDo you think the extra patrolling makes the celebrations safer or just more crowded?\n\nSource: Hindustan Times Chandigarh\nRoz ek kaam ki baat, follow @update24chandigarh",
+  "pillar_label": "Tricity updates",
+  "facts": [
+   "Panchkula police tighten vigil ahead of New Year eve\nCricket Live Cricket Score\nHT Business Income Tax Calculator\nEducation News Engineering Exams\nAssembly Elections: Latest News West Bengal\nPhotos Entertainment Photos\nDiabetes Management Journey\nReal Estate INDIA NEXT REAL ESTATE EXPO\nSubscription - Terms of Use\nPrivacy and Cookie Settings\nMijia Smart Air Purifier 6 Review\n+ 6 more Mijia Smart Air Purifier 6 Review\nOn the directions of commissioner of police Pankaj Nain, police personnel have been deployed at major roads, entry and exit points, hotels, inns, bus stands and other crowded places\nThe district police have intensified patrolling, surveillance and checking ahead of the New Year celebrations to prevent hooliganism, drunk driving and other illegal activities.\nOn the directions of commissioner of police Pankaj Nain, police personnel have been deployed at major roads, entry and exit points, hotels, inns, bus stands and other crowded places. Foot patrol teams, emergency response vehicles (ERVs) and rider teams have also been put on high alert.\nDeputy commissioner of police (DCP) Aditi Singh said police stations and police post-in-charges are directed to conduct regular patrolling and check suspicious persons and vehicles. Special vigil is being maintained against illegal liquor smuggling, drunk driving and traffic violations.\nShe warned that strict legal action would be taken against those driving under the influence of alcohol and creating disturbances in public places. Motorists have also been advised to follow traffic rules to ensure safe and smooth movement during celebrations.",
+   "Source: Hindustan Times Chandigarh",
+   "24"
+  ],
+  "sources": [
+   {
+    "label": "Hindustan Times Chandigarh",
+    "url": "https://www.hindustantimes.com/cities/chandigarh-news/panchkula-police-tighten-vigil-ahead-of-new-year-eve-101798573548612.html",
+    "checked_at": "2026-12-30T16:17:48+05:30"
+   }
+  ],
+  "verified_at": "2026-12-30T16:17:48+05:30",
+  "expires_at": "2027-01-02T16:19:34+05:30",
+  "needs_review": [
+   "the fact-checker marked this as sensitive",
+   "sensitive topic: politics"
+  ]
+ },
+ "media": {
+  "video": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve.mp4",
+  "cover": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve-cover.jpg",
+  "story": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve-story.jpg",
+  "subtitles": "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve.srt",
+  "slides": [
+   "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve-slide1.jpg",
+   "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve-slide2.jpg"
+  ],
+  "seconds": 25.0,
+  "voice": "kokoro",
+  "sha256": "30320a91bfe51e19f5349ccf745a1da5e71cadeb292929b41b9d309d25228558"
+ },
+ "review_flags": [
+  "the fact-checker marked this as sensitive",
+  "sensitive topic: politics"
+ ],
+ "scheduled_at": null,
+ "platforms": {},
+ "issue": 15
+}
