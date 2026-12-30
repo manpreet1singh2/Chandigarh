@@ -524,5 +524,38 @@
   ],
   "errors": [],
   "finished": "2026-12-31T00:19:33+05:30"
+ },
+ {
+  "workflow": "discover",
+  "status": "completed",
+  "started": "2026-12-31T00:52:07+05:30",
+  "processed": 160,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Bing News Chandigarh: 5 relevant leads",
+   "Bing News Mohali: 4 relevant leads",
+   "Bing News Panchkula: 8 relevant leads",
+   "Bing News Zirakpur: 3 relevant leads",
+   "Bing News Kharar: 3 relevant leads",
+   "Bing News Traffic: 10 relevant leads",
+   "Bing News Weather: 7 relevant leads",
+   "Bing News Administration: 9 relevant leads",
+   "Bing News Airport: 9 relevant leads",
+   "Bing News PGIMER: 5 relevant leads",
+   "Bing News Panjab University: 7 relevant leads",
+   "GDELT: GET https://api.gdeltproject.org/api/v2/doc/doc -> HTTP 429 {}",
+   "Hindustan Times Chandigarh: 11 relevant leads",
+   "The Hindu Punjab: 6 relevant leads",
+   "Times of India Chandigarh: 1 relevant leads",
+   "Chandigarh Bytes: 10 relevant leads",
+   "CHD Life: 8 relevant leads",
+   "AllEvents: 9 events",
+   "AllEvents: 45 events",
+   "CHD Life: 0 events",
+   "52 new leads, 44 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [],
+  "finished": "2026-12-31T00:53:08+05:30"
  }
 ]
