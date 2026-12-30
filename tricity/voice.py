@@ -3,10 +3,15 @@
 Engines, tried in the order set in config/settings.yml:
   voxcpm  VoxCPM2 (Apache-2.0), the engine inside allmybusinessorg/Freeelevenlabs.
           Best quality, 48 kHz, needs `pip install voxcpm` and about 5 GB of weights.
+  edge    Microsoft Edge neural voices through the free `edge-tts` package (needs internet and ffmpeg).
+          Clear Hindi (hi-IN-SwaraNeural). Retries on network errors, then the next engine is used.
   kokoro  Kokoro-82M (Apache-2.0). Small, runs quickly on any CPU.
 Music is synthesised here from scratch, so there is no track to license.
 """
+import asyncio
 import os
+import subprocess
+import time
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +62,60 @@ def _voxcpm(text, cfg):
     return _resample(np.asarray(a, np.float32).squeeze(), m.tts_model.sample_rate)
 
 
-ENGINES = {"voxcpm": _voxcpm, "kokoro": _kokoro}
+def _edge_fetch(text, voice, rate, timeout):
+    """One network call to the speech service. Returns mp3 bytes. Tests replace this."""
+    import edge_tts
+
+    async def go():
+        chunks = []
+        comm = edge_tts.Communicate(text, voice, rate=rate)
+        async for ch in comm.stream():
+            if ch["type"] == "audio":
+                chunks.append(ch["data"])
+        return b"".join(chunks)
+
+    return asyncio.run(asyncio.wait_for(go(), timeout))
+
+
+def _decode_mp3(data):
+    """mp3 bytes -> mono float32 at 48 kHz using ffmpeg."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                       input=data, capture_output=True, timeout=60)
+    if r.returncode != 0 or not r.stdout:
+        raise VoiceUnavailable("ffmpeg could not decode edge audio: " + r.stderr.decode(errors="ignore")[:200])
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def _trim(a, thresh=0.012, pad=0.06):
+    """Cut leading and trailing silence but keep `pad` seconds so no word is clipped."""
+    loud = np.flatnonzero(np.abs(a) > thresh)
+    if not len(loud):
+        return a
+    p = int(pad * SR)
+    return a[max(0, loud[0] - p): loud[-1] + p + 1]
+
+
+def _edge(text, cfg):
+    sp = float(cfg.get("speed", 1.0))
+    rate = f"{round((sp - 1) * 100):+d}%"
+    voice = cfg.get("edge_voice", "hi-IN-SwaraNeural")
+    tries, timeout, last = int(cfg.get("edge_retries", 3)), float(cfg.get("edge_timeout", 40)), None
+    for i in range(tries):
+        try:
+            data = _edge_fetch(text, voice, rate, timeout)
+            if not data:
+                raise VoiceUnavailable("edge returned no audio")
+            return _trim(_decode_mp3(data))
+        except ImportError as e:
+            raise VoiceUnavailable("edge-tts is not installed") from e
+        except Exception as e:  # network, timeout, empty audio: wait and try again
+            last = e
+            if i < tries - 1:
+                time.sleep(min(8, 1.5 * 2 ** i) * float(cfg.get("edge_backoff", 1)))
+    raise VoiceUnavailable(f"edge failed after {tries} tries: {type(last).__name__}: {last}")
+
+
+ENGINES = {"voxcpm": _voxcpm, "kokoro": _kokoro, "edge": _edge}
 
 
 def narrate(lines, cfg, gap=0.15, lead=0.08):
@@ -117,12 +175,12 @@ def music(seconds, seed=0, bpm=96):
     return out / max(1e-6, np.abs(out).max())
 
 
-def mix(narration, seconds, path, seed=0, music_gain=0.11):
+def mix(narration, seconds, path, seed=0, music_gain=0.09):
     import soundfile as sf
     n = int(seconds * SR)
     v = np.zeros(n, np.float32)
     v[: min(n, len(narration))] = narration[:n]
     v *= .82 / max(1e-6, np.abs(v).max())
     env = np.convolve(np.abs(v[::480]), np.ones(40) / 40, "same")
-    duck = 1 - .55 * np.clip(np.interp(np.arange(n) / 480, np.arange(len(env)), env) * 8, 0, 1)
+    duck = 1 - .65 * np.clip(np.interp(np.arange(n) / 480, np.arange(len(env)), env) * 8, 0, 1)
     sf.write(path, np.clip(v + music(seconds, seed) * music_gain * duck * 1.6, -.98, .98), SR)

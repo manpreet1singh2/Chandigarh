@@ -1,6 +1,9 @@
 """Turn a script plus narration into a finished 1080x1920 H.264/AAC reel, cover, story and carousel."""
+import contextlib
+import math
 import re
 import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -11,37 +14,120 @@ from .draw import H, W
 
 FPS = 30
 SAFE_X, SAFE_TOP, SAFE_BOTTOM = 72, 230, 1560  # Reels UI covers the area outside this
-GROUND, OUTRO = 1330, 1.3
+OUTRO = 1.3
+PANEL = (72, 770, 936, 560)  # x, y, w, h of the illustration panel
+FLOOR = 1300
+ACCENT = {"happening": 0xFFFF5A44, "where_to_go": 0xFF4C7DFF, "weekend": 0xFF2FBF82,
+          "budget": d.MARIGOLD, "discoveries": 0xFFFF5A44, "updates": 0xFF4C7DFF}
+MUTED = 0xFFB8C2E0
+TAGLINE = "Chandigarh  |  Mohali  |  Panchkula"
 
 
-def _tag(pen, script):
-    col = d.PILLAR_COLOR[script["pillar"]]
-    dark = col == d.MARIGOLD
-    f = d.font(30, "SemiBold")
+def _accent(script):
+    return ACCENT.get(script["pillar"], d.COBALT)
+
+
+def _on(col):
+    return d.INK if col == d.MARIGOLD else d.WHITE
+
+
+def _date(script):
+    if script.get("date"):
+        return str(script["date"]).upper()
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y").upper()
+
+
+@contextlib.contextmanager
+def _fade(c, a):
+    if a >= .999:
+        yield
+        return
+    c.saveLayerAlpha(None, int(255 * d.clamp(a)))
+    try:
+        yield
+    finally:
+        c.restore()
+
+
+def _brand_bar(pen, script, y=SAFE_TOP):
+    d.mini_mark(pen, SAFE_X + 6, y + 2, 56)
+    pen.text("UPDATE24", SAFE_X + 86, y + 30, 34, d.WHITE, "Bold", "left")
+    pen.text("CHANDIGARH", SAFE_X + 86, y + 62, 24, MUTED, "SemiBold", "left")
+    pen.text(_date(script), W - SAFE_X, y + 46, 30, d.WHITE, "SemiBold", "right")
+
+
+def _category(pen, script, y=318, t=1.0):
+    col = _accent(script)
     label = script["pillar_label"].upper()
-    w = f.measureText(label) + 56
-    pen.rect(SAFE_X, SAFE_TOP, w, 56, 28, 0, fillc=col)
-    pen.text(label, SAFE_X + 28, SAFE_TOP + 39, 30, d.INK if dark else d.WHITE, "SemiBold", "left")
-    pen.text("Update24 Chandigarh", W - SAFE_X, SAFE_TOP + 40, 32, d.INK, "Bold", "right")
+    k = d.ease(t / .3)
+    with pen.scaled(SAFE_X, y + 26, .85 + .15 * k):
+        w = d.pill(pen, SAFE_X, y, 52, label, 28, col, _on(col), "Bold", 26)
+    return w
 
 
-def _headline(pen, text, t, y=380, size=100):
-    size, lines = d.fit(text, size, W - 2 * SAFE_X, 2)
-    k = .8 + .2 * d.pop(t, 0.0, .25)
-    with pen.scaled(SAFE_X, y, k):
+def _progress(pen, frac):
+    pen.rect(SAFE_X, 204, W - 2 * SAFE_X, 8, 4, 0, fillc=0x33FFFFFF)
+    if frac > 0:
+        pen.rect(SAFE_X, 204, max(8, (W - 2 * SAFE_X) * frac), 8, 4, 0, fillc=d.MARIGOLD)
+
+
+def _headline(pen, text, t, col, y=392, size=88, base=None):
+    """Glass card with an accent edge. Returns the card bottom."""
+    c = pen.c
+    size, lines = d.fit(text, size, W - 2 * SAFE_X - 80, 2)
+    h = 56 + len(lines) * size * 1.14
+    k = d.ease(t / .38)
+    dx = (1 - k) * 90
+    with _fade(c, d.clamp(.2 + k)):
+        c.save()
+        c.translate(dx, 0)
+        d.shadow(c, SAFE_X, y, W - 2 * SAFE_X, h, 30)
+        d.gradient_rect(c, SAFE_X, y, W - 2 * SAFE_X, h, 30, 0xFF1D2C66, 0xFF111B3F)
+        pen.rect(SAFE_X, y + 26, 12, h - 52, 6, 0, fillc=col)
         for i, ln in enumerate(lines):
-            pen.text(ln, SAFE_X, y + size * .35 + i * size * 1.12, size, align="left")
+            pen.text(ln, SAFE_X + 52, y + 28 + size * .82 + i * size * 1.14, size, d.WHITE, "Bold", "left")
+        c.restore()
+    return y + h
 
 
-def _chip(pen, text, t):
+def _panel(pen, line, t, col, script):
+    c = pen.c
+    x, y, w, h = PANEL
+    k = d.ease(t / .42)
+    with _fade(c, d.clamp(.1 + k)):
+        with pen.scaled(x + w / 2, y + h / 2, .93 + .07 * k):
+            d.shadow(c, x, y, w, h, 38, 30, 18)
+            d.gradient_rect(c, x, y, w, h, 38, 0xFFF4F8FF, 0xFFC4D5F2)
+            c.save()
+            c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), 38, 38))
+            d.glow(c, x + w * .85, y + 60, 300, col, 0x40)
+            for i in range(5):
+                c.drawLine(x + 40, y + 70 + i * 100, x + w - 40, y + 70 + i * 100, skia.Paint(Color=0x14244066, StrokeWidth=2))
+            c.restore()
+            # soft floor shadow, then the illustration itself
+            fp = skia.Paint(Color=0x22244066, AntiAlias=True)
+            c.drawOval(skia.Rect.MakeLTRB(x + 90, FLOOR - 16, x + w - 90, FLOOR + 22), fp)
+            c.save()
+            c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), 38, 38))
+            c.translate(540 - 705, FLOOR)
+            art = line.get("art", "sectors")
+            if art == "calendar":
+                d.calendar(pen, t, line.get("big", ""), line.get("small", ""))
+            else:
+                d.PROPS[art](pen, t)
+            c.restore()
+
+
+def _chip(pen, text, t, col):
     if not text:
         return
-    size, lines = d.fit(text, 50, 560, 1, "SemiBold")
-    w = d.font(size, "SemiBold").measureText(lines[0]) + 60
-    x, y = W - SAFE_X - w, 652
-    with pen.scaled(x + w / 2, y + 42, d.pop(t, .55)):
-        pen.rect(x, y, w, 84, 20, 6, fillc=d.MARIGOLD)
-        pen.text(lines[0], x + 30, y + 59, size, weight="SemiBold", align="left")
+    size, lines = d.fit(text, 46, 700, 1, "Bold")
+    w = d.font(size, "Bold").measureText(lines[0]) + 64
+    x, y = W - SAFE_X - w, PANEL[1] - 40
+    with pen.scaled(x + w / 2, y + 40, d.pop(t, .5)):
+        d.shadow(pen.c, x, y, w, 80, 40, 14, 8)
+        pen.rect(x, y, w, 80, 40, 0, fillc=d.MARIGOLD)
+        pen.text(lines[0], x + 32, y + 40 + size * .36, size, d.INK, "Bold", "left")
 
 
 def phrases(text, limit=30):
@@ -76,60 +162,66 @@ def caption_cues(script, timing):
 
 def _cue_size(cue):
     try:
-        return d.fit(cue, 58, W - 2 * SAFE_X, 1, "SemiBold", 48)
+        return d.fit(cue, 58, W - 2 * SAFE_X - 72, 1, "SemiBold", 48)
     except ValueError:
-        return d.fit(cue, 56, W - 2 * SAFE_X, 2, "SemiBold")
+        return d.fit(cue, 56, W - 2 * SAFE_X - 72, 2, "SemiBold")
 
 
-def _caption(pen, cue):
+def _caption(pen, cue, t):
     size, lines = _cue_size(cue)
-    top = 1452 - (len(lines) - 1) * 8
-    for i, ln in enumerate(lines):
-        pen.text(ln, W / 2, top + i * size * 1.2, size, weight="SemiBold")
+    f = d.font(size, "SemiBold")
+    w = max(f.measureText(x) for x in lines) + 72
+    h = len(lines) * size * 1.22 + 40
+    top = 1470 - h / 2
+    c = pen.c
+    with _fade(c, d.clamp(t / .1)):
+        d.shadow(c, W / 2 - w / 2, top, w, h, 30, 18, 8, 0x66000000)
+        pen.rect(W / 2 - w / 2, top, w, h, 30, 0, fillc=0xE60A1024)
+        for i, ln in enumerate(lines):
+            pen.text(ln, W / 2, top + 20 + size * .92 + i * size * 1.22, size, d.WHITE, "SemiBold")
 
 
 def frame(canvas, script, timing, cues, t):
-    pen = d.Pen(canvas, int(t * 7))
-    d.paper(canvas)
+    pen = d.Pen(canvas, 0, 0)
+    col = _accent(script)
     end = timing[-1][1] + .12
+    d.backdrop(canvas, col, t)
     if t >= end:
         return outro(pen, script, t - end)
     i = max(k for k, (a, _) in enumerate(timing) if k == 0 or t >= a - .12)
     line, lt = script["lines"][i], t - (timing[i][0] - .12 if i else 0)
-    _tag(pen, script)
-    _headline(pen, line["head"], lt)
-    canvas.save()
-    canvas.translate(0, GROUND)
-    art = line.get("art", "sectors")
-    if art == "calendar":
-        d.calendar(pen, lt, line.get("big", ""), line.get("small", ""))
-    else:
-        d.PROPS[art](pen, lt)
-    canvas.restore()
-    pen.poly([(40, GROUND + 4), (W - 40, GROUND + 4)], 7)
-    act = line.get("action", "talk")
-    # walk on at the start of a "walk" beat, then stand and explain
-    x, a2 = 215, act
-    if act == "walk":
-        k = d.clamp(lt / 1.0)
-        x, a2 = -90 + 305 * k, "walk" if k < 1 else "point"
-    d.host(pen, x, GROUND, lt, a2, 1, line.get("mood", "happy"), 1.2)
-    _chip(pen, line.get("chip"), lt)
+    if i == 0:
+        lt += .5  # the first frame is already built: it is the hook
+    _progress(pen, t / end)
+    _brand_bar(pen, script)
+    _category(pen, script, t=lt + .3)
+    _headline(pen, line["head"], lt, col)
+    _panel(pen, line, lt, col, script)
+    _chip(pen, line.get("chip"), lt, col)
     for a, b, txt in cues:
         if a <= t < b:
-            _caption(pen, txt)
+            _caption(pen, txt, t - a)
+    if lt - .5 * (i == 0) < .16 and i:  # quick accent wipe between beats
+        k = 1 - (lt / .16)
+        canvas.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), skia.Paint(Color=(col & 0xFFFFFF) | int(70 * k) << 24))
+
+
+def _end_card(pen, script, t, y0=480):
+    c = pen.c
+    col = _accent(script)
+    k = .7 + .3 * d.pop(t, 0, .3)
+    with pen.scaled(W / 2, y0 + 150, k):
+        d.mini_mark(pen, W / 2 - 150, y0, 300)
+    pen.text("UPDATE24", W / 2, y0 + 520, 96, d.WHITE, "Bold")
+    pen.text("CHANDIGARH", W / 2, y0 + 596, 56, col, "Bold")
+    pen.text(TAGLINE, W / 2, y0 + 690, 34, MUTED, "SemiBold")
+    w = d.font(46, "Bold").measureText("FOLLOW FOR DAILY UPDATES") + 90
+    pen.rect(W / 2 - w / 2, y0 + 760, w, 92, 46, 0, fillc=d.MARIGOLD)
+    pen.text("FOLLOW FOR DAILY UPDATES", W / 2, y0 + 760 + 46 + 17, 46, d.INK, "Bold")
 
 
 def outro(pen, script, t):
-    k = .7 + .3 * d.pop(t, 0, .3)
-    with pen.scaled(W / 2, 780, k):
-        pen.c.save()
-        pen.c.translate(W / 2 - 300, 480)
-        d.mark(pen, 600)
-        pen.c.restore()
-    pen.text("Update24 Chandigarh", W / 2, 1190, 86)
-    pen.text("Kahan jaana hai, yahan dekho.", W / 2, 1270, 48, d.GREY, "SemiBold")
-    pen.text("Follow karo, roz nayi reel", W / 2, 1400, 56)
+    _end_card(pen, script, t)
 
 
 def _surface():
@@ -140,43 +232,73 @@ def _jpeg(surface, path):
     surface.makeImageSnapshot().save(str(path), skia.kJPEG)
 
 
+def _title_fit(text, size, width):
+    """Prefer three lines at a big size, fall back to four at a smaller one."""
+    try:
+        return d.fit(text, size, width, 3, "Bold", 84)
+    except ValueError:
+        return d.fit(text, size, width, 4, "Bold", 60)
+
+
+def _place(c, top, limit):
+    """Move the illustration panel so its top is at `top`, shrinking it if it would pass `limit`."""
+    sc = d.clamp((limit - top) / PANEL[3], .55, 1)
+    c.translate(W / 2, top)
+    c.scale(sc, sc)
+    c.translate(-W / 2, -PANEL[1])
+
+
 def cover(script, path):
+    """Centre 3:4 grid crop is y 240..1680, so everything lives inside that band."""
     s = _surface()
     with s as c:
-        c.clear(d.PILLAR_COLOR[script["pillar"]])
-        pen = d.Pen(c, 3)
-        fg = d.INK if script["pillar"] == "budget" else d.WHITE
-        size, lines = d.fit(script["cover_title"], 150, W - 160, 4)
+        pen = d.Pen(c, 0, 0)
+        col = _accent(script)
+        d.backdrop(c, col, 1.0)
+        d.mini_mark(pen, 90, 290, 60)
+        pen.text("UPDATE24", 174, 316, 36, d.WHITE, "Bold", "left")
+        pen.text("CHANDIGARH", 174, 348, 25, MUTED, "SemiBold", "left")
+        pen.text(_date(script), W - 80, 330, 30, d.WHITE, "SemiBold", "right")
+        d.pill(pen, 80, 400, 58, script["pillar_label"].upper(), 30, col, _on(col), "Bold", 28)
+        size, lines = _title_fit(script["cover_title"], 124, W - 144 - 52 - 40)
+        h = 70 + len(lines) * size * 1.1
+        d.shadow(c, 72, 486, W - 144, h, 40, 30, 16)
+        d.gradient_rect(c, 72, 486, W - 144, h, 40, 0xFF1D2C66, 0xFF111B3F)
+        pen.rect(72, 526, 16, h - 80, 8, 0, fillc=col)
         for i, ln in enumerate(lines):
-            pen.text(ln, 80, 470 + i * size * 1.08, size, fg, align="left")
-        pen.rect(0, 1180, W, H, 0, 0, fillc=d.PAPER)
-        c.save()
-        c.translate(0, 1560)
+            pen.text(ln, 124, 486 + 34 + size * .85 + i * size * 1.1, size, d.WHITE, "Bold", "left")
         line = script["lines"][min(1, len(script["lines"]) - 1)]
-        (d.calendar(pen, 9, line.get("big", ""), line.get("small", "")) if line["art"] == "calendar" else d.PROPS[line["art"]](pen, 2.1))
+        top = int(486 + h + 40)
+        c.save()
+        _place(c, top, 1600)
+        _panel(pen, line, 3.0, col, script)
         c.restore()
-        pen.poly([(0, 1564), (W, 1564)], 7)
-        d.host(pen, 215, 1560, 1.1, "wave", 1, "happy", 1.12)
-        pen.text("Update24 Chandigarh", W / 2, 1690, 52)
+        pen.text(TAGLINE, W / 2, 1652, 28, MUTED, "SemiBold")
     _jpeg(s, path)
 
 
 def story(script, path):
     s = _surface()
     with s as c:
-        pen = d.Pen(c, 2)
-        d.paper(c)
-        _tag(pen, script)
-        size, lines = d.fit(script["cover_title"], 116, W - 144, 4)
+        pen = d.Pen(c, 0, 0)
+        col = _accent(script)
+        d.backdrop(c, col, 2.0)
+        _brand_bar(pen, script, 260)
+        d.pill(pen, SAFE_X, 380, 56, script["pillar_label"].upper(), 28, col, _on(col), "Bold", 26)
+        size, lines = _title_fit(script["cover_title"], 116, W - 2 * SAFE_X - 52 - 40)
+        h = 70 + len(lines) * size * 1.12
+        d.shadow(c, SAFE_X, 480, W - 2 * SAFE_X, h, 36, 26, 14)
+        d.gradient_rect(c, SAFE_X, 480, W - 2 * SAFE_X, h, 36, 0xFF1D2C66, 0xFF111B3F)
+        pen.rect(SAFE_X, 520, 14, h - 80, 7, 0, fillc=col)
         for i, ln in enumerate(lines):
-            pen.text(ln, 72, 440 + i * size * 1.1, size, align="left")
+            pen.text(ln, SAFE_X + 52, 480 + 34 + size * .85 + i * size * 1.12, size, d.WHITE, "Bold", "left")
+        top = int(480 + h + 50)
         c.save()
-        c.translate(0, 1400)
-        d.PROPS[script["lines"][0]["art"]](pen, 2.0)
+        _place(c, top, 1530)
+        _panel(pen, script["lines"][0], 3.0, col, script)
         c.restore()
-        pen.poly([(40, 1404), (W - 40, 1404)], 7)
-        d.host(pen, 215, 1400, 1.0, "point", 1, "happy", 1.12)
-        pen.text("Nayi reel page par hai", W / 2, 1520, 54, weight="SemiBold")
+        pen.rect(W / 2 - 250, 1560, 500, 84, 42, 0, fillc=d.MARIGOLD)
+        pen.text("NEW REEL ON THE PAGE", W / 2, 1560 + 42 + 12, 32, d.INK, "Bold")
     _jpeg(s, path)
 
 
@@ -184,45 +306,51 @@ def carousel(script, folder):
     """1080x1350 slides: title, one per fact, then sources."""
     out, body = [], [x for x in script["lines"] if x.get("chip")]
     slides = [("title", None)] + [("fact", x) for x in body[:8]] + [("sources", None)]
+    col = _accent(script)
     for n, (kind, line) in enumerate(slides, 1):
         s = skia.Surface(1080, 1350)
         with s as c:
-            pen = d.Pen(c, n)
-            d.paper(c)
+            pen = d.Pen(c, n, 0)
+            d.backdrop(c, col, n * .7, 1080, 1350)
+            d.mini_mark(pen, 80, 70, 52)
+            pen.text("UPDATE24 CHANDIGARH", 154, 110, 28, d.WHITE, "Bold", "left")
+            pen.text(f"{n}/{len(slides)}", 1000, 110, 28, MUTED, "SemiBold", "right")
             if kind == "title":
-                c.clear(d.PILLAR_COLOR[script["pillar"]])
-                fg = d.INK if script["pillar"] == "budget" else d.WHITE
-                size, lines = d.fit(script["cover_title"], 140, 920, 4)
+                d.pill(pen, 80, 200, 60, script["pillar_label"].upper(), 30, col, _on(col), "Bold", 28)
+                size, lines = d.fit(script["cover_title"], 130, 840, 5, "Bold", 60)
+                h = 70 + len(lines) * size * 1.1
+                d.gradient_rect(c, 60, 300, 960, h, 38, 0xFF1D2C66, 0xFF111B3F)
+                pen.rect(60, 340, 14, h - 80, 7, 0, fillc=col)
                 for i, ln in enumerate(lines):
-                    pen.text(ln, 80, 260 + i * size * 1.08, size, fg, align="left")
-                pen.rect(0, 1130, 1080, 300, 0, 0, fillc=d.PAPER)
-                d.host(pen, 860, 1130, 1.1, "wave", -1, "happy", .92)
-                pen.text("Update24 Chandigarh", 80, 1255, 48, align="left")
+                    pen.text(ln, 110, 300 + 34 + size * .85 + i * size * 1.1, size, d.WHITE, "Bold", "left")
+                pen.text(_date(script), 80, 1240, 34, d.WHITE, "SemiBold", "left")
+                pen.text(TAGLINE, 80, 1290, 28, MUTED, "SemiBold", "left")
             elif kind == "fact":
-                size, lines = d.fit(line["head"], 92, 920, 2)
+                size, lines = d.fit(line["head"], 84, 880, 2)
                 for i, ln in enumerate(lines):
-                    pen.text(ln, 80, 180 + i * size * 1.1, size, align="left")
-                cs, cl = d.fit(line["chip"], 56, 860, 1, "SemiBold")
-                cw = d.font(cs, "SemiBold").measureText(cl[0]) + 60
-                pen.rect(80, 340, cw, 92, 20, 6, fillc=d.MARIGOLD)
-                pen.text(cl[0], 110, 404, cs, weight="SemiBold", align="left")
+                    pen.text(ln, 80, 230 + i * size * 1.12, size, d.WHITE, "Bold", "left")
+                cs, cl = d.fit(line["chip"], 50, 860, 1, "Bold")
+                cw = d.font(cs, "Bold").measureText(cl[0]) + 64
+                pen.rect(80, 230 + len(lines) * size * 1.12 + 10, cw, 80, 40, 0, fillc=d.MARIGOLD)
+                pen.text(cl[0], 112, 230 + len(lines) * size * 1.12 + 10 + 40 + cs * .36, cs, d.INK, "Bold", "left")
+                ty = 560
                 c.save()
-                c.translate(0, 1040)
-                (d.calendar(pen, 9, line.get("big", ""), line.get("small", "")) if line["art"] == "calendar" else d.PROPS[line["art"]](pen, 2.1))
+                c.translate(0, ty - PANEL[1] - 40)
+                c.scale(1, 1)
+                _panel(pen, line, 3.0, col, script)
                 c.restore()
-                pen.poly([(40, 1044), (1040, 1044)], 7)
-                d.host(pen, 215, 1040, 1.0, "point", 1, "happy", 1.0)
-                ts, tl = d.fit(line["text"], 46, 920, 3, "SemiBold", 28)
+                ts, tl = d.fit(line["text"], 44, 920, 3, "SemiBold", 28)
                 for i, ln in enumerate(tl):
-                    pen.text(ln, 80, 1130 + i * ts * 1.25, ts, weight="SemiBold", align="left")
+                    pen.text(ln, 80, 1190 + i * ts * 1.3, ts, d.WHITE, "SemiBold", "left")
             else:
-                pen.text("Kahan se pata chala", 80, 200, 76, align="left")
-                y = 330
+                pen.text("Sources", 80, 230, 76, d.WHITE, "Bold", "left")
+                y = 340
                 for src in script["sources"][:6]:
-                    pen.text(src["label"], 80, y, 46, weight="SemiBold", align="left")
-                    pen.text(f"Checked {src['checked_at'][:10]}", 80, y + 52, 36, d.GREY, "SemiBold", "left")
+                    pen.rect(80, y - 44, 10, 96, 5, 0, fillc=col)
+                    pen.text(src["label"], 116, y, 44, d.WHITE, "SemiBold", "left")
+                    pen.text(f"Checked {src['checked_at'][:10]}", 116, y + 50, 32, MUTED, "SemiBold", "left")
                     y += 140
-                pen.text("Jaane se pehle timing confirm kar lena.", 80, 1230, 42, weight="SemiBold", align="left")
+                pen.text("Please confirm timings before you go.", 80, 1250, 38, d.WHITE, "SemiBold", "left")
         path = Path(folder) / f"slide-{n}.jpg"
         s.makeImageSnapshot().save(str(path), skia.kJPEG)
         out.append(path.name)

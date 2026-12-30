@@ -4,13 +4,14 @@ feeds:
   - {name: CHD Life, url: "https://chdlife.com/feed/"}
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml"}
   - {name: Times of India Chandigarh, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128816762.cms"}
+  - {name: Yes Punjab, url: "https://yespunjab.com/feed/"}   # Punjab-wide: only items that name a Tricity place are kept
 # Pages that publish schema.org Event data. An event needs two separate sites to count as corroborated.
 event_pages:
   - {name: AllEvents, url: "https://allevents.in/chandigarh/concerts"}
   - {name: AllEvents, url: "https://allevents.in/chandigarh/all"}
   - {name: CHD Life, url: "https://chdlife.com/events-in-chandigarh/"}
 pillar_keywords:
-  updates: [challan, rule, fine, fee, tax, bill, pass, app, helpline, holiday, school, admission, exam, jobs, recruitment, rent, housing, flat, plot, train, flight, airport, fog, cold, rain, weather, electricity, price, toll, metro, cycle, garbage, dog, stray, noise, licence, registration, traffic, road closure, diversion, water supply, power cut, bus, parking, municipal, advisory, flyover]
+  updates: [announce, approve, administration, municipal corporation, gmada, panjab university, university, sukhna, new year, temperature, record, project, scheme, challan, rule, fine, fee, tax, bill, pass, app, helpline, holiday, school, admission, exam, jobs, recruitment, rent, housing, flat, plot, train, flight, airport, fog, cold, rain, weather, electricity, price, toll, metro, cycle, garbage, dog, stray, noise, licence, registration, traffic, road closure, diversion, water supply, power cut, bus, parking, municipal, advisory, flyover]
   happening: [concert, festival, exhibition, live music, dj, mela, carnival, theatre, comedy, workshop, fair]
   discoveries: [new cafe, new restaurant, newly opened, inaugurated, opens in, launch]
   where_to_go: [cafe, restaurant, garden, lake, museum, trek, park, market]
@@ -23,3 +24,4 @@ story_topics:
   daily:   {points: 2, words: [traffic, parking, bus, road, water, power, electricity, garbage, app, light, school, holiday, fog, cold, stray, dog, noise]}
   chances: {points: 2, words: [job, recruitment, admission, scheme, apply, draw, flat, plot, housing, train, flight, airport]}
   outings: {points: 1, words: [festival, fair, mela, concert, trip, route, snow, opens, new]}
+  city:    {points: 1, words: [announce, approve, launch, inaugurat, administration, municipal, gmada, university, project, record, first, plan]}

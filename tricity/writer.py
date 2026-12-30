@@ -46,20 +46,20 @@ def _tags(*extra):
 # ---------------------------------------------------------------- built-in writers
 def spotlight(p, status):
     free = p["price"] == 0
-    price_txt = "Entry free hai" if free else f"Adult ticket ₹{p['price']}"
+    price_txt = "Free entry" if free else f"Adult ticket ₹{p['price']}"
     s = {"id": f"spot-{p['id']}", "pillar": "where_to_go", "format": "spotlight", "title": f"{p['name']} guide",
-         "cover_title": f"{p['name']} jaane se pehle", "mood": "warm",
+         "cover_title": f"Before you visit {p['name']}", "mood": "warm",
          "lines": [
-             L(f"{p['say']} गए हो कभी?", f"{p['name']} gaye ho kabhi?", p["name"], p["art"], "walk", mood="wow"),
+             L(f"{p['say']} गए हो कभी?", f"Have you ever been to {p['name']}?", p["name"], p["art"], "walk", mood="wow"),
              L(p["why_say"], p["why"], p["why_head"], p["art"], "point", chip=p["area"]),
              L("एंट्री बिल्कुल फ़्री है।" if free else f"बड़ों का टिकट सिर्फ़ {p['price']} रुपये का है।",
-               "Entry bilkul free hai." if free else f"Adults ka ticket sirf ₹{p['price']} ka hai.",
-               "Entry kitni?", "wallet", "hold", chip="Free entry" if free else f"₹{p['price']} per person")]}
+               "Entry is completely free." if free else f"An adult ticket is only ₹{p['price']}.",
+               "Entry fee?", "wallet", "hold", chip="Free entry" if free else f"₹{p['price']} per person")]}
     if p.get("hours"):
-        s["lines"].append(L(p["hours_say"], p["hours_text"], "Timing note karo", "clock", "point", chip=p["hours"]))
-    s["lines"].append(L("तो किसके साथ जा रहे हो? उसे ये रील भेज दो।", "Toh kiske saath ja rahe ho? Usse ye reel bhej do.", "Plan pakka?", "city_map", "wave"))
+        s["lines"].append(L(p["hours_say"], p["hours_text"], "Note the timing", "clock", "point", chip=p["hours"]))
+    s["lines"].append(L("तो किसके साथ जा रहे हो? उसे ये रील भेज दो।", "So who are you going with? Send them this reel.", "Plan sorted?", "city_map", "wave"))
     s["caption"] = (f"{p['name']}, {p['area']}\n\n{p['why']}\n{price_txt}{' per person' if not free else ''}."
-                    + (f"\nTiming: {p['hours']}" if p.get("hours") else "") + "\n\nJaane se pehle timing ek baar confirm kar lena.")
+                    + (f"\nTiming: {p['hours']}" if p.get("hours") else "") + "\n\nPlease confirm the timing once before you go.")
     s["hashtags"] = _tags("#ChandigarhDiaries", p["tag"])
     facts = [f"{p['name']} is in {p['area']}", f"entry ₹{p['price']}", p.get("hours") or "", p["why"], p["name"]]
     return _finish(s, facts, _place_sources([p], status))
@@ -68,19 +68,19 @@ def spotlight(p, status):
 def budget_day(ps, status):
     total = sum(p["price"] for p in ps)
     cap = next(c for c in (50, 100, 200, 500, 1000) if total <= c)
-    lines = [L(f"{cap} रुपये में चंडीगढ़ का पूरा प्लान? हाँ, पॉसिबल है।", f"₹{cap} mein Chandigarh ka poora plan? Haan, possible hai.", f"₹{cap} mein plan?", "wallet", "shrug", mood="wow")]
+    lines = [L(f"{cap} रुपये में चंडीगढ़ का पूरा प्लान? हाँ, पॉसिबल है।", f"A full Chandigarh plan in ₹{cap}? Yes, it is possible.", f"A plan in ₹{cap}?", "wallet", "shrug", mood="wow")]
     order = ("पहले", "फिर", "उसके बाद", "और आख़िर में")
-    rom = ("Pehle", "Phir", "Uske baad", "Aur aakhir mein")
+    rom = ("First", "Then", "After that", "And finally")
     for i, p in enumerate(ps):
         k = 3 if i == len(ps) - 1 and i else i
         cost = ("एंट्री फ़्री", "entry free") if p["price"] == 0 else (f"टिकट {p['price']} रुपये", f"ticket ₹{p['price']}")
         lines.append(L(f"{order[k]} {p['say']}, {cost[0]}।", f"{rom[k]} {p['name']}, {cost[1]}.", p["name"], p["art"], ("walk", "point", "hold", "think")[i % 4],
                        chip="Free entry" if p["price"] == 0 else f"₹{p['price']} per person"))
-    lines.append(L(f"एंट्री का टोटल, {total} रुपये पर पर्सन। खाना और आना-जाना अलग।", f"Entry ka total, ₹{total} per person. Khana aur aana-jaana alag.", f"Total ₹{total}", "checklist", "jump", chip="Sirf entry tickets"))
+    lines.append(L(f"एंट्री का टोटल, {total} रुपये पर पर्सन। खाना और आना-जाना अलग।", f"Entry total, ₹{total} per person. Food and travel are extra.", f"Total ₹{total}", "checklist", "jump", chip="Entry tickets only"))
     s = {"id": "budget-" + "-".join(p["id"] for p in ps), "pillar": "budget", "format": "budget_day", "title": f"Chandigarh plan under ₹{cap}: " + ", ".join(p["name"] for p in ps),
-         "cover_title": f"₹{cap} mein Chandigarh", "lines": lines, "hashtags": _tags("#BudgetTravel", "#ChandigarhDiaries"),
-         "caption": f"Entry ka total: ₹{total} per person (adult)\n\n" + "\n".join(f"{i}. {p['name']}, {p['area']}: {'free' if p['price'] == 0 else '₹' + str(p['price'])}" for i, p in enumerate(ps, 1))
-         + "\n\nKhana, travel aur camera ticket isme shamil nahi hai. Kaunsi jagah add karni chahiye?"}
+         "cover_title": f"Chandigarh in ₹{cap}", "lines": lines, "hashtags": _tags("#BudgetTravel", "#ChandigarhDiaries"),
+         "caption": f"Entry total: ₹{total} per person (adult)\n\n" + "\n".join(f"{i}. {p['name']}, {p['area']}: {'free' if p['price'] == 0 else '₹' + str(p['price'])}" for i, p in enumerate(ps, 1))
+         + "\n\nFood, travel and camera tickets are not included. Which place should we add?"}
     return _finish(s, [f"₹{p['price']} {p['name']} {p['area']}" for p in ps] + [f"total ₹{total}", f"under ₹{cap}"], _place_sources(ps, status))
 
 
@@ -88,30 +88,30 @@ def event(e):
     d, title = parse_dt(e["date"]), re.sub(r"\s*[|@].*$", "", e["title"])
     title = title if len(title) <= 44 else title[:44].rsplit(" ", 1)[0]
     when = f"{d.day} {MONTHS[d.month - 1].title()}, {DAY[d.weekday()]}"
-    lines = [L("ये डेट कैलेंडर में मार्क कर लो।", "Ye date calendar mein mark kar lo.", title, "concert", "jump", mood="wow"),
-             L(f"{d.day} {HI_MONTH[d.month - 1]}, {HI_DAY[d.weekday()]}।", f"{when}.", "Kab hai?", "calendar", "point", big=str(d.day), small=MONTHS[d.month - 1], chip=when)]
+    lines = [L("ये डेट कैलेंडर में मार्क कर लो।", "Mark this date in your calendar.", title, "concert", "jump", mood="wow"),
+             L(f"{d.day} {HI_MONTH[d.month - 1]}, {HI_DAY[d.weekday()]}।", f"{when}.", "When is it?", "calendar", "point", big=str(d.day), small=MONTHS[d.month - 1], chip=when)]
     if e.get("time"):
         h, m = map(int, e["time"].split(":"))
         clock, part = f"{h % 12 or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}", "सुबह" if h < 12 else "दोपहर" if h < 16 else "शाम" if h < 20 else "रात"
-        lines.append(L(f"टाइम है {part} {h % 12 or 12} बज{'े' if not m else f'कर {m} मिनट'}।", f"Time hai {clock}.", "Kitne baje?", "clock", "think", chip=clock))
-    lines.append(L(f"वेन्यू है {e['venue']}।", f"Venue hai {e['venue']}.", "Kahan hai?", "city_map", "walk", chip=e["area"]))
+        lines.append(L(f"टाइम है {part} {h % 12 or 12} बज{'े' if not m else f'कर {m} मिनट'}।", f"It starts at {clock}.", "What time?", "clock", "think", chip=clock))
+    lines.append(L(f"वेन्यू है {e['venue']}।", f"The venue is {e['venue']}.", "Where?", "city_map", "walk", chip=e["area"]))
     if e.get("price_from"):
-        lines.append(L(f"टिकट {int(e['price_from'])} रुपये से शुरू।", f"Tickets ₹{int(e['price_from']):,} se shuru.", "Ticket kitne ka?", "wallet", "hold", chip=f"₹{int(e['price_from']):,} onwards"))
-    lines.append(L("टिकट लेने से पहले ऑफ़िशियल पेज पर डिटेल्स चेक कर लेना।", "Ticket lene se pehle official page par details check kar lena.", "Jaa rahe ho?", "checklist", "wave"))
+        lines.append(L(f"टिकट {int(e['price_from'])} रुपये से शुरू।", f"Tickets start at ₹{int(e['price_from']):,}.", "Ticket price?", "wallet", "hold", chip=f"₹{int(e['price_from']):,} onwards"))
+    lines.append(L("टिकट लेने से पहले ऑफ़िशियल पेज पर डिटेल्स चेक कर लेना।", "Check the details on the official page before buying tickets.", "Going?", "checklist", "wave"))
     s = {"id": f"event-{e['id']}", "pillar": "happening", "format": "event", "title": f"{title} on {e['date']}", "cover_title": title, "lines": lines,
          "hashtags": _tags("#ChandigarhEvents", "#" + re.sub(r"\W", "", e["area"])),
-         "caption": f"{e['title']}\n{when}" + (f", {lines[2]['chip']}" if e.get("time") else "") + f"\n{e['venue']}, {e['area']}" + (f"\nTickets ₹{int(e['price_from']):,} se" if e.get("price_from") else "")
-         + "\n\nDate, time aur price badal sakte hain. Booking se pehle official page dekh lena."}
+         "caption": f"{e['title']}\n{when}" + (f", {lines[2]['chip']}" if e.get("time") else "") + f"\n{e['venue']}, {e['area']}" + (f"\nTickets from ₹{int(e['price_from']):,}" if e.get("price_from") else "")
+         + "\n\nDate, time and price can change. Check the official page before booking."}
     review = [] if e["verification_status"] == "corroborated" else ["only one source lists this event"]
     return _finish(s, [json.dumps(e, ensure_ascii=False), when, lines[2].get("chip", "")], e["sources"], e["date"] + "T00:00:00+05:30", review)
 
 
 # ---------------------------------------------------------------- language model (optional)
 PROMPT = """You write short vertical-video scripts for Update24 Chandigarh, a local guide to Chandigarh, Mohali and Panchkula.
-Voice: a knowledgeable local friend. Natural Hinglish. No hype, no filler, no emojis, no greeting, never claim you visited.
+Voice: a knowledgeable local friend. Plain, natural English. No hype, no filler, no emojis, no greeting, never claim you visited.
 Rewrite the script below with a fresher hook and livelier lines. Keep every fact exactly the same. Add no fact, number, rating or opinion about quality that is not in FACTS.
-Return JSON only: {"cover_title": str (max 32 chars), "caption": str, "lines": [{"say": Devanagari narration, "text": the same words in Roman Hinglish, "head": max 26 chars, "art": one of ART, "action": one of ACTIONS, "chip": max 22 chars or null}]}
-5 to 7 lines, each at most 16 words. "say" and "text" must be the same sentence in two scripts. Write numbers as digits in "text".
+Return JSON only: {"cover_title": str (max 32 chars), "caption": str, "lines": [{"say": natural spoken Hindi narration in Devanagari, "text": the same meaning as an English on-screen subtitle, "head": max 26 chars, "art": one of ART, "action": one of ACTIONS, "chip": max 22 chars or null}]}
+5 to 7 lines, each at most 16 words. "say" and "text" must say the same thing, "say" in Hindi and "text" in English. Write numbers as digits in both. "cover_title", "caption", "head" and "chip" are English.
 """
 
 

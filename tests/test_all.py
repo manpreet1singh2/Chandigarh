@@ -162,6 +162,7 @@ def test_video_gate(sandbox):
 
 def test_render_failure_is_recorded_not_queued(monkeypatch):
     monkeypatch.setattr(ops, "make", lambda *a: (_ for _ in ()).throw(RuntimeError("ffmpeg failed")))
+    core.save("news-state.json", {"date": ops.today(), "attempts": 1, "made": False})   # the day's last news attempt
     with core.Run("produce") as run:
         ops.produce(run)
     assert run.r["status"] == "failed" and ops.items() == [] and core.load("runs.json")[-1]["errors"]
@@ -330,11 +331,21 @@ def lead(title="Brown free parking pass invalid from 1 January", url="https://ww
             "discovered_at": core.iso(), "source_published": format_datetime(core.now() - timedelta(hours=5)), **kw}
 
 
+EN = ["Got a free parking pass in your wallet? Hold on.", "From 1 January, brown passes will not work at MC parking lots.", "A silver hologram on the pass does not change that.",
+      "New passes are issued by the Parking Branch, Room 14, Sector 17.", "Who should get a free pass?"]
+HI = ["पार्किंग का फ़्री पास जेब में है? रुको, एक बार देख लो।", "1 जनवरी से ब्राउन पास एमसी पार्किंग में नहीं चलेगा।", "पास पर सिल्वर होलोग्राम हो तब भी कुछ नहीं बदलता।",
+      "नया पास पार्किंग ब्रांच, रूम 14, सेक्टर 17 से मिलेगा।", "फ़्री पास किसे मिलना चाहिए?"]
+
+
 def good_answer():
-    say = ["पार्किंग का फ़्री पास जेब में है? रुको, एक बार देख लो।", "1 जनवरी से ब्राउन पास एम सी पार्किंग में नहीं चलेगा।", "सिल्वर होलोग्राम वाला पास दिखाया तो भी फ़ायदा नहीं।", "नया पास सेक्टर 17 के रूम 14 से मिलेगा।", "तुम्हारे हिसाब से फ़्री पार्किंग पास किसे मिलना चाहिए?"]
-    txt = ["Parking ka free pass jeb mein hai? Ruko, ek baar dekh lo.", "1 January se brown pass MC parking mein nahi chalega.", "Silver hologram wala pass dikhaya toh bhi faayda nahi.", "Naya pass Sector 17 ke Room 14 se milega.", "Tumhare hisaab se free parking pass kise milna chahiye?"]
-    return {"cover_title": "Free parking pass band", "caption": "1 January se brown pass nahi chalega. Naya pass Room 14, Sector 17 se lo.", "question": "Free pass kise milna chahiye?",
-            "lines": [{"say": a, "text": b, "head": "Parking pass", "chip": "", "art": "document", "action": "talk"} for a, b in zip(say, txt)]}
+    return {"cover_title": "Free parking pass ends", "caption": "Brown parking passes stop working from 1 January. Pick up a new one at Room 14, Sector 17.", "question": "Who should get a free pass?",
+            "lines": [{"text": b, "head": "Parking pass", "chip": "", "art": "document", "action": "talk"} for b in EN]}
+
+
+def hindi(user, box):
+    """The stand-in translator: looks every English line up in the box."""
+    asked = json.loads(user.split("LINES:\n", 1)[1])
+    return {"lines": [box["hi"].get(a, "अनुवाद उपलब्ध नहीं") for a in asked]}
 
 
 @pytest.fixture
@@ -342,9 +353,16 @@ def newsroom(monkeypatch):
     from tricity import stories
     monkeypatch.setenv("OLLAMA_MODEL", "test")
     monkeypatch.setattr(stories, "article", lambda u: ARTICLE)
-    box = {"answer": good_answer(), "verdict": {"unsupported": [], "sensitive": False, "useful": 5}}
-    monkeypatch.setattr(stories, "ask", lambda system, user, schema, run, t=0: json.loads(json.dumps(
-        box["verdict"] if schema is stories.VERDICT else {"lines": [x["say"] for x in box["answer"]["lines"]]} if schema is stories.SPOKEN else box["answer"])))
+    box = {"answer": good_answer(), "verdict": {"unsupported": [], "sensitive": False, "useful": 5}, "hi": dict(zip(EN, HI)), "calls": []}
+
+    def ask(system, user, schema, run, t=0):
+        box["calls"].append(schema)
+        if schema is stories.VERDICT:
+            return json.loads(json.dumps(box["verdict"]))
+        if schema is stories.SPOKEN:
+            return hindi(user, box)
+        return json.loads(json.dumps(box["answer"]))
+    monkeypatch.setattr(stories, "ask", ask)
     core.save("discoveries.json", [lead()])
     return stories, box
 
@@ -356,18 +374,59 @@ def test_story_from_a_real_topic_goes_out_by_itself(newsroom):
     assert "Source: Hindustan Times" in s[0]["caption"] and s[0]["lines"][-1]["text"].endswith("?")
 
 
+def set_line(b, n, text, say=None, **kw):
+    b["answer"]["lines"][n].update(text=text, **kw)
+    if say:
+        b["hi"][text] = say
+
+
 @pytest.mark.parametrize("edit", [
-    lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 ke Room 22 se milega.", say="नया पास सेक्टर 17 के रूम 22 से मिलेगा।"),
-    lambda b: b["answer"]["lines"][3].update(text="Naya pass Sector 17 mein Elante se milega."),
-    lambda b: (b["answer"]["lines"][4].update(text="Pass jaldi badal lo bhai logon.", say="पास जल्दी बदल लो भाई लोगों।"), b["answer"].update(question="Batao")),
+    lambda b: set_line(b, 3, "New passes are issued by the Parking Branch, Room 22, Sector 17.", "नया पास रूम 22, सेक्टर 17 से मिलेगा।"),
+    lambda b: set_line(b, 3, "New passes are issued by Elante Mall, Sector 17."),
+    lambda b: (set_line(b, 4, "Change the pass soon, folks.", "पास जल्दी बदल लो।"), b["answer"].update(question="Tell us")),
     lambda b: b["verdict"].update(unsupported=[{"line": 2, "problem": "the fee is refunded"}]),
-    lambda b: b["answer"]["lines"][1].update(say="1 January se brown pass MC parking mein nahi chalega."),
-    lambda b: b["answer"]["lines"][3].update(say="नया पास सेक्टर 17 के रूम 15 से मिलेगा।"),
+    lambda b: b["hi"].update({EN[1]: "From 1 January, brown passes will not work at MC parking lots."}),      # narration left in English
+    lambda b: b["hi"].update({EN[3]: "नया पास पार्किंग ब्रांच, रूम 15, सेक्टर 17 से मिलेगा।"}),                  # a number changed in translation
+    lambda b: set_line(b, 2, "सिल्वर होलोग्राम वाला पास भी बेकार है।"),                                       # Hindi on screen
+    lambda b: b["answer"].update(caption="1 जनवरी से ब्राउन पास बंद। नया पास रूम 14, सेक्टर 17 से लें।"),
     lambda b: b["verdict"].update(useful=1)])
 def test_story_with_an_invented_detail_is_dropped(newsroom, edit):
     stories, box = newsroom
     edit(box)
     assert stories.daily(core.Run("t")) == [] and core.load("story-rejects.json")
+
+
+def test_story_is_english_on_screen_and_hindi_in_the_voice(newsroom):
+    stories, _ = newsroom
+    s = stories.daily(core.Run("t"))[0]
+    import re
+    shown = " ".join([s["cover_title"], s["caption"]] + [x[k] for x in s["lines"] for k in ("text", "head")])
+    assert not re.search(r"[\u0900-\u097F]", shown) and all(re.search(r"[\u0900-\u097F]", x["say"]) and not re.search(r"[A-Za-z]{2,}", x["say"]) for x in s["lines"])
+    assert "Follow @" in s["caption"] and "Roz" not in s["caption"]
+
+
+def test_one_bad_translation_is_retried_alone(newsroom, monkeypatch):
+    stories, box = newsroom
+    asked, bad = [], {"left": 1}
+
+    def ask(system, user, schema, run, t=0):
+        if schema is stories.SPOKEN:
+            reply = hindi(user, box)
+            asked.append(len(reply["lines"]))
+            if bad["left"] and EN[2] in user:
+                bad["left"] -= 1
+                reply["lines"][reply["lines"].index(box["hi"][EN[2]])] = "bad translation"
+            return reply
+        return json.loads(json.dumps(box["verdict"] if schema is stories.VERDICT else box["answer"]))
+    monkeypatch.setattr(stories, "ask", ask)
+    s = stories.daily(core.Run("t"))
+    assert len(s) == 1 and asked == [5, 1]
+
+
+def test_translation_that_never_works_drops_the_story(newsroom):
+    stories, box = newsroom
+    box["hi"].clear()
+    assert stories.daily(core.Run("t")) == []
 
 
 def test_unconfirmed_or_sensitive_stories_wait_for_a_person(newsroom):
@@ -381,34 +440,29 @@ def test_unconfirmed_or_sensitive_stories_wait_for_a_person(newsroom):
 
 def test_a_wrong_line_is_cut_and_the_rest_is_checked_again(newsroom, monkeypatch):
     stories, box = newsroom
-    bad = {"say": "फ़ीस वापस मिलेगी, टेंशन मत लो।", "text": "Fees wapas milegi, tension mat lo.", "head": "Refund", "chip": "", "art": "document", "action": "talk"}
+    bad = {"text": "Fees will be refunded, so relax.", "head": "Refund", "chip": "", "art": "document", "action": "talk"}
     box["answer"]["lines"].insert(3, bad)
+    box["hi"][bad["text"]] = "फ़ीस वापस मिलेगी, टेंशन मत लो।"
     seen = []
 
     def ask(system, user, schema, run, t=0):
         if schema is stories.VERDICT:
             seen.append(user)
-            return {"unsupported": [{"line": 4, "problem": "no refund is mentioned"}] if "Fees wapas" in user else [], "sensitive": False, "useful": 5}
+            return {"unsupported": [{"line": 4, "problem": "no refund is mentioned"}] if "Fees will be refunded" in user else [], "sensitive": False, "useful": 5}
         if schema is stories.SPOKEN:
-            return {"lines": [x["say"] for x in box["answer"]["lines"] if x["text"] != bad["text"]]}
+            return hindi(user, box)
         return json.loads(json.dumps(box["answer"]))
     monkeypatch.setattr(stories, "ask", ask)
     s = stories.daily(core.Run("t"))[0]
-    assert len(seen) == 2 and "wapas" not in json.dumps(s) and len(s["lines"]) == 5
+    assert len(seen) == 2 and "refunded" not in json.dumps(s) and len(s["lines"]) == 5
 
 
 def test_missing_question_is_added(newsroom):
     stories, box = newsroom
-    box["answer"]["lines"][4].update(text="Purana pass ab kaam nahi aayega.", say="पुराना पास अब काम नहीं आएगा।")
-    box["answer"]["question"] = "Free pass kise milna chahiye?"
-    import copy
-    lines = copy.deepcopy(box["answer"]["lines"])
-    old = stories.ask
-    stories.ask = lambda system, user, schema, run, t=0: {"lines": [x["say"] for x in lines] + ["फ़्री पास किसे मिलना चाहिए?"]} if schema is stories.SPOKEN else old(system, user, schema, run, t)
-    try:
-        assert stories.daily(core.Run("t"))[0]["lines"][-1]["text"].endswith("?")
-    finally:
-        stories.ask = old
+    set_line(box, 4, "The old pass will stop working.", "पुराना पास अब काम नहीं आएगा।")
+    box["answer"]["question"] = "Who should get a free pass?"
+    s = stories.daily(core.Run("t"))[0]
+    assert s["lines"][-1]["text"].endswith("?") and s["lines"][-1]["head"] == "What do you think?"
 
 
 def test_only_one_story_a_day_waits_for_a_person(newsroom):
@@ -454,6 +508,7 @@ def test_auto_mode_schedules_without_a_person(monkeypatch):
     monkeypatch.setattr(ops.stories, "available", lambda: False)
     monkeypatch.setattr(ops.writer, "choose", lambda run, n: [{**script(0), "needs_review": ["check me"]}])
     monkeypatch.setattr(ops, "make", lambda *a: {"video": "v", "cover": "c", "story": "s", "subtitles": "t", "slides": [], "sha256": "x"})
+    core.save("news-state.json", {"date": ops.today(), "attempts": 1, "made": False})   # this is the day's last news attempt
     with core.Run("produce") as run:
         ops.produce(run)
     assert ops.items()[0]["status"] == "approved" and ops.items()[0]["scheduled_at"]
@@ -483,3 +538,121 @@ def test_health_check_survives_a_token_meta_will_not_inspect(ready, monkeypatch)
     with core.Run("maintain") as run:
         ops.maintain(run, meta=meta)
     assert run.r["status"] == "completed"
+
+
+# ---------------------------------------------------------------- news first, posted the day it is made
+def feed_lead(title, host, hours, fmt="mail", **kw):
+    from email.utils import format_datetime
+    at = core.now() - timedelta(hours=hours)
+    return lead(title, url=f"https://{host}/a", source=host, id=core.slug(title) + host, source_published=format_datetime(at) if fmt == "mail" else at.isoformat(), **kw)
+
+
+def test_newest_and_most_covered_news_comes_first():
+    from tricity import stories
+    new = feed_lead("CTU bus fare changes announced for Tricity routes", "a.test", 2)
+    older = feed_lead("Panchkula garbage collection schedule changed this week", "b.test", 20)
+    covered = [feed_lead("Water bill rates revised across Chandigarh sectors", f"c{i}.test", 20 + i) for i in range(3)]
+    assert stories.ranked([older, new])[0] is new                                      # newer wins, same topic strength
+    got = stories.ranked([new, older, *covered])
+    assert got[0]["source"] == "c0.test" and got.index(new) < got.index(older) and got[-1] is older   # three publishers outweigh a few hours of age
+
+
+def test_iso_dates_and_old_news():
+    from tricity import stories
+    iso_lead = feed_lead("CTU bus fare changes announced for Tricity routes", "a.test", 3, fmt="iso")
+    old = feed_lead("CTU bus pass rules announced for Tricity routes", "a.test", 80)
+    assert stories.ranked([iso_lead, old]) == [iso_lead]
+
+
+def item_for(name, kind=None, status="approved", at=None, **kw):
+    return {"id": name, "status": status, "created": core.iso(), "scheduled_at": at, "issue": None, "platforms": {}, "script": {"title": name, **({"kind": kind} if kind else {})}, **kw}
+
+
+def test_news_is_scheduled_for_right_now_and_a_second_story_waits_for_tomorrow():
+    a = item_for("evergreen", status="awaiting_approval")
+    ops.schedule(a)
+    ops.put(a)
+    b = item_for("news", "story", "awaiting_approval")
+    ops.schedule(b)
+    ops.put(b)
+    got = {i["id"]: core.parse_dt(i["scheduled_at"]) for i in ops.items()}
+    assert abs((got["news"] - core.now()).total_seconds()) < 5 and got["evergreen"].date() > core.now().date()
+    c = item_for("news2", "story", "awaiting_approval")
+    ops.schedule(c)
+    assert core.parse_dt(c["scheduled_at"]).date() == core.now().date() + timedelta(days=1)
+
+
+def test_produce_does_nothing_when_today_already_has_news(monkeypatch):
+    ops.put(item_for("news", "story", "published", at=core.iso(), published_at=core.iso()))
+    monkeypatch.setattr(ops.stories, "daily", lambda run: pytest.fail("the writer ran again"))
+    with core.Run("produce") as run:
+        ops.produce(run)
+    assert run.r["status"] == "skipped"
+
+
+def test_first_attempt_without_news_makes_no_evergreen_and_the_last_one_does(monkeypatch):
+    monkeypatch.setattr(ops.stories, "available", lambda: True)
+    monkeypatch.setattr(ops.stories, "daily", lambda run: [])
+    chosen = []
+    monkeypatch.setattr(ops.writer, "choose", lambda run, n: chosen.append(n) or [])
+    with core.Run("produce") as run:
+        ops.produce(run)
+    assert run.r["status"] == "skipped" and chosen == [] and core.load("news-state.json")["attempts"] == 1
+    with core.Run("produce") as run:
+        ops.produce(run)
+    assert chosen == [1] and core.load("news-state.json")["attempts"] == 2
+
+
+def test_evergreen_waits_for_the_news_attempts_but_news_does_not(monkeypatch):
+    ops.put(item_for("evergreen", status="approved", at="2020-01-01T12:30:00+05:30"))
+    monkeypatch.setattr(ops, "now", lambda: core.now().replace(hour=9, minute=0))
+    def go_publish():
+        with core.Run("publish") as run:
+            ops.publish(run, meta=Meta())
+        return run.r["notes"][-1]
+    assert "nothing is approved and due" in go_publish()                                  # attempt 1 only: still waiting for news
+    core.save("news-state.json", {"date": ops.today(), "attempts": 2, "made": False})
+    assert "secrets are not set" in go_publish()                                          # news attempts are over: it may go
+    core.save("news-state.json", {"date": ops.today(), "attempts": 0, "made": False})
+    ops.put(item_for("news", "story", status="approved", at="2020-01-01T12:30:00+05:30"))
+    assert "secrets are not set" in go_publish() and ops.due()[0]["id"] == "news"
+
+
+def test_stale_news_expires_instead_of_posting(monkeypatch):
+    old = item_for("old-news", "story", at="2020-01-01T12:30:00+05:30")
+    old["script"]["expires_at"] = (core.now() - timedelta(hours=1)).isoformat()
+    ops.put(old)
+    with core.Run("publish") as run:
+        ops.publish(run, meta=Meta())
+    assert ops.items()[0]["status"] == "expired" and run.r["status"] == "skipped"
+
+
+def test_cheap_check_before_the_second_run(tmp_path):
+    from tricity import needed
+    root = tmp_path / "r"
+    (root / "config").mkdir(parents=True)
+    (root / "config/settings.yml").write_text("stories:\n  news_attempts: 2\n")
+    (root / "data/queue").mkdir(parents=True)
+    today = core.now().date().isoformat()
+    assert needed.needed(root)
+    (root / "data/news-state.json").write_text(json.dumps({"date": today, "attempts": 1}))
+    assert needed.needed(root)
+    (root / "data/news-state.json").write_text(json.dumps({"date": today, "attempts": 2}))
+    assert not needed.needed(root)
+    (root / "data/news-state.json").write_text(json.dumps({"date": "2020-01-01", "attempts": 2}))
+    assert needed.needed(root)
+    (root / "data/queue/n.json").write_text(json.dumps({"status": "published", "created": today, "script": {"kind": "story"}, "published_at": today + "T09:00:00+05:30"}))
+    assert not needed.needed(root)
+
+
+def test_built_in_scripts_show_english_and_speak_hindi():
+    import re
+    status = {p["id"]: {"status": "verified", "checked_at": core.iso()} for p in core.config("places")["places"]}
+    core.save("places-status.json", status)
+    pool = [s for _, s in writer.candidates()]
+    assert len(pool) > 40
+    for s in pool:
+        shown = " ".join([s["cover_title"], s["caption"]] + [x[k] for x in s["lines"] for k in ("text", "head", "chip") if x.get(k)])
+        assert not re.search(r"[\u0900-\u097F]", shown), s["id"]
+        assert not re.search(r"\b(hai|nahi|mein|karo|kar lo|ka|ke|ki|aur|toh|phir|jaao)\b", shown.lower()), (s["id"], shown)
+        assert all(re.search(r"[\u0900-\u097F]", x["say"]) for x in s["lines"]), s["id"]

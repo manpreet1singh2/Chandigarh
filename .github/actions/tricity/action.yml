@@ -3,7 +3,7 @@ description: Prepares the machine, runs the given commands, and saves state back
 inputs:
   run: {description: Commands to run, required: true}
   media: {description: "true when video or voice tools are needed", default: "false"}
-  engine: {description: "kokoro or voxcpm", default: kokoro}
+  engine: {description: "edge (default, from settings), kokoro or voxcpm", default: edge}
   writer: {description: "local writing model for the daily story, empty for none", default: ""}
 runs:
   using: composite
@@ -41,7 +41,7 @@ runs:
       env:
         COMMANDS: ${{ inputs.run }}
         PYTHONUNBUFFERED: "1"
-        VOICE_ENGINE: ${{ inputs.engine == 'voxcpm' && 'voxcpm,kokoro' || '' }}
+        VOICE_ENGINE: ${{ inputs.engine == 'voxcpm' && 'voxcpm,edge,kokoro' || inputs.engine == 'kokoro' && 'kokoro' || '' }}
       run: bash -eo pipefail -c "$COMMANDS"
     - if: always()
       shell: bash

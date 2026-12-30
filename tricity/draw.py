@@ -60,8 +60,8 @@ def ink(width=7, color=INK, seed=0, rough=1.6):
 class Pen:
     """Canvas wrapper. `seed` changes a few times a second so lines gently 'boil'."""
 
-    def __init__(self, canvas, seed=0):
-        self.c, self.seed = canvas, seed
+    def __init__(self, canvas, seed=0, rough=1.6):
+        self.c, self.seed, self.rough = canvas, seed, rough
 
     def poly(self, pts, width=7, color=INK, close=False, fillc=None):
         path = skia.Path()
@@ -73,7 +73,7 @@ class Pen:
         if fillc is not None:
             self.c.drawPath(path, fill(fillc))
         if width:
-            self.c.drawPath(path, ink(width, color, self.seed))
+            self.c.drawPath(path, ink(width, color, self.seed, self.rough))
 
     def curve(self, pts, width=7, color=INK):
         path = skia.Path()
@@ -82,21 +82,21 @@ class Pen:
             path.quadTo(*pts[1], *pts[2])
         else:
             path.cubicTo(*pts[1], *pts[2], *pts[3])
-        self.c.drawPath(path, ink(width, color, self.seed))
+        self.c.drawPath(path, ink(width, color, self.seed, self.rough))
 
     def oval(self, cx, cy, rx, ry=None, width=7, color=INK, fillc=None):
         r = skia.Rect.MakeLTRB(cx - rx, cy - (ry or rx), cx + rx, cy + (ry or rx))
         if fillc is not None:
             self.c.drawOval(r, fill(fillc))
         if width:
-            self.c.drawPath(skia.Path().addOval(r), ink(width, color, self.seed))
+            self.c.drawPath(skia.Path().addOval(r), ink(width, color, self.seed, self.rough))
 
     def rect(self, x, y, w, h, r=14, width=7, color=INK, fillc=None):
         rr = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r)
         if fillc is not None:
             self.c.drawRRect(rr, fill(fillc))
         if width:
-            self.c.drawPath(skia.Path().addRRect(rr), ink(width, color, self.seed))
+            self.c.drawPath(skia.Path().addRRect(rr), ink(width, color, self.seed, self.rough))
 
     def text(self, s, x, y, size, color=INK, weight="Bold", align="center"):
         f = font(size, weight)
@@ -153,6 +153,73 @@ def paper(c):
         c.drawLine(x, 0, x, H, p)
     for y in range(0, H + 1, 90):
         c.drawLine(0, y, W, y, p)
+
+
+# ---------------------------------------------------------------- newsroom kit
+NAVY, NAVY2, GLASS = 0xFF0A1024, 0xFF172A5E, 0xFF121B3A
+_bg = {}
+
+
+def _shader(x0, y0, x1, y1, colors, pos=None):
+    return skia.GradientShader.MakeLinear([(x0, y0), (x1, y1)], colors, pos)
+
+
+def gradient_rect(c, x, y, w, h, r, c1, c2, horizontal=False):
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(_shader(x, y, x + (w if horizontal else 0), y + (0 if horizontal else h), [c1, c2]))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r), p)
+
+
+def shadow(c, x, y, w, h, r=28, blur=22, dy=14, color=0x77000000):
+    p = skia.Paint(Color=color, AntiAlias=True)
+    p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y + dy, w, h), r, r), p)
+
+
+def glow(c, x, y, r, color, alpha=0x66):
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(skia.GradientShader.MakeRadial((x, y), r, [(color & 0xFFFFFF) | alpha << 24, color & 0xFFFFFF], [0, 1]))
+    c.drawCircle(x, y, r, p)
+
+
+def backdrop(c, accent, t=0.0, width=W, height=H):
+    """Deep navy studio background with a soft accent glow that drifts slowly."""
+    key = (accent, width, height)
+    if key not in _bg:
+        s = skia.Surface(width, height)
+        with s as k:
+            p = skia.Paint()
+            p.setShader(_shader(0, 0, width * .35, height, [NAVY2, NAVY, 0xFF060A18], [0, .55, 1]))
+            k.drawRect(skia.Rect.MakeWH(width, height), p)
+            lp = skia.Paint(Color=0x0DFFFFFF, StrokeWidth=2, AntiAlias=True)
+            for i in range(-height, width, 120):
+                k.drawLine(i, 0, i + height * .6, height, lp)
+            dp = skia.Paint(Color=0x14FFFFFF, AntiAlias=True)
+            for gx in range(60, width, 120):
+                for gy in range(60, height, 120):
+                    k.drawCircle(gx, gy, 3, dp)
+            glow(k, width * .95, height * .08, 620, accent, 0x55)
+            glow(k, width * .02, height * .86, 560, COBALT if accent != COBALT else MARIGOLD, 0x33)
+        _bg[key] = s.makeImageSnapshot()
+    c.drawImage(_bg[key], 0, 0)
+    glow(c, width * (.5 + .3 * math.sin(t * .35)), height * (.45 + .1 * math.cos(t * .3)), 420, accent, 0x1E)
+
+
+def mini_mark(pen, x, y, size):
+    """Brand badge: the Chandigarh sector grid, drawn from simple squares."""
+    g = size / 3
+    cols = (COBALT, WHITE, BRICK, WHITE, MARIGOLD, WHITE, LEAF, WHITE, COBALT)
+    pen.rect(x - size * .12, y - size * .12, size * 1.24, size * 1.24, size * .24, 0, fillc=0xFF0E1736)
+    for i, col in enumerate(cols):
+        pen.rect(x + (i % 3) * g + g * .08, y + (i // 3) * g + g * .08, g * .84, g * .84, g * .22, 0, fillc=col)
+
+
+def pill(pen, x, y, h, text, size, bg, fg=WHITE, weight="SemiBold", padx=28, align="left"):
+    w = font(size, weight).measureText(text) + 2 * padx
+    x = x - w if align == "right" else x
+    pen.rect(x, y, w, h, h / 2, 0, fillc=bg)
+    pen.text(text, x + padx, y + h / 2 + size * .36, size, fg, weight, "left")
+    return w
 
 
 # ---------------------------------------------------------------- the host
@@ -274,21 +341,25 @@ def lake(p, t):
 
 
 def rock_garden(p, t):
-    p.rect(360, -330, 680, 330, 26, 7, fillc=SAND)
+    """Mosaic wall with an arched gateway and stacked-stone sculptures."""
+    p.rect(360, -360, 700, 360, 26, 7, fillc=SAND)
     for i in range(9):
         for j in range(4):
             if (i + j) % 2 == 0:
-                p.rect(384 + i * 72, -308 + j * 76, 46, 46, 8, 0, fillc=(BRICK, COBALT, LEAF, MARIGOLD, WHITE)[(i * 2 + j) % 5])
-    for k, x in enumerate((470, 640, 810, 960)):
-        h = pop(t, .15 + k * .14)
-        with p.scaled(x, 0, h):
-            hop = abs(math.sin(t * 2.4 + k)) * 8
-            p.poly([(x - 44, 0), (x - 28, -170 - hop), (x + 28, -170 - hop), (x + 44, 0)], 7, close=True, fillc=(COBALT, MARIGOLD, LEAF, BRICK)[k])
-            p.oval(x, -212 - hop, 40, 44, 7, fillc=WHITE)
-            p.oval(x - 13, -216 - hop, 5, 7, 0, fillc=INK)
-            p.oval(x + 13, -216 - hop, 5, 7, 0, fillc=INK)
-            p.poly([(x - 34, -120 - hop), (x - 74, -170 - hop)], 7)
-            p.poly([(x + 34, -120 - hop), (x + 74, -170 - hop)], 7)
+                k = pop(t, .03 * (i + j))
+                with p.scaled(405 + i * 72, -330 + j * 76, k):
+                    p.rect(384 + i * 72, -340 + j * 76, 46, 46, 8, 0, fillc=(BRICK, COBALT, LEAF, MARIGOLD, WHITE)[(i * 2 + j) % 5])
+    a = skia.Path().moveTo(560, 0).lineTo(560, -170).quadTo(710, -330, 860, -170).lineTo(860, 0).close()
+    p.c.drawPath(a, fill(0xFF8E6A4A))
+    p.c.drawPath(a, ink(7, INK, p.seed, p.rough))
+    inner = skia.Path().moveTo(600, 0).lineTo(600, -160).quadTo(710, -276, 820, -160).lineTo(820, 0).close()
+    p.c.drawPath(inner, fill(0xFF2B2F52))
+    for k, (x, h) in enumerate(((440, 150), (980, 190))):
+        g = pop(t, .2 + k * .2)
+        with p.scaled(x, 0, g):
+            for n, (w, ht, col) in enumerate(((120, 54, 0xFFA9ACB8), (90, 48, 0xFFC5C8D2), (60, 44, 0xFFE0E2E9))):
+                y = -sum(q[1] for q in ((120, 54), (90, 48), (60, 44))[:n]) - ht
+                p.rect(x - w / 2, y + 2 - (h - 150) * 0, w, ht, 20, 6, fillc=col)
 
 
 def museum(p, t):

@@ -50,7 +50,7 @@ def full_caption(item):
     tags = list(dict.fromkeys(t for t in [*s["hashtags"], *LOCAL_TAGS] if t))[:6]
     text = s["caption"]
     if "follow" not in text.lower():
-        text += f"\n\nSave karo, dost ko bhejo, aur aisi local updates ke liye @{config('settings')['expected_accounts']['instagram'][0]} follow karo."
+        text += f"\n\nSave this, send it to a friend, and follow @{config('settings')['expected_accounts']['instagram'][0]} for daily Chandigarh, Mohali and Panchkula updates."
     return f"{text}\n\nLocation: Chandigarh, India\n\n{' '.join(tags)}\n\n{item['ref']}"
 
 
@@ -89,26 +89,72 @@ def make(script, run, folder=None):
 
 def issue_body(item):
     s, m = item["script"], item["media"]
-    rows = "\n".join(f"| {i} | {x['text']} | {x['head']} |" for i, x in enumerate(s["lines"], 1))
+    rows = "\n".join(f"| {i} | {x['text']} | {x['say']} | {x['head']} |" for i, x in enumerate(s["lines"], 1))
     srcs = "\n".join(f"- [{x['label']}]({x['url']}), checked {x['checked_at'][:10]}" for x in s["sources"])
     flags = "\n".join(f"- {f}" for f in item["review_flags"]) or "- none"
     return (f"**[Watch the reel]({asset_url(m['video'])})** ({m['seconds']} s) · [cover]({asset_url(m['cover'])}) · [story]({asset_url(m['story'])})\n\n"
             f"![cover]({asset_url(m['cover'])})\n\n### Nothing to do\nIt posts by itself. To stop it, add the label **rejected** before its time.\n\n"
-            f"### Caption\n```\n{full_caption(item)}\n```\n### Script\n| # | Narration | On screen |\n|---|---|---|\n{rows}\n\n### Sources\n{srcs}\n\n### Check these first\n{flags}\n\n"
+            f"### Caption\n```\n{full_caption(item)}\n```\n### Script\n| # | Subtitle (English) | Voice-over (Hindi) | Heading |\n|---|---|---|---|\n{rows}\n\n### Sources\n{srcs}\n\n### Check these first\n{flags}\n\n"
             f"Pillar: {s['pillar_label']} · Voice: {m['voice']} · Item: `{item['id']}`")
 
 
+def today():
+    return now().date().isoformat()
+
+
+def news_state():
+    """How many production runs have looked for news today, and whether a story came out of them."""
+    s = load("news-state.json", {})
+    return s if s.get("date") == today() else {"date": today(), "attempts": 0, "made": False}
+
+
+def covered_today():
+    """Something has already gone out today, or today's news reel is made and waiting to go."""
+    return any((i.get("published_at") or "")[:10] == today() or (i["script"].get("kind") == "story" and i["created"][:10] == today()
+               and i["status"] in (*OPEN, "published", "partial")) for i in items())
+
+
+def news_closed():
+    """Evergreen reels may post only once the day's news attempts are over (or it is late), so news always has the first chance."""
+    cfg = config("settings")["stories"]
+    h, m = map(int, cfg["news_cutoff"].split(":"))
+    return news_state()["attempts"] >= cfg["news_attempts"] or now() >= now().replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def expire_stale_news(run):
+    """News that missed its day is dropped, never posted late."""
+    for i in items():
+        s = i["script"]
+        if i["status"] in ("awaiting_approval", "approved") and s.get("kind") == "story" and s.get("expires_at") and parse_dt(s["expires_at"]) < now():
+            i.update(status="expired", why=["the news is too old to post"])
+            put(i)
+            run.note(f"{i['id']} expired unposted: the news is too old")
+            if i["issue"]:
+                gh("issue", "comment", str(i["issue"]), "--body", "This news was not posted in time, so it expired instead of going out late.", check=False)
+                gh("issue", "close", str(i["issue"]), check=False)
+
+
 def produce(run, count=1):
-    picks = []
+    """Today's news first. Evergreen reels are made only when the last news attempt of the day found nothing."""
+    cfg, picks = config("settings"), []
+    if covered_today():
+        return run.skip("today already has a post or a news reel, nothing to make")
+    st = news_state()
+    st["attempts"] += 1
+    save("news-state.json", st)
     if stories.available():
         try:
             picks = stories.daily(run)
         except Exception as e:
             run.error(f"story writer: {type(e).__name__}: {e}")
-        if picks and (config("settings")["mode"] == "auto" or any(not writer.sensitive(s) for s in picks)):
+        if picks and (cfg["mode"] == "auto" or any(not writer.sensitive(s) for s in picks)):
             count = 0
     else:
-        run.note("no writing model today, so only built-in ideas can be used")
+        run.note("no writing model today, so no news can be written")
+    if picks:
+        save("news-state.json", {**st, "made": True})
+    elif st["attempts"] < cfg["stories"]["news_attempts"]:
+        return run.skip(f"no usable news yet (attempt {st['attempts']} of {cfg['stories']['news_attempts']}); the next run tries again")
     waiting = sum(i["status"] in OPEN for i in items())
     count = min(count, config("settings")["queue_target"] - waiting)
     if count <= 0 and not picks:
@@ -139,7 +185,7 @@ def produce(run, count=1):
             schedule(item)
             if item["issue"]:
                 gh("issue", "edit", str(item["issue"]), "--remove-label", "awaiting-approval", check=False)
-                gh("issue", "comment", str(item["issue"]), "--body", f"Passed the fact gates. Posts by itself after {item['scheduled_at'][:16].replace('T', ' ')} IST. Add the label **rejected** to stop it.", check=False)
+                gh("issue", "comment", str(item["issue"]), "--body", ("Passed the fact gates. Posting right away." if parse_dt(item["scheduled_at"]) <= now() + timedelta(minutes=5) else f"Passed the fact gates. Posts by itself after {item['scheduled_at'][:16].replace('T', ' ')} IST.") + " Add the label **rejected** to stop it.", check=False)
         put(item)
         hist = load("history.json", [])
         save("history.json", hist + [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "sha256": media["sha256"], "created": iso()}])
@@ -149,28 +195,29 @@ def produce(run, count=1):
 # ---------------------------------------------------------------- approve
 def schedule(item, start=None):
     """Next free day, rotating through the test windows so they can be compared fairly.
-    A news story goes out in the very next window; an evergreen reel in its place moves back."""
+    A news story goes out right now; an evergreen reel in its place moves back."""
     cfg, start = config("settings"), start or now()
     others = [i for i in items() if i["id"] != item["id"] and i.get("scheduled_at")]
     per_day = Counter(i["scheduled_at"][:10] for i in others if i["status"] in (*OPEN, "published"))
     h, m = map(int, cfg["slots"][len(others) % len(cfg["slots"])].split(":"))
     day = start.date()
     if item["script"].get("kind") == "story":
-        for n in range(2):
-            for slot in cfg["slots"]:
-                hh, mm = map(int, slot.split(":"))
-                at = datetime(day.year, day.month, day.day, hh, mm, tzinfo=IST) + timedelta(days=n)
-                same_day = [i for i in others if i["scheduled_at"][:10] == at.date().isoformat() and i["status"] in (*OPEN, "published")]
-                if at <= start or any(i["status"] != "approved" or i["script"].get("kind") == "story" for i in same_day):
-                    continue
-                item.update(status="approved", approved_at=iso(), scheduled_at=iso(at))
-                put(item)
-                for i in same_day:
-                    i["scheduled_at"] = None
-                    put(i)
-                    schedule(i, datetime(at.year, at.month, at.day, 23, 59, tzinfo=IST))
-                    put(i)
-                return
+        # News goes out the moment it is made. If today already has its post, it takes the first slot tomorrow.
+        today_ = start.date().isoformat()
+        busy = any((i.get("published_at") or "")[:10] == today_ or (i["scheduled_at"][:10] == today_ and i["status"] in OPEN and i["script"].get("kind") == "story") for i in others)
+        tomorrow = day + timedelta(days=1)
+        for at in [start] if not busy else [datetime(tomorrow.year, tomorrow.month, tomorrow.day, *map(int, s.split(":")), tzinfo=IST) for s in cfg["slots"]]:
+            same_day = [i for i in others if i["scheduled_at"][:10] == at.date().isoformat() and i["status"] in (*OPEN, "published")]
+            if any(i["status"] != "approved" or i["script"].get("kind") == "story" for i in same_day):
+                continue
+            item.update(status="approved", approved_at=iso(), scheduled_at=iso(at))
+            put(item)
+            for i in same_day:
+                i["scheduled_at"] = None
+                put(i)
+                schedule(i, datetime(at.year, at.month, at.day, 23, 59, tzinfo=IST))
+                put(i)
+            return
     while True:
         at = datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
         if at > start and per_day[day.isoformat()] < cfg["max_posts_per_day"]:
@@ -221,7 +268,7 @@ def refresh_facts(item):
 def due(at=None, force=False):
     at = at or now()
     ready = [i for i in items() if i["status"] in ("approved", "publishing") and (force or parse_dt(i["scheduled_at"]) <= at)]
-    return sorted(ready, key=lambda i: (i["status"] != "publishing", i["scheduled_at"]))
+    return sorted(ready, key=lambda i: (i["status"] != "publishing", i["script"].get("kind") != "story", i["scheduled_at"]))
 
 
 def post_stories(run, meta, item, video):
@@ -252,7 +299,8 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
     cfg = config("settings")
     if not cfg["publishing_enabled"]:
         return run.skip("publishing_enabled is false in config/settings.yml")
-    ready, recent = due(force=force), iso(now() - timedelta(hours=20))
+    expire_stale_news(run)
+    ready, recent = [i for i in due(force=force) if force or i["status"] == "publishing" or i["script"].get("kind") == "story" or news_closed()], iso(now() - timedelta(hours=20))
     no_story = [i for i in items() if cfg.get("post_story") and i["status"] == "published" and i["published_at"] > recent
                 and any(not p.get("story") and p.get("story_tries", 0) < 3 for p in i["platforms"].values())]
     if not ready and not no_story:
@@ -393,8 +441,8 @@ RULES = [("abuse", r"\b(idiot|stupid|bakwas|gandu|chutiya|bc|mc)\b"), ("spam", r
          ("complaint", r"\b(wrong|galat|fake|misleading|refund|scam|worst)\b"), ("safety", r"\b(accident|unsafe|harass|stolen|emergency)\b"),
          ("collaboration", r"\b(collab|promotion|promote|paid|sponsor|business enquiry)\b"), ("price", r"\b(price|kitne|cost|ticket|charges|fees?|rate)\b|₹"),
          ("event", r"\b(kab|when|date|time|timing|event|concert)\b"), ("recommendation", r"\b(suggest|recommend|best|kahan|where|jagah|place|cafe)\b")]
-DRAFT = {"price": "Price caption mein likha hai, checking date ke saath. Jaane se pehle official page dekh lena.", "event": "Date aur time caption mein hai. Booking se pehle ticket page confirm kar lena.",
-         "recommendation": "Kis area mein aur kitne logon ke liye? Agle plan mein daal dete hain.", "collaboration": "Thanks! Details DM kar do. Paid posts hum hamesha clearly label karte hain.", "general": "Shukriya! Aur kya cover karein?"}
+DRAFT = {"price": "The price is in the caption, with the date we checked it. Please look at the official page before you go.", "event": "The date and time are in the caption. Please confirm on the ticket page before booking.",
+         "recommendation": "Which area, and for how many people? We will add it to a coming plan.", "collaboration": "Thanks! Please send the details by DM. We always label paid posts clearly.", "general": "Thank you! What else should we cover?"}
 ESCALATE = {"abuse", "complaint", "safety"}
 
 

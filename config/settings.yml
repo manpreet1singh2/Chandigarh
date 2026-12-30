@@ -13,19 +13,24 @@ expected_accounts:              # publishing refuses every account not listed he
   instagram: [update24chandigarh]
   facebook: ["Update24 Chandigarh"]
 stories:                        # the daily story from real local news
-  max_age_days: 4
-  shelf_life_days: 3
-  max_topics: 4                 # topics tried per day
+  max_age_days: 2               # only the newest news is considered
+  shelf_life_hours: 30          # news that has not gone out by then expires instead of posting late
+  news_attempts: 2              # production runs a day that try to find news (second run is cheap if the first posted)
+  news_cutoff: "19:00"           # IST: evergreen reels may post only after the news attempts are over, or after this time
+  max_topics: 4                 # topics tried per run
   attempts: 3                   # drafts per topic
   max_minutes: 90               # no new topic is started after this
   min_useful: 3                 # out of 5
   max_article_chars: 5500
-  trusted_publishers: [hindustantimes.com, timesofindia.indiatimes.com, tribuneindia.com, indianexpress.com]
+  trusted_publishers: [hindustantimes.com, timesofindia.indiatimes.com, yespunjab.com, chandigarhbytes.com]
 monthly_budget_usd: 0           # paid language models are never called at 0
 llm:
   model: openrouter/free
 voice:
-  engines: [kokoro]             # use [voxcpm, kokoro] where VoxCPM2 is installed
+  engines: [edge, kokoro]       # edge-tts first (clear Hindi), kokoro offline fallback; add voxcpm first where installed
+  edge_voice: hi-IN-SwaraNeural
+  edge_retries: 3
+  edge_timeout: 40
   kokoro_voice: hm_omega
   speed: 1.0
   voxcpm_steps: 10

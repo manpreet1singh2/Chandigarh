@@ -11,10 +11,10 @@ places:
     price: 30
     hours: 9 AM to 6 PM
     hours_say: सर्दियों में सुबह 9 से शाम 6 बजे तक खुला रहता है।
-    hours_text: Sardiyon mein subah 9 se shaam 6 baje tak khula rehta hai.
-    why: Bangles, tiles aur purane saamaan se bani moortiyan, ek poore garden mein.
+    hours_text: Open 9 AM to 6 PM in winter.
+    why: Sculptures made from bangles, tiles and scrap, across one huge garden.
     why_say: चूड़ियों, टाइल्स और पुराने सामान से बनी मूर्तियाँ, एक पूरे गार्डन में।
-    why_head: Kabaad se kamaal
+    why_head: Art from scrap
     tag: "#RockGarden"
     evidence: ["Rs. 30", "9:00 AM to 6:00 PM", "Uttar Marg"]
     source: {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/rock-garden"}
@@ -27,10 +27,10 @@ places:
     price: 0
     hours: 5 AM to 9 PM
     hours_say: रोज़ सुबह 5 से रात 9 बजे तक।
-    hours_text: Roz subah 5 se raat 9 baje tak.
-    why: Sardiyon mein yahan migratory birds aate hain.
+    hours_text: Open daily, 5 AM to 9 PM.
+    why: Migratory birds visit here in winter.
     why_say: सर्दियों में यहाँ दूर देश के पंछी आते हैं।
-    why_head: Winter ke mehmaan
+    why_head: Winter visitors
     tag: "#SukhnaLake"
     evidence: ["5:00 AM to 9:00 PM", "Migratory Birds"]
     source: {label: Chandigarh Tourism, url: "https://chandigarhtourism.gov.in/sukhna-lake"}
@@ -41,9 +41,9 @@ places:
     cluster: centre
     art: museum
     price: 10
-    why: Gandhara sculptures aur miniature paintings ka collection.
+    why: A collection of Gandhara sculptures and miniature paintings.
     why_say: गांधार की मूर्तियाँ और मिनिएचर पेंटिंग्स, एक ही छत के नीचे।
-    why_head: Art, bina bheed ke
+    why_head: Art without the crowds
     tag: "#ChandigarhMuseum"
     evidence: ["Govt. Museum and Art Gallery Entry- Rs.10"]
     source: *pocket
@@ -54,9 +54,9 @@ places:
     cluster: centre
     art: sectors
     price: 10
-    why: Chandigarh plan kaise hua, uski kahani yahan milegi.
+    why: The story of how Chandigarh was planned.
     why_say: चंडीगढ़ प्लान कैसे हुआ, उसकी कहानी यहाँ मिलेगी।
-    why_head: Sheher ka blueprint
+    why_head: The city's blueprint
     tag: "#LeCorbusier"
     evidence: ["Chandigarh Architecture Museum Entry- Rs.10"]
     source: *pocket
@@ -67,9 +67,9 @@ places:
     cluster: centre
     art: museum
     price: 10
-    why: Alag alag deshon ki gudiya, ek hi jagah.
+    why: Dolls from many countries in one place.
     why_say: अलग अलग देशों की गुड़िया, एक ही जगह।
-    why_head: Bachpan wapas
+    why_head: Back to childhood
     tag: "#ChandigarhWithKids"
     evidence: ["International Dolls Museum Entry- Rs.10"]
     source: *pocket
@@ -80,9 +80,9 @@ places:
     cluster: centre
     art: sectors
     price: 20
-    why: Jis team ne Chandigarh banaya, unka purana office.
+    why: The old office of the team that planned Chandigarh.
     why_say: जिस टीम ने चंडीगढ़ बनाया, उनका पुराना ऑफ़िस।
-    why_head: Jahan plan bana
+    why_head: Where it was planned
     tag: "#LeCorbusier"
     evidence: ["Le Corbusier Centre"]
     source: *pocket
@@ -93,9 +93,9 @@ places:
     cluster: north
     art: garden
     price: 0
-    why: Garden ke beech, shaheedon ki yaad mein.
+    why: A memorial to martyrs, set inside a garden.
     why_say: गार्डन के बीच, शहीदों की याद में।
-    why_head: Thoda ruk kar dekho
+    why_head: Pause and take it in
     tag: "#ChandigarhWarMemorial"
     evidence: ["War Memorial"]
     source: *pocket

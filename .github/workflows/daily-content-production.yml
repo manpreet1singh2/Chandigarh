@@ -1,10 +1,12 @@
 name: Daily content production
 on:
-  schedule: [{cron: "7 3 * * *"}]    # 8:37 AM IST
+  # Two news attempts a day. GitHub starts scheduled runs hours late, so both have wide margins:
+  # 7:17 AM IST (found nothing or posted? the 12:43 PM run then does nothing), and 12:43 PM IST as the safety net.
+  schedule: [{cron: "47 1 * * *"}, {cron: "13 7 * * *"}]
   workflow_dispatch:
     inputs:
       count: {description: How many reels, default: "1"}
-      engine: {description: Voice, type: choice, options: [kokoro, voxcpm], default: kokoro}
+      engine: {description: Voice, type: choice, options: [edge, kokoro, voxcpm], default: edge}
 permissions: {contents: write, issues: write}
 concurrency: {group: tricity-state, queue: max}  # a waiting approval is never dropped
 jobs:
@@ -14,14 +16,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: {ref: main}  # the newest state, even if this run waited in the queue
-      - uses: ./.github/actions/tricity
+      - id: gate   # nothing to install if today already has its news or its post
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo needed=true >> "$GITHUB_OUTPUT"; else python3 -m tricity.needed >> "$GITHUB_OUTPUT"; fi
+      - if: steps.gate.outputs.needed == 'true'
+        uses: ./.github/actions/tricity
         env:
           GH_TOKEN: ${{ github.token }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN || secrets.META_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           COUNT: ${{ inputs.count || '1' }}
         with:
           media: "true"
-          engine: ${{ inputs.engine || vars.VOICE_ENGINE || 'kokoro' }}
+          engine: ${{ inputs.engine || vars.VOICE_ENGINE || 'edge' }}
           writer: gemma4:12b
-          run: python -m tricity produce --count "$COUNT"
+          run: |
+            python -m tricity discover || true
+            rc=0
+            python -m tricity produce --count "$COUNT" || rc=$?
+            python -m tricity publish   # the news goes out the day it is made
+            exit $rc

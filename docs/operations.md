@@ -1,11 +1,19 @@
 # How it works
 
-`discover.py` finds leads and events > `stories.py` writes a story from today's best topic, or `writer.py` uses a built-in idea if none passes > `voice.py` and `render.py` make the reel > `quality.py` checks the file > `ops.py` queues, publishes and reports, using `meta.py` for the official Graph API. State lives in `data/`, video files in the `reels` release.
+`discover.py` finds leads and events > `stories.py` writes an English story from today's best news and translates each line to Hindi for the voice-over, or `writer.py` uses a built-in idea if no news could be made > `voice.py` and `render.py` make the reel > `quality.py` checks the file > `ops.py` queues, publishes and reports, using `meta.py` for the official Graph API. State lives in `data/`, video files in the `reels` release.
+
+## Every day, with no one touching it
+1. 7:17 AM IST: the production workflow reads the feeds, ranks leads (newest first, then how many publishers ran the story, then the topic), writes and checks the best one, renders it, schedules it for now and publishes it in the same run.
+2. 12:43 PM IST: a second run. A cheap check (`python3 -m tricity.needed`, no install) says whether today already has a post or a news reel; if so the run ends in seconds. Otherwise it tries again, and only if that finds nothing too does it make an evergreen reel.
+3. The publishing workflow runs every 30 minutes. News goes first. Evergreen reels are held until both news attempts are over (or 7 PM IST), so they post only on days when no news could be made. `max_posts_per_day` still applies.
+4. News not posted within `shelf_life_hours` (30) expires instead of going out stale. Run state is in `data/news-state.json`.
+Subtitles, headings, chips, cover title and caption are English; the voice-over (`say`) is Hindi in Devanagari. Blocked topics (crime, accident, politics, health, legal, sponsored) are skipped by title, as before.
 
 ## Rules the code enforces
 - A story is written only from the article it cites. A number or name that is not in the article blocks it, and so does a sentence copied from it.
 - A second model pass looks for unsupported claims. Rejected topics are in `data/story-rejects.json`, the reasons in `data/runs.json`.
-- A story from a publisher in `trusted_publishers` can post by itself. One from any other single source waits for your approval.
+- In `mode: auto` every story that passes the gates posts by itself. In other modes, a story from a publisher in `trusted_publishers` can post by itself and one from any other single source waits for your approval.
+- Each English line is translated to Hindi on its own terms: a translation that has Latin letters, a changed number or a very different length is asked again, then line by line.
 - An event counts as corroborated when two separate sites list the same date. One listing is flagged for you. Conflicting times or prices are left out.
 - Places in `config/places.yml` are used only while their facts are still printed on the official page.
 - Any number in a script that is not in its fact list blocks the script.
@@ -21,6 +29,7 @@
 | Add a place | `config/places.yml`, with an official page and the exact words to look for |
 | Use VoxCPM2 voice every day | repository variable `VOICE_ENGINE` = `voxcpm` (much slower) |
 | What counts as a good topic | `story_topics` in `config/sources.yml` |
+| News attempts a day, expiry, evergreen cut-off | `stories.news_attempts`, `shelf_life_hours`, `news_cutoff` in `config/settings.yml`, and the two crons in `daily-content-production.yml` |
 | Which publishers can post without you | `trusted_publishers` in `config/settings.yml` |
 | The writing model | `writer:` in `daily-content-production.yml` |
 
@@ -38,4 +47,4 @@
 | "official page has changed" | Open the page, correct `config/places.yml` |
 | Reel is "held back" | Read the reason on its issue, fix it, then remove and re-add `approved` |
 | Instagram worked, Facebook failed | Nothing. The next run sends only the missing one |
-| A feed fails every day | Replace it in `config/sources.yml` |
+| A feed fails every day | Replace it in `config/sources.yml`. Check its `robots.txt` first: Tribune and Indian Express are not used |
