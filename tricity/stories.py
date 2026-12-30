@@ -395,6 +395,60 @@ def daily(run):
     return picks
 
 
+def bulletin(run):
+    """When no full story could be written: the newest verified headlines, each credited, word for word.
+    Verified means a trusted publisher, or a second publisher ran the same news. Returns a list with one script, or none."""
+    cfg = config("settings")["stories"]
+    picks = []
+    for x in ranked(load("discoveries.json", [])):
+        title = re.sub(r"\s+[|\u2013-]\s+[^|\u2013-]{3,30}$", "", x["title"]).strip().rstrip(".")
+        if not (trusted(x) or x.get("also_reported_by")) or not fresh(x, 1.5) or len(title) > 110 or re.search(r"[\u0900-\u097F]", title):
+            continue
+        if any(w in title.lower() for w in config("settings")["banned_phrases"]) or any(same_story(x, o) for o, _ in picks):
+            continue
+        picks.append((x, title))
+        if len(picks) == 3:
+            break
+    if not picks:
+        run.note("no verified headline is new enough for a bulletin")
+        return []
+    n = len(picks)
+
+    def line(text, head, label, art, action="talk", chip=None):
+        return {"text": text, "head": head, "label": label, "art": art, "action": action, "mood": "happy", **({"chip": chip} if chip else {})}
+
+    lines = [line("Here is the latest news from Chandigarh Tricity.", "Latest headlines", "TODAY", "city_map", "wave")]
+    lines += [line(f"{t}.", x["location"][:30], "HEADLINE", art_for(t), "point", x["source"][:26]) for x, t in picks]
+    if n == 1:
+        lines.append(line(f"The full report is with {picks[0][0]['source']}.", "Read more", "SOURCE", "document", "hold"))
+    lines.append(line("Which of these matters to you? Tell us in the comments." if n > 1 else "What do you think? Tell us in the comments.",
+                      "Your view", "YOUR VIEW", "phone", "think"))
+    try:
+        for x, say in zip(lines, spoken([x["text"] for x in lines], run)):
+            x["say"] = say
+    except (NoModel, HttpError, KeyError, TypeError, ValueError, IndexError) as e:
+        run.note(f"bulletin narration failed: {type(e).__name__}")
+        return []
+    credits = "\n".join(f"- {t} ({x['source']})" for x, t in picks)
+    day = now().date().isoformat()
+    s = {"id": f"story-bulletin-{day}", "pillar": "updates", "kind": "story", "title": f"Tricity headlines {day}", "cover_title": "Today in Tricity",
+         "lines": lines, "hashtags": writer._tags("#ChandigarhNews"),
+         "caption": f"Latest from Chandigarh, Mohali and Panchkula:\n{credits}\n\nWhich one matters to you?\n"
+                    f"Follow @{config('settings')['expected_accounts']['instagram'][0]} for daily Tricity news."}
+    facts = [t for _, t in picks] + [x["source"] for x, _ in picks] + ["24"]  # the page name
+    srcs = [{"label": x["source"], "url": x["source_url"], "checked_at": iso()} for x, _ in picks]
+    s = writer._finish(s, facts, srcs, iso(now() + timedelta(hours=cfg["shelf_life_hours"])))
+    bad = writer.check(s)
+    if bad:
+        run.note(f"bulletin rejected: {'; '.join(bad)[:200]}")
+        return []
+    for x, _ in picks:  # used: twice marks a topic as done
+        save_reject(f"story-{x['id']}")
+        save_reject(f"story-{x['id']}")
+    run.note(f"headlines bulletin ready with {n} verified headline(s)")
+    return [s]
+
+
 def save_reject(sid):
     from .core import save
     save("story-rejects.json", (load("story-rejects.json", []) + [sid])[-300:])

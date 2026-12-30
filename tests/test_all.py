@@ -922,3 +922,18 @@ def test_a_guide_that_fails_to_render_is_replaced_by_another_one(monkeypatch):
         with core.Run("produce") as run:
             ops.produce(run)
     assert len(tried) == 2 and tried[0] != tried[1] and ops.items() == []   # two tries, then it stops for the day
+
+
+def test_verified_headlines_stand_in_before_any_guide(monkeypatch):
+    from tricity import stories
+    monkeypatch.setattr(stories, "spoken", lambda texts, run: ["यह " * len(t.split()) + " ".join(sorted(writer.numbers(t))) for t in texts])
+    core.save("discoveries.json", [lead()])
+    s = stories.bulletin(core.Run("t"))[0]
+    assert s["kind"] == "story" and writer.check(s) == [] and "Hindustan Times" in s["caption"]
+    assert stories.bulletin(core.Run("t")) == []  # the same headline is not repeated
+
+
+def test_unverified_headlines_are_not_read_out():
+    from tricity import stories
+    core.save("discoveries.json", [lead(url="https://someblog.test/a", source="Some Blog")])
+    assert stories.bulletin(core.Run("t")) == []

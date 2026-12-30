@@ -161,6 +161,12 @@ def produce(run, count=1):
             count = 0
     else:
         run.note("no writing model today, so no news can be written")
+    if not picks and news_closed() and stories.available():  # real news, even unwritten, comes before any guide
+        try:
+            picks = stories.bulletin(run)
+        except Exception as e:
+            run.error(f"headlines bulletin: {type(e).__name__}: {e}")
+        count = 0 if picks else count
     if picks:
         save("news-state.json", {**st, "made": True})
     elif not news_closed():
