@@ -11,6 +11,14 @@ feeds:
   - {name: Bing News Chandigarh, url: "https://www.bing.com/news/search?q=Chandigarh&format=rss", unwrap: true, optional: true}
   - {name: Bing News Mohali, url: "https://www.bing.com/news/search?q=Mohali&format=rss", unwrap: true, optional: true}
   - {name: Bing News Panchkula, url: "https://www.bing.com/news/search?q=Panchkula&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Zirakpur, url: "https://www.bing.com/news/search?q=Zirakpur&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Kharar, url: "https://www.bing.com/news/search?q=Kharar&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Traffic, url: "https://www.bing.com/news/search?q=Chandigarh+traffic&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Weather, url: "https://www.bing.com/news/search?q=Chandigarh+weather&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Administration, url: "https://www.bing.com/news/search?q=Chandigarh+administration&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Airport, url: "https://www.bing.com/news/search?q=Chandigarh+airport&format=rss", unwrap: true, optional: true}
+  - {name: Bing News PGIMER, url: "https://www.bing.com/news/search?q=PGIMER&format=rss", unwrap: true, optional: true}
+  - {name: Bing News Panjab University, url: "https://www.bing.com/news/search?q=Panjab+University&format=rss", unwrap: true, optional: true}
   - {name: GDELT, url: "https://api.gdeltproject.org/api/v2/doc/doc?query=(Chandigarh%20OR%20Mohali%20OR%20Panchkula)%20sourcelang:english&mode=artlist&format=rss&timespan=1d&maxrecords=75", signal_only: true, optional: true}
   - {name: Hindustan Times Chandigarh, url: "https://www.hindustantimes.com/feeds/rss/cities/chandigarh-news/rssfeed.xml", trusted: true}
   - {name: The Hindu Punjab, url: "https://www.thehindu.com/news/national/punjab/feeder/default.rss", trusted: true}
