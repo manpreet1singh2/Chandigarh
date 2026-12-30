@@ -415,5 +415,18 @@
   ],
   "errors": [],
   "finished": "2026-12-30T16:21:49+05:30"
+ },
+ {
+  "workflow": "approve",
+  "status": "completed",
+  "started": "2026-12-30T18:54:31+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad: Approved. Scheduled for 2026-12-30 20:30 IST."
+  ],
+  "errors": [],
+  "finished": "2026-12-30T18:54:33+05:30"
  }
 ]
