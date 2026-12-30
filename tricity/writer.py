@@ -224,7 +224,7 @@ def candidates():
     return out
 
 
-REUSE_DAYS = 45
+REUSE_DAYS = 21
 
 
 def choose(run, count=1):

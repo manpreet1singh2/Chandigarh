@@ -43,7 +43,7 @@ Rules:
 Style example of two lines: {"text": "Shaam ko Rock Garden ka plan hai? Pehle time dekh lo.", "head": "Ruko, time dekho", "art": "rock_garden", "action": "shrug", "chip": ""}, {"text": "Sardiyon mein garden shaam 6 baje band ho jaata hai.", "head": "6 PM par band", "art": "clock", "action": "point", "chip": "9 AM to 6 PM"}"""
 CHECK = """TASK: you are a strict fact-checker. Compare the SCRIPT with the ARTICLE. In "unsupported" list each statement that the ARTICLE does not support or that would give a viewer wrong information: a wrong or missing number, date, place, rule, cause or consequence, or a temporary rule shown as permanent. Give the number of the line, or 0 for the caption. Rewording, translation and synonyms are fine, and so is leaving a detail out unless that makes the line wrong. Questions, imagined everyday situations and general advice such as "check before you go" are not statements to list.
 "sensitive" is true if the topic is crime, death, injury, politics, religion, health, a court case, or accuses a named person. "useful" is 1 to 5: how much this helps an ordinary resident this week."""
-SPEAK = """TASK: write these Roman Hinglish lines in Devanagari script for a voice-over. Keep every word, the order and the meaning. English words are written in Devanagari letters by sound (parking = पार्किंग, app = ऐप). Digits stay as digits. No Latin letters. Return exactly the same number of lines.
+SPEAK = """TASK: write these Roman Hinglish lines in Devanagari script for a voice-over. Keep every word, the order and the meaning. English words are written in Devanagari letters by sound (parking = पार्किंग, app = ऐप). Digits stay as digits. Write short forms and place names by sound too (CP = सीपी, IndiGo = इंडिगो). No Latin letters. Return exactly the same number of lines.
 Example: "Naya pass Sector 17 se milega." becomes "नया पास सेक्टर 17 से मिलेगा।" """
 
 
@@ -165,13 +165,23 @@ def problems(s, source):
 
 
 def spoken(texts, run):
-    """The same lines in Devanagari, which the Hindi voice needs."""
-    for attempt in range(3):
-        got = [str(x).strip() for x in ask(SYSTEM, f"{SPEAK}\nLINES:\n{json.dumps(texts, ensure_ascii=False)}", SPOKEN, run, .1 + .2 * attempt)["lines"]]
-        if len(got) == len(texts) and all(re.search(r"[\u0900-\u097F]", g) and not re.search(r"[A-Za-z]{2,}", g) and writer.numbers(g) == writer.numbers(t)
-                                          and .6 <= len(g.split()) / len(t.split()) <= 1.6 for g, t in zip(got, texts)):
-            return got
-    raise ValueError("no Devanagari narration")
+    """The same lines in Devanagari, which the Hindi voice needs. Only the lines that fail are asked again."""
+    out = [None] * len(texts)
+    for attempt in range(5):
+        todo = [i for i, x in enumerate(out) if x is None]
+        if not todo:
+            return out
+        got = ask(SYSTEM, f"{SPEAK}\nLINES:\n{json.dumps([texts[i] for i in todo], ensure_ascii=False)}", SPOKEN, run, .1 + .1 * attempt)["lines"]
+        if len(got) != len(todo):
+            continue
+        for i, g in zip(todo, got):
+            g = "".join(str(int(c)) if c.isdecimal() else c for c in str(g).strip())  # ६७ -> 67
+            if (re.search(r"[\u0900-\u097F]", g) and not re.search(r"[A-Za-z]{2,}", g) and writer.numbers(g) == writer.numbers(texts[i])
+                    and .6 <= len(g.split()) / len(texts[i].split()) <= 1.6):
+                out[i] = g
+    if None in out:
+        raise ValueError("no Devanagari narration")
+    return out
 
 
 def trusted(lead):

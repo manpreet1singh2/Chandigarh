@@ -60,7 +60,7 @@ def _voxcpm(text, cfg):
 ENGINES = {"voxcpm": _voxcpm, "kokoro": _kokoro}
 
 
-def narrate(lines, cfg, gap=0.22, lead=0.25):
+def narrate(lines, cfg, gap=0.15, lead=0.08):
     """Return (samples, [(start, end)], engine). One engine voices the whole reel."""
     order = [e for e in (os.environ.get("VOICE_ENGINE") or ",".join(cfg["engines"])).split(",") if e]
     errors = []

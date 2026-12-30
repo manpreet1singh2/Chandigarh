@@ -11,7 +11,7 @@ from hashlib import sha1
 from pathlib import Path
 
 from . import quality, render, stories, voice, writer
-from .core import DATA, IST, OUT, config, iso, load, now, parse_dt, redact, save
+from .core import DATA, IST, OUT, HttpError, config, iso, load, now, parse_dt, redact, save
 from .meta import Meta, TokenExpired
 
 MAX_TRIES = 12  # half-hourly runs: about six hours before a stuck post is dropped
@@ -47,7 +47,7 @@ LOCAL_TAGS = ["#Chandigarh", "#Tricity", "#Mohali", "#Panchkula", "#ChandigarhDi
 
 def full_caption(item):
     s = item["script"]
-    tags = list(dict.fromkeys(t for t in [*s["hashtags"], *LOCAL_TAGS] if t))[:10]
+    tags = list(dict.fromkeys(t for t in [*s["hashtags"], *LOCAL_TAGS] if t))[:6]
     text = s["caption"]
     if "follow" not in text.lower():
         text += f"\n\nSave karo, dost ko bhejo, aur aisi local updates ke liye @{config('settings')['expected_accounts']['instagram'][0]} follow karo."
@@ -280,7 +280,7 @@ def publish(run, force=False, meta=None, media_dir=None, dry=False):
             continue
         if not dry:
             item["tries"] = item.get("tries", 0) + 1
-            if item["tries"] > MAX_TRIES:  # one stuck reel must not hold up every reel behind it
+            if item["tries"] > MAX_TRIES and parse_dt(item["scheduled_at"]) < now() - timedelta(days=2):  # an outage alone is not enough  # one stuck reel must not hold up every reel behind it
                 out = any(p.get("id") for p in item["platforms"].values())
                 item.update(status="partial" if out else "failed", **({"published_at": iso()} if out else {}))
                 put(item)
@@ -430,14 +430,21 @@ def maintain(run, meta=None):
     if meta.missing():
         todo.append(f"Meta is not connected. Missing secrets: {', '.join(meta.missing())}")
     else:
-        t = meta.token_info()
-        if not t["valid"]:
-            todo.append("The Meta token is not valid. Create a new one.")
-        elif t["days_left"] is not None and t["days_left"] < 14:
-            todo.append(f"The Meta token expires in {t['days_left']} days.")
-        if t["missing_scopes"]:
-            todo.append(f"The Meta token lacks: {', '.join(t['missing_scopes'])}")
-        meta.check_accounts()
+        try:
+            try:
+                t = meta.token_info()
+            except HttpError as e:  # Meta lets only the app's own developers inspect a token
+                run.note(f"token expiry could not be checked: {e}")
+                t = {"valid": True, "days_left": None, "missing_scopes": []}
+            if not t["valid"]:
+                todo.append("The Meta token is not valid. Create a new one.")
+            elif t["days_left"] is not None and t["days_left"] < 14:
+                todo.append(f"The Meta token expires in {t['days_left']} days.")
+            if t["missing_scopes"]:
+                todo.append(f"The Meta token lacks: {', '.join(t['missing_scopes'])}")
+            meta.check_accounts()
+        except Exception as e:  # a dead token must still reach the weekly issue
+            todo.append(f"Meta check failed: {redact(e)}")
     week = iso(now() - timedelta(days=7))
     runs = [r for r in load("runs.json", []) if r["started"] > week]
     fails = Counter(r["workflow"] for r in runs if r["status"] in ("failed", "completed_with_errors"))

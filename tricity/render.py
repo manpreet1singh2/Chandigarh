@@ -11,7 +11,7 @@ from .draw import H, W
 
 FPS = 30
 SAFE_X, SAFE_TOP, SAFE_BOTTOM = 72, 230, 1560  # Reels UI covers the area outside this
-GROUND, OUTRO = 1330, 1.7
+GROUND, OUTRO = 1330, 1.3
 
 
 def _tag(pen, script):

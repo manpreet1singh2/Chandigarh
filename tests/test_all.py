@@ -462,7 +462,7 @@ def test_auto_mode_schedules_without_a_person(monkeypatch):
 def test_a_stuck_reel_is_dropped(ready):
     fake, meta = ready
     approve()
-    ops.put({**ops.items()[0], "tries": ops.MAX_TRIES})
+    ops.put({**ops.items()[0], "tries": ops.MAX_TRIES, "scheduled_at": "2020-01-01T12:30:00+05:30"})
     go(meta)
     assert ops.items()[0]["status"] == "failed" and fake.ig == []
 
@@ -475,3 +475,11 @@ def test_old_ideas_come_round_again_under_a_new_id(monkeypatch):
     assert writer.choose(core.Run("t")) == []
     core.save("history.json", [{"id": s["id"], "title": s["title"], "pillar": s["pillar"], "created": "2020-01-01T00:00:00+05:30"}])
     assert writer.choose(core.Run("t"))[0]["id"].startswith(s["id"] + "-r")
+
+
+def test_health_check_survives_a_token_meta_will_not_inspect(ready, monkeypatch):
+    fake, meta = ready
+    monkeypatch.setattr(meta, "token_info", lambda: (_ for _ in ()).throw(core.HttpError("GET debug_token -> HTTP 400")))
+    with core.Run("maintain") as run:
+        ops.maintain(run, meta=meta)
+    assert run.r["status"] == "completed"
