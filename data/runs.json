@@ -486,5 +486,18 @@
   ],
   "errors": [],
   "finished": "2026-12-30T19:01:18+05:30"
+ },
+ {
+  "workflow": "approve",
+  "status": "completed",
+  "started": "2026-12-30T19:02:24+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "story-panchkula-police-tighten-vigil-ahead-of-new-year-eve: Approved. Scheduled for 2026-12-31 12:30 IST."
+  ],
+  "errors": [],
+  "finished": "2026-12-30T19:02:26+05:30"
  }
 ]
