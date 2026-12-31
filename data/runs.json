@@ -723,5 +723,90 @@
   ],
   "errors": [],
   "finished": "2026-12-31T20:42:52+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2027-01-01T01:37:23+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2027-01-01T01:37:23+05:30"
+ },
+ {
+  "workflow": "discover",
+  "status": "completed",
+  "started": "2027-01-01T01:38:47+05:30",
+  "processed": 163,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Bing News Chandigarh: 3 relevant leads",
+   "Bing News Mohali: 3 relevant leads",
+   "Bing News Panchkula: 7 relevant leads",
+   "Bing News Zirakpur: 6 relevant leads",
+   "Bing News Kharar: 4 relevant leads",
+   "Bing News Traffic: 9 relevant leads",
+   "Bing News Weather: 7 relevant leads",
+   "Bing News Administration: 10 relevant leads",
+   "Bing News Airport: 10 relevant leads",
+   "Bing News PGIMER: 3 relevant leads",
+   "Bing News Panjab University: 7 relevant leads",
+   "GDELT: 3 relevant leads",
+   "Hindustan Times Chandigarh: 10 relevant leads",
+   "The Hindu Punjab: 6 relevant leads",
+   "Times of India Chandigarh: 4 relevant leads",
+   "Chandigarh Bytes: 10 relevant leads",
+   "CHD Life: 8 relevant leads",
+   "AllEvents: 8 events",
+   "AllEvents: 45 events",
+   "CHD Life: 0 events",
+   "17/17 guides confirmed on their source pages",
+   "7 new leads, 19 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [],
+  "finished": "2027-01-01T01:39:25+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "completed",
+  "started": "2027-01-01T01:39:25+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "22 fresh topics worth a story",
+   "cannot read Times of India Chandigarh: GET https://timesofindia.indiatimes.com/city/chandigarh/she-quit-her-rs-1-crore-a-year-uber-cmo-job-to-build-a-farm-near-panchkula-the-iim-bangalore-graduate-transformed-barren-land-created-8-revenue-streams-and-embraced-sustainable-living/articleshow/137188230.cms -> HTTP 403 {}",
+   "draft 1 of 'New Year’s Eve in Chandigarh: Traffic Plan, 62 Nakas, Market' rejected: copies the article's wording; say this differently: 'sectors 7 to 11 17 and 22 one'",
+   "draft 2 of 'New Year’s Eve in Chandigarh: Traffic Plan, 62 Nakas, Market' rejected: copies the article's wording; say this differently: 'sectors 7 to 11 17 and 22 one'",
+   "draft 3 of 'New Year’s Eve in Chandigarh: Traffic Plan, 62 Nakas, Market' rejected: copies the article's wording; say this differently: 'sectors 7 to 11 17 and 22 one'",
+   "cannot read Times of India Chandigarh: GET https://timesofindia.indiatimes.com/city/chandigarh/chandigarh-shivers-at-5-4c-cold-wave-to-ring-in-new-year/articleshow/137181435.cms -> HTTP 403 {}",
+   "draft 1 of 'Tribunal orders Chandigarh Administration to regularise 113 ' rejected: copies the article's wording; say this differently: 'the chandigarh administration to regularise 113 contractual assistant'",
+   "draft 2 of 'Tribunal orders Chandigarh Administration to regularise 113 ' rejected: line 2 is not in the article: The article states they are regularised from the date they completed 10 years of service, not that they get benefits 'based on' 10 years of work.; line 4 is not in the article: The article states they have been serving since 2010-11, not that they specifically started i",
+   "story ready: Tribunal orders Chandigarh Administration to regularise 113 contractua",
+   "story-tribunal-orders-chandigarh-administration-to-regularise-113-: 30.8s reel, voice edge, passed every video check"
+  ],
+  "errors": [],
+  "finished": "2027-01-01T01:51:56+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed_with_errors",
+  "started": "2027-01-01T01:51:56+05:30",
+  "processed": 1,
+  "published": 2,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "instagram: confirmed https://www.instagram.com/reel/DhoExfYi97y/",
+   "facebook: confirmed https://www.facebook.com/reel/1554376600127136/",
+   "facebook story posted"
+  ],
+  "errors": [
+   "instagram story: POST https://rupload.facebook.com/ig-api-upload/v27.0/18021127934775756 -> HTTP 400 {\"debug_info\": {\"retriable\": false, \"type\": \"ProcessingFailedError\", \"message\": \"Request processing failed\"}}"
+  ],
+  "finished": "2027-01-01T01:54:00+05:30"
  }
 ]
