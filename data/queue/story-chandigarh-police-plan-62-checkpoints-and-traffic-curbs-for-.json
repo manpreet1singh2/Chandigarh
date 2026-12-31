@@ -1,0 +1,151 @@
+{
+ "id": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-",
+ "ref": "TU75FE80",
+ "status": "published",
+ "created": "2026-12-31T14:24:15+05:30",
+ "script": {
+  "id": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-",
+  "pillar": "updates",
+  "kind": "story",
+  "title": "Chandigarh Police plan 62 checkpoints and traffic curbs for New Year",
+  "cover_title": "New Year Traffic Rules",
+  "lines": [
+   {
+    "text": "Police are preparing for New Year events.",
+    "head": "New Year Plans",
+    "art": "city_map",
+    "action": "point",
+    "mood": "wow",
+    "say": "पुलिस न्यू ईयर इवेंट्स की तैयारी कर रही है।",
+    "label": "WHAT HAPPENED"
+   },
+   {
+    "text": "Staff of over 2000 will guard 62 spots.",
+    "head": "Security Measures",
+    "art": "document",
+    "action": "point",
+    "mood": "happy",
+    "say": "2000 से ज्यादा स्टाफ 62 जगहों पर तैनात रहेगा।",
+    "label": "KEY DETAIL"
+   },
+   {
+    "text": "Specific roads in several sectors face limits.",
+    "head": "Road Closures",
+    "art": "road",
+    "action": "point",
+    "mood": "happy",
+    "say": "कई सेक्टर्स की खास सड़कों पर पाबंदियां होंगी।",
+    "label": "KEY DETAIL"
+   },
+   {
+    "text": "Curbs start at 9.30 pm on 31 December.",
+    "head": "Timing",
+    "art": "clock",
+    "action": "point",
+    "mood": "happy",
+    "say": "31 दिसंबर को रात 9.30 बजे से रोक शुरू होगी।",
+    "label": "KEY DETAIL"
+   },
+   {
+    "text": "Residents must carry ID and house proof.",
+    "head": "Entry Rules",
+    "art": "building",
+    "action": "point",
+    "mood": "happy",
+    "say": "रेजिडेंट्स को आईडी और हाउस प्रूफ साथ रखना होगा।",
+    "label": "WHY IT MATTERS"
+   },
+   {
+    "text": "Please check the official notice for details.",
+    "head": "Stay Informed",
+    "art": "document",
+    "action": "shrug",
+    "mood": "happy",
+    "say": "डिटेल्स के लिए कृपया ऑफिशियल नोटिस चेक करें।",
+    "label": "WHAT TO DO"
+   },
+   {
+    "text": "Do you think these road closures are necessary for the holiday?",
+    "head": "Your Opinion",
+    "art": "road",
+    "action": "shrug",
+    "mood": "happy",
+    "say": "क्या आपको लगता है कि छुट्टियों के लिए ये रोड क्लोजर जरूरी हैं?",
+    "label": "YOUR VIEW"
+   }
+  ],
+  "hashtags": [
+   "#Chandigarh",
+   "#Tricity",
+   "#ChandigarhNews",
+   "#Chandigarh",
+   "#Update24Chandigarh"
+  ],
+  "caption": "Police will set up 62 checkpoints. Traffic restrictions apply to specific roads from 31 December.\n\nDo you think these road closures are necessary for the holiday?\n\nSource: NYOOOZ, Chandigarh Bytes\nFollow @update24chandigarh for the latest Chandigarh, Mohali and Panchkula news every day.",
+  "pillar_label": "Tricity updates",
+  "facts": [
+   "Chandigarh Police plan 62 checkpoints and traffic curbs for New Year\nChandigarh Police plan to deploy over 2,000 personnel and set up 62 checkpoints for New Year celebrations, with restrictions on specified roads. The measures include drunk-driving checks.\nPolice plan to deploy over 2,000 personnel, including 260 traffic personnel, and establish 62 checkpoints across Chandigarh for New Year celebrations. The planned restrictions run from 9.30 pm on December 31 to 2 am on January 1 on listed inner-market roads in Sectors 7, 8, 9, 10, 11, 17 and 22, as well as the road by Leisure Valley in Sector 10. The restrictions also cover the stretch from Aroma Light Point to Small Chowk near the Sector 22 dispensary; around Elante Mall in Industrial Area, Phase I, a one-way traffic system is planned.\nPolice also plan drunk-driving checks on major roads and near clubs and party hotspots, alongside a special drive against traffic violations. Residents whose homes are accessed through the restricted stretches have been asked to carry valid identification and proof of residence.\nThe planned traffic restrictions apply to named stretches, not all of Chandigarh.\nDid this help you understand the story?\n31 Dec 2026 · 07:34 IST · 2:34\nStarts with: Police investigate shots fired near Komo Club before Prem Dhillon’s performance\n2 Chandigarh residents lost ₹62.74 crore to cyber fraud in 2026\n3 Tribunal orders Chandigarh Administration to regularise 113 contractual professors\nA briefing that belongs to where you live.",
+   "Source: NYOOOZ, Chandigarh Bytes",
+   "24"
+  ],
+  "sources": [
+   {
+    "label": "NYOOOZ",
+    "url": "https://www.nyoooz.com/chandigarh/police-plan-62-checkpoints-and-traffic-curbs-for-new-year-2026-12-31",
+    "checked_at": "2026-12-31T14:10:28+05:30"
+   },
+   {
+    "label": "Chandigarh Bytes",
+    "url": "https://chandigarhbytes.com/new-years-eve-traffic-in-chandigarh/",
+    "checked_at": "2026-12-31T14:10:28+05:30"
+   }
+  ],
+  "verified_at": "2026-12-31T14:10:28+05:30",
+  "expires_at": "2027-01-01T20:20:16+05:30",
+  "needs_review": [
+   "the fact-checker marked this as sensitive",
+   "sensitive topic: safety or crime"
+  ]
+ },
+ "media": {
+  "video": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-.mp4",
+  "cover": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for--cover.jpg",
+  "story": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for--story.jpg",
+  "subtitles": "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-.srt",
+  "slides": [
+   "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for--slide1.jpg",
+   "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for--slide2.jpg"
+  ],
+  "seconds": 28.1,
+  "voice": "edge",
+  "sha256": "bc19215a896a090c2ae7c7c0780d7d0a6baa8b9a95708bc323b1f2107e1bd286"
+ },
+ "review_flags": [
+  "city updates are reviewed in approval mode",
+  "the fact-checker marked this as sensitive",
+  "sensitive topic: safety or crime"
+ ],
+ "scheduled_at": "2026-12-31T14:24:23+05:30",
+ "platforms": {
+  "instagram": {
+   "container": "18020933714775756",
+   "id": "18132362344985482",
+   "permalink": "https://www.instagram.com/reel/Dhm2FzbxWcZ/",
+   "published_at": "2026-12-31T14:25:02+05:30",
+   "story_tries": 1,
+   "story": "18098290295210795"
+  },
+  "facebook": {
+   "container": "1187815297190876",
+   "id": "1187815297190876",
+   "permalink": "https://www.facebook.com/reel/1187815297190876/",
+   "published_at": "2026-12-31T14:25:45+05:30",
+   "story_tries": 1,
+   "story": "30474121048861660"
+  }
+ },
+ "issue": 18,
+ "approved_at": "2026-12-31T14:24:23+05:30",
+ "tries": 1,
+ "published_at": "2026-12-31T14:25:45+05:30"
+}

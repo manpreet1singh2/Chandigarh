@@ -2323,5 +2323,50 @@
     "url": "https://www.tribuneindia.com/news/chandigarh/over-2000-cops-deployed-in-chandigarh-for-new-year-celebrations/"
    }
   ]
+ },
+ {
+  "id": "mohali-mc-ends-agreements-with-waste-management-contractor",
+  "title": "Mohali MC ends agreements with waste management contractor",
+  "category": "updates",
+  "location": "Mohali",
+  "source": "Hindustan Times on MSN",
+  "source_url": "https://www.msn.com/en-in/news/other/mohali-mc-ends-agreements-with-waste-management-contractor/ar-AA2keq1W",
+  "publisher": "msn.com",
+  "signal_only": false,
+  "discovered_at": "2026-12-31T14:09:31+05:30",
+  "source_published": "Wed, 23 Dec 2026 18:25:10 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "celebrating-new-year-in-chandigarh-check-traffic-restriction",
+  "title": "Celebrating New Year in Chandigarh? Check traffic restrictions and No-Vehicle zones",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "punjabnewsline.com",
+  "source_url": "https://www.punjabnewsline.com/news/celebrating-new-year-in-chandigarh-check-traffic-restrictions-and-no-vehicle-zones",
+  "publisher": "punjabnewsline.com",
+  "signal_only": false,
+  "discovered_at": "2026-12-31T14:09:32+05:30",
+  "source_published": "Wed, 30 Dec 2026 23:30:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "chandigarh-administration-mulls-increasing-far-for-commercia",
+  "title": "Chandigarh administration mulls increasing FAR for commercial properties beyond heritage sectors",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "ETRealty",
+  "source_url": "https://realty.economictimes.indiatimes.com/news/commercial/chandigarh-administration-considers-doubling-far-for-commercial-properties/129993623",
+  "publisher": "indiatimes.com",
+  "signal_only": false,
+  "discovered_at": "2026-12-31T14:09:33+05:30",
+  "source_published": "Fri, 03 Apr 2026 12:00:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
  }
 ]
