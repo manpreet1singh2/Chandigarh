@@ -1,0 +1,87 @@
+{
+ "guide-places-capitol": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:02+05:30",
+  "why": ""
+ },
+ "guide-places-rock-garden": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:04+05:30",
+  "why": ""
+ },
+ "guide-places-sukhna": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:06+05:30",
+  "why": ""
+ },
+ "guide-places-architecture-museum": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:08+05:30",
+  "why": ""
+ },
+ "guide-cafes-sector17": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:14+05:30",
+  "why": ""
+ },
+ "guide-cafes-malls": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:16+05:30",
+  "why": ""
+ },
+ "guide-cafes-sector8-9": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:17+05:30",
+  "why": ""
+ },
+ "guide-gedi-story": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-gedi-colleges": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-gedi-beyond": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-night-plaza": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-night-cinema": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-night-theatre": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:18+05:30",
+  "why": ""
+ },
+ "guide-weekend-leisure-valley": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:19+05:30",
+  "why": ""
+ },
+ "guide-weekend-japanese-garden": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:21+05:30",
+  "why": ""
+ },
+ "guide-weekend-rose-garden": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:22+05:30",
+  "why": ""
+ },
+ "guide-weekend-saturday-plan": {
+  "status": "verified",
+  "checked_at": "2026-12-31T13:30:26+05:30",
+  "why": ""
+ }
+}

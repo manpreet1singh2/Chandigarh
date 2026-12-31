@@ -596,5 +596,39 @@
   ],
   "errors": [],
   "finished": "2026-12-31T04:20:16+05:30"
+ },
+ {
+  "workflow": "discover",
+  "status": "completed",
+  "started": "2026-12-31T13:29:07+05:30",
+  "processed": 173,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Bing News Chandigarh: 2 relevant leads",
+   "Bing News Mohali: 4 relevant leads",
+   "Bing News Panchkula: 7 relevant leads",
+   "Bing News Zirakpur: 6 relevant leads",
+   "Bing News Kharar: 3 relevant leads",
+   "Bing News Traffic: 9 relevant leads",
+   "Bing News Weather: 10 relevant leads",
+   "Bing News Administration: 9 relevant leads",
+   "Bing News Airport: 12 relevant leads",
+   "Bing News PGIMER: 5 relevant leads",
+   "Bing News Panjab University: 7 relevant leads",
+   "GDELT: 7 relevant leads",
+   "Hindustan Times Chandigarh: 10 relevant leads",
+   "The Hindu Punjab: 6 relevant leads",
+   "Times of India Chandigarh: 4 relevant leads",
+   "Chandigarh Bytes: 10 relevant leads",
+   "CHD Life: 8 relevant leads",
+   "AllEvents: 9 events",
+   "AllEvents: 45 events",
+   "CHD Life: 0 events",
+   "17/17 guides confirmed on their source pages",
+   "34 new leads, 45 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [],
+  "finished": "2026-12-31T13:30:26+05:30"
  }
 ]
