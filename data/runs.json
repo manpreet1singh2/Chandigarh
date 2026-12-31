@@ -808,5 +808,19 @@
    "instagram story: POST https://rupload.facebook.com/ig-api-upload/v27.0/18021127934775756 -> HTTP 400 {\"debug_info\": {\"retriable\": false, \"type\": \"ProcessingFailedError\", \"message\": \"Request processing failed\"}}"
   ],
   "finished": "2027-01-01T01:54:00+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed",
+  "started": "2027-01-01T03:00:23+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "instagram story posted"
+  ],
+  "errors": [],
+  "finished": "2027-01-01T03:00:56+05:30"
  }
 ]
