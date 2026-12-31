@@ -3,34 +3,63 @@
   "launch-sukhna-subah": {
    "instagram": {
     "reach": 129,
-    "views": 150,
+    "views": 151,
     "likes": 4,
     "comments": 0,
     "shares": 8,
     "saved": 0,
     "total_interactions": 12,
-    "ig_reels_avg_watch_time": 6427
+    "ig_reels_avg_watch_time": 6388
    },
    "facebook": {},
-   "updated": "2026-12-31T04:20:14+05:30"
+   "updated": "2027-01-01T04:14:14+05:30"
   },
   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad": {
    "instagram": {
-    "reach": 43,
-    "views": 55,
+    "reach": 63,
+    "views": 76,
     "likes": 3,
     "comments": 0,
     "shares": 0,
     "saved": 0,
     "total_interactions": 3,
-    "ig_reels_avg_watch_time": 3062
+    "ig_reels_avg_watch_time": 2842
    },
    "facebook": {},
-   "updated": "2026-12-31T04:20:15+05:30"
+   "updated": "2027-01-01T04:14:15+05:30"
+  },
+  "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-": {
+   "instagram": {
+    "reach": 104,
+    "views": 123,
+    "likes": 3,
+    "comments": 0,
+    "shares": 1,
+    "saved": 1,
+    "total_interactions": 5,
+    "ig_reels_avg_watch_time": 4644
+   },
+   "facebook": {},
+   "updated": "2027-01-01T04:14:17+05:30"
+  },
+  "story-tribunal-orders-chandigarh-administration-to-regularise-113-": {
+   "instagram": {
+    "reach": 44,
+    "views": 55,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 4924
+   },
+   "facebook": {},
+   "updated": "2027-01-01T04:14:18+05:30"
   }
  },
  "followers": {
   "2026-12-30": 3,
-  "2026-12-31": 5
+  "2026-12-31": 5,
+  "2027-01-01": 5
  }
 }
