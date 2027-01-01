@@ -987,5 +987,31 @@
   ],
   "errors": [],
   "finished": "2027-01-02T03:35:23+05:30"
+ },
+ {
+  "workflow": "analytics",
+  "status": "completed",
+  "started": "2027-01-02T04:20:00+05:30",
+  "processed": 5,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "report written: 5 reels with numbers, queue {'superseded': 8, 'published': 5}"
+  ],
+  "errors": [],
+  "finished": "2027-01-02T04:20:06+05:30"
+ },
+ {
+  "workflow": "community",
+  "status": "completed",
+  "started": "2027-01-02T04:20:06+05:30",
+  "processed": 0,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "new comments: none"
+  ],
+  "errors": [],
+  "finished": "2027-01-02T04:20:06+05:30"
  }
 ]

@@ -2,64 +2,79 @@
  "posts": {
   "launch-sukhna-subah": {
    "instagram": {
-    "reach": 129,
-    "views": 151,
+    "reach": 130,
+    "views": 152,
     "likes": 4,
     "comments": 0,
     "shares": 8,
     "saved": 0,
     "total_interactions": 12,
-    "ig_reels_avg_watch_time": 6388
+    "ig_reels_avg_watch_time": 6346
    },
    "facebook": {},
-   "updated": "2027-01-01T04:14:14+05:30"
+   "updated": "2027-01-02T04:20:03+05:30"
   },
   "story-8-flights-cancelled-at-chandigarh-airport-3-delayed-amid-bad": {
    "instagram": {
-    "reach": 63,
-    "views": 76,
+    "reach": 68,
+    "views": 85,
     "likes": 3,
     "comments": 0,
-    "shares": 0,
+    "shares": 1,
     "saved": 0,
-    "total_interactions": 3,
-    "ig_reels_avg_watch_time": 2842
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 3119
    },
    "facebook": {},
-   "updated": "2027-01-01T04:14:15+05:30"
+   "updated": "2027-01-02T04:20:04+05:30"
   },
   "story-chandigarh-police-plan-62-checkpoints-and-traffic-curbs-for-": {
    "instagram": {
-    "reach": 104,
-    "views": 123,
+    "reach": 105,
+    "views": 125,
     "likes": 3,
     "comments": 0,
     "shares": 1,
     "saved": 1,
     "total_interactions": 5,
-    "ig_reels_avg_watch_time": 4644
+    "ig_reels_avg_watch_time": 4584
    },
    "facebook": {},
-   "updated": "2027-01-01T04:14:17+05:30"
+   "updated": "2027-01-02T04:20:04+05:30"
   },
   "story-tribunal-orders-chandigarh-administration-to-regularise-113-": {
    "instagram": {
-    "reach": 44,
-    "views": 55,
-    "likes": 2,
+    "reach": 100,
+    "views": 121,
+    "likes": 3,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "total_interactions": 4,
+    "ig_reels_avg_watch_time": 4008
+   },
+   "facebook": {},
+   "updated": "2027-01-02T04:20:06+05:30"
+  },
+  "story-cold-weather-prevails-in-punjab-and-haryana-faridkot-reels-a": {
+   "instagram": {
+    "reach": 114,
+    "views": 138,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
     "saved": 0,
-    "total_interactions": 2,
-    "ig_reels_avg_watch_time": 4924
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 6197
    },
    "facebook": {},
-   "updated": "2027-01-01T04:14:18+05:30"
+   "updated": "2027-01-02T04:20:05+05:30"
   }
  },
  "followers": {
   "2026-12-30": 3,
   "2026-12-31": 5,
-  "2027-01-01": 5
+  "2027-01-01": 5,
+  "2027-01-02": 6
  }
 }
