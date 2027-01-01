@@ -1,120 +1,5 @@
 [
  {
-  "title": "Knife Painting",
-  "date": "2027-01-01",
-  "time": null,
-  "venue": "Cafe Coffee Day, Sector 16: Chandigarh",
-  "address": "Sco 38, Sector 16 D, Sector 16, Chandigarh, Punjab 160015, India, Chandigarh",
-  "area": "Chandigarh",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/knife-painting/3900031415153803",
-  "source": "AllEvents",
-  "id": "knife-painting-2027-01-01",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/knife-painting/3900031415153803",
-    "checked_at": "2027-01-01T13:58:16+05:30"
-   }
-  ]
- },
- {
-  "title": "Clay Trinket Tray",
-  "date": "2027-01-01",
-  "time": null,
-  "venue": "Cafe Coffee Day, Sector 16: Chandigarh",
-  "address": "Sco 38, Sector 16 D, Sector 16, Chandigarh, Punjab 160015, India, Chandigarh",
-  "area": "Chandigarh",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/clay-trinket-tray/3900031416046800",
-  "source": "AllEvents",
-  "id": "clay-trinket-tray-2027-01-01",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/clay-trinket-tray/3900031416046800",
-    "checked_at": "2027-01-01T13:58:16+05:30"
-   }
-  ]
- },
- {
-  "title": "Sushi World",
-  "date": "2027-01-01",
-  "time": null,
-  "venue": "Third Wave Coffee: Mohali",
-  "address": "Shop No. 27, Jubilee Walk, Sector 70, Sahibzada Ajit Singh Nagar, Mohali, Punjab 160071, India, Chandigarh",
-  "area": "Mohali",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/sushi-world/3900031413586413",
-  "source": "AllEvents",
-  "id": "sushi-world-2027-01-01",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/sushi-world/3900031413586413",
-    "checked_at": "2027-01-01T13:58:16+05:30"
-   }
-  ]
- },
- {
-  "title": "THE FUNNY LINEUP",
-  "date": "2027-01-01",
-  "time": null,
-  "venue": "The Mad House: Mohali",
-  "address": "SECOND FLOOR, TDI PARK STREET MALL, SCO 1, Sector 118, Chandigarh, Sahibzada Ajit Singh Nagar, Chandigarh, Punjab 160055, India, Chandigarh",
-  "area": "Mohali",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/the-funny-lineup/3900031410680615",
-  "source": "AllEvents",
-  "id": "the-funny-lineup-2027-01-01",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/the-funny-lineup/3900031410680615",
-    "checked_at": "2027-01-01T13:58:16+05:30"
-   }
-  ]
- },
- {
-  "title": "MALKEET SINGH LIVE at Studio XO, Mohali",
-  "date": "2027-01-01",
-  "time": null,
-  "venue": "Studio XO: Mohali",
-  "address": "2nd Floor Block-5, HLP Galleria, Sector 62, Sahibzada Ajit Singh Nagar, Mohali, Punjab 160062, India, Chandigarh",
-  "area": "Mohali",
-  "price_from": null,
-  "cancelled": false,
-  "url": "https://allevents.in/chandigarh/malkeet-singh-live-at-studio-xo-mohali/3900031410929042",
-  "source": "AllEvents",
-  "id": "malkeet-singh-live-at-studio-xo-mohali-2027-01-01",
-  "verification_status": "single_source",
-  "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
-  "sources": [
-   {
-    "label": "AllEvents",
-    "url": "https://allevents.in/chandigarh/malkeet-singh-live-at-studio-xo-mohali/3900031410929042",
-    "checked_at": "2027-01-01T13:58:16+05:30"
-   }
-  ]
- },
- {
   "title": "AJAY LIVE at Studio XO, Mohali",
   "date": "2027-01-02",
   "time": null,
@@ -128,12 +13,12 @@
   "id": "ajay-live-at-studio-xo-mohali-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/ajay-live-at-studio-xo-mohali/3900031410916651",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -151,12 +36,12 @@
   "id": "build-a-tiny-world-in-resin-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/build-a-tiny-world-in-resin/3900031406682917",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -174,12 +59,12 @@
   "id": "small-world-kids-art-party-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/small-world-kids-art-party/3900031405374335",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -197,12 +82,12 @@
   "id": "rage-therapy-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/rage-therapy/3900031398787539",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -220,12 +105,12 @@
   "id": "beautiful-paper-lamp-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/beautiful-paper-lamp/3900031410269630",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -243,12 +128,12 @@
   "id": "cloud-pottery-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/cloud-pottery/3900031410386031",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -266,12 +151,12 @@
   "id": "make-your-own-vision-board-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/make-your-own-vision-board/3900031404451858",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -289,12 +174,12 @@
   "id": "bottle-garden-workshop-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/bottle-garden-workshop/3900031410806511",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -312,12 +197,12 @@
   "id": "diy-candle-boquet-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/diy-candle-boquet/3900031405673518",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -335,12 +220,12 @@
   "id": "crochet-toys-workshop-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/crochet-toys-workshop/3900031410636225",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -358,12 +243,12 @@
   "id": "tbr-listening-night-events-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/tbr-listening-night-events/4100031359286103",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -381,12 +266,12 @@
   "id": "clay-tic-tac-toe-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/clay-tic-tac-toe/3900031415918522",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -404,12 +289,12 @@
   "id": "open-terrarium-workshop-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/open-terrarium-workshop/3900031397940919",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -427,12 +312,12 @@
   "id": "glowing-lantern-painting-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/glowing-lantern-painting/3900031409721518",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -450,12 +335,12 @@
   "id": "diy-desserts-candles-2027-01-02",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/diy-desserts-candles/3900031411987546",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -473,12 +358,12 @@
   "id": "knot-okay-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/knot-okay/3900031409489455",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -496,12 +381,12 @@
   "id": "chenille-art-workshop-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/chenille-art-workshop/3900031409785836",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -519,12 +404,12 @@
   "id": "jagparam-live-a-standup-comedy-show-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/jagparam-live-a-standup-comedy-show/3900031406320002",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -542,12 +427,12 @@
   "id": "mohd-suhel-live-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/mohd-suhel-live/3900031413795051",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -565,12 +450,12 @@
   "id": "enna-da-aukhha-a-stand-up-comedy-show-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/enna-da-aukhha-a-stand-up-comedy-show/3900031025674239",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -588,12 +473,12 @@
   "id": "stand-up-comedy-live-by-parvinder-singh-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/stand-up-comedy-live-by-parvinder-singh/3900031228066931",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -611,12 +496,12 @@
   "id": "harsh-o-ullas-ft-harsh-gujral-2027-01-03",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/harshoullas-ft-harsh-gujral/3900031410102354",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -634,12 +519,12 @@
   "id": "oye-ishqa-by-roop-kaur-kooner-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/oye-ishqa-by-roop-kaur-kooner/3900031238161631",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -657,12 +542,12 @@
   "id": "hakuna-matata-a-standup-solo-by-madhav-mehandru-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/hakuna-matata-a-standup-solo-by-madhav-mehandru/3900031408348428",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -680,12 +565,12 @@
   "id": "vichaar-guftgu-jashn-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/vichaar-guftgu-jashn/3900031251740550",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -703,12 +588,12 @@
   "id": "lakhwinder-wadali-india-tour-chandigarh-2027-01-09",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/lakhwinder-wadali-india-tour-chandigarh/3900030666791457",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -726,12 +611,12 @@
   "id": "farewell-an-entropy-of-separation-2027-01-15",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/farewell-an-entropy-of-separation/3900031253832109",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -749,12 +634,12 @@
   "id": "chitkul-kalpa-shimla-a-kinnaur-mountain-getaway-2027-01-16",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/chitkul-kalpa-and-shimla-a-kinnaur-mountain-getaway/200031297251956",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -772,12 +657,12 @@
   "id": "red-bull-speedster-powered-by-the-rajasthan-royals-is-a-comp-2027-01-16",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/red-bull-speedster-powered-by-the-rajasthan-royals-is-a-competition-to-find-indias/200031380171327",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -795,12 +680,12 @@
   "id": "aawaz-nahi-aa-rahi-by-amandeep-singh-2027-01-16",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/aawaz-nahi-aa-rahi-by-amandeep-singh/3900031406697018",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -818,12 +703,12 @@
   "id": "family-remote-ft-harmeet-singh-kohli-2027-01-22",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/family-remote-ft-harmeet-singh-kohli/3900030994288504",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -841,12 +726,12 @@
   "id": "na-sar-na-pair-ft-manpreet-singh-one-last-tour-2027-01-24",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/na-sar-na-pair-ftmanpreet-singh-one-last-tour/3900031256105227",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -864,12 +749,12 @@
   "id": "aise-kaise-by-amit-tandon-2027-01-24",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/aise-kaise-by-amit-tandon/3900030965154055",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -887,12 +772,12 @@
   "id": "qissa-maujpur-ka-2027-01-29",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/qissa-maujpur-ka/3900031198692047",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -910,12 +795,12 @@
   "id": "tall-milenge-chandigarh-2027-01-30",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/tall-milenge-chandigarh/4100031069196315",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -933,12 +818,12 @@
   "id": "vikramjit-singh-live-2027-01-31",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/vikramjit-singh-live/3900031414069945",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -956,17 +841,17 @@
   "id": "sonu-nigam-the-revolution-india-tour-2027-02-06",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/sonu-nigam-the-revolution-india-tour/4100031201649544",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    },
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/sonu-nigam-the-revolution-india-tour/4100031201649544",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -984,12 +869,12 @@
   "id": "khan-saab-roohdari-india-tour-2027-02-14",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/khan-saab-roohdari-india-tour/3900031263287225",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -1007,12 +892,12 @@
   "id": "the-philosophy-of-resonance-2027-02-19",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/panchkula/the-philosophy-of-resonance/4100031061462840",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -1030,12 +915,12 @@
   "id": "bangr-festival-2027-02-26",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/bangr-festival/3900030527796148",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  },
@@ -1053,12 +938,12 @@
   "id": "life-ka-tamasha-by-amandeep-khayal-2027-03-05",
   "verification_status": "single_source",
   "confidence": 0.4,
-  "verified_at": "2027-01-01T13:58:16+05:30",
+  "verified_at": "2027-01-02T01:54:36+05:30",
   "sources": [
    {
     "label": "AllEvents",
     "url": "https://allevents.in/chandigarh/life-ka-tamasha-by-amandeep-khayal/3900031414925034",
-    "checked_at": "2027-01-01T13:58:16+05:30"
+    "checked_at": "2027-01-02T01:54:36+05:30"
    }
   ]
  }

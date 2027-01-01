@@ -895,5 +895,84 @@
   ],
   "errors": [],
   "finished": "2027-01-01T21:13:24+05:30"
+ },
+ {
+  "workflow": "setup",
+  "status": "completed",
+  "started": "2027-01-02T01:50:45+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [],
+  "errors": [],
+  "finished": "2027-01-02T01:50:45+05:30"
+ },
+ {
+  "workflow": "discover",
+  "status": "completed",
+  "started": "2027-01-02T01:53:31+05:30",
+  "processed": 160,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "Bing News Chandigarh: 5 relevant leads",
+   "Bing News Mohali: 4 relevant leads",
+   "Bing News Panchkula: 6 relevant leads",
+   "Bing News Zirakpur: 6 relevant leads",
+   "Bing News Kharar: 3 relevant leads",
+   "Bing News Traffic: 7 relevant leads",
+   "Bing News Weather: 7 relevant leads",
+   "Bing News Administration: 10 relevant leads",
+   "Bing News Airport: 11 relevant leads",
+   "Bing News PGIMER: 5 relevant leads",
+   "Bing News Panjab University: 7 relevant leads",
+   "GDELT: 2 relevant leads",
+   "Hindustan Times Chandigarh: 9 relevant leads",
+   "The Hindu Punjab: 7 relevant leads",
+   "Times of India Chandigarh: 1 relevant leads",
+   "Chandigarh Bytes: 10 relevant leads",
+   "CHD Life: 8 relevant leads",
+   "AllEvents: 7 events",
+   "AllEvents: 45 events",
+   "CHD Life: 0 events",
+   "17/17 guides confirmed on their source pages",
+   "15 new leads, 41 upcoming events, 7/7 places confirmed on official pages"
+  ],
+  "errors": [],
+  "finished": "2027-01-02T01:54:36+05:30"
+ },
+ {
+  "workflow": "produce",
+  "status": "completed",
+  "started": "2027-01-02T01:54:37+05:30",
+  "processed": 1,
+  "published": 0,
+  "cost_usd": 0.0,
+  "notes": [
+   "26 fresh topics worth a story",
+   "too little text to be sure of the facts: Panjab University constitutes 82-member Senate after 26-month gap, appoints 35 nominated fellows",
+   "draft 1 of 'Cold weather prevails in Punjab and Haryana; Faridkot reels ' rejected: copies the article's wording; say this differently: 'recorded a minimum temperature of 6 8 c'",
+   "story ready: Cold weather prevails in Punjab and Haryana; Faridkot reels at 1.2°C",
+   "story-cold-weather-prevails-in-punjab-and-haryana-faridkot-reels-a: 27.4s reel, voice edge, passed every video check"
+  ],
+  "errors": [],
+  "finished": "2027-01-02T02:03:04+05:30"
+ },
+ {
+  "workflow": "publish",
+  "status": "completed",
+  "started": "2027-01-02T02:03:05+05:30",
+  "processed": 1,
+  "published": 2,
+  "cost_usd": 0.0,
+  "notes": [
+   "connected to Update24 Chandigarh and @update24chandigarh",
+   "instagram: confirmed https://www.instagram.com/reel/Dhqq195RC7I/",
+   "facebook: confirmed https://www.facebook.com/reel/1869689920588138/",
+   "instagram story posted",
+   "facebook story posted"
+  ],
+  "errors": [],
+  "finished": "2027-01-02T02:04:57+05:30"
  }
 ]
