@@ -3066,5 +3066,367 @@
   "verification_status": "lead_only",
   "confidence": null,
   "also_reported_by": []
+ },
+ {
+  "id": "gulf-tensions-hit-chandigarh-amritsar-flights-dubai-service-",
+  "title": "Gulf tensions hit Chandigarh, Amritsar flights; Dubai service cancelled, Abu Dhabi delayed",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "The Tribune on MSN",
+  "source_url": "https://www.msn.com/en-in/news/other/gulf-tensions-hit-chandigarh-amritsar-flights-dubai-service-cancelled-abu-dhabi-delayed/ar-AA2kMOCI",
+  "publisher": "msn.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:17+05:30",
+  "source_published": "Fri, 01 Jan 2027 22:29:30 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "nss-special-camp-concludes-at-kb-dav-sr-sec-public-school-ch",
+  "title": "NSS Special Camp concludes at KB DAV Sr Sec Public School, Chandigarh",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "The Tribune",
+  "source_url": "https://www.tribuneindia.com/news/schools/nss-special-camp-concludes-at-kb-dav-sr-sec-public-school-chandigarh/",
+  "publisher": "tribuneindia.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:14+05:30",
+  "source_published": "Fri, 01 Jan 2027 16:00:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "on-camera-firing-outside-chandigarh-nightclub-ahead-of-punja",
+  "title": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+  "category": "happening",
+  "location": "Chandigarh",
+  "source": "NDTV",
+  "source_url": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050",
+  "publisher": "ndtv.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:14+05:30",
+  "source_published": "Wed, 30 Dec 2026 09:02:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "390-challans-issued-amid-new-year-festivities-in-mohali",
+  "title": "390 challans issued amid New Year festivities in Mohali",
+  "category": "updates",
+  "location": "Mohali",
+  "source": "Hindustan Times Chandigarh",
+  "source_url": "https://www.hindustantimes.com/cities/chandigarh-news/390-challans-issued-amid-new-year-festivities-in-mohali-101798832555184.html",
+  "publisher": "hindustantimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:57+05:30",
+  "source_published": "Sat, 02 Jan 2027 07:52:30 +0530",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "Hindustan Times on MSN",
+    "url": "https://www.msn.com/en-in/news/other/390-challans-issued-amid-new-year-festivities-in-mohali/ar-AA2kMVIY"
+   }
+  ]
+ },
+ {
+  "id": "two-arrested-in-multi-crore-flat-allotment-fraud-case-in-pan",
+  "title": "Two arrested in multi-crore flat allotment fraud case in Panchkula",
+  "category": "updates",
+  "location": "Panchkula",
+  "source": "Hindustan Times Chandigarh",
+  "source_url": "https://www.hindustantimes.com/cities/chandigarh-news/two-arrested-in-multi-crore-flat-allotment-fraud-case-in-panchkula-101798831898504.html",
+  "publisher": "hindustantimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:57+05:30",
+  "source_published": "Sat, 02 Jan 2027 07:50:20 +0530",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "Hindustan Times on MSN",
+    "url": "https://www.msn.com/en-in/news/other/two-arrested-in-multi-crore-flat-allotment-fraud-case-in-panchkula/ar-AA2kMG2y"
+   },
+   {
+    "source": "The Tribune",
+    "url": "https://www.tribuneindia.com/news/chandigarh/two-held-in-flat-allotment-scam-in-panchkula/"
+   }
+  ]
+ },
+ {
+  "id": "panchkula-society-management-guards-booked-for-hitting-stray",
+  "title": "Panchkula society management, guards booked for hitting stray dog",
+  "category": "updates",
+  "location": "Panchkula",
+  "source": "Hindustan Times Chandigarh",
+  "source_url": "https://www.hindustantimes.com/cities/chandigarh-news/panchkula-society-management-guards-booked-for-hitting-stray-dog-101798833575404.html",
+  "publisher": "hindustantimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:57+05:30",
+  "source_published": "Sat, 02 Jan 2027 07:55:10 +0530",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "Hindustan Times on MSN",
+    "url": "https://www.msn.com/en-in/news/other/panchkula-society-management-guards-booked-for-hitting-stray-dog/ar-AA2kN3hS"
+   }
+  ]
+ },
+ {
+  "id": "two-held-in-flat-allotment-scam-in-panchkula",
+  "title": "Two held in flat allotment scam in Panchkula",
+  "category": "updates",
+  "location": "Panchkula",
+  "source": "The Tribune",
+  "source_url": "https://www.tribuneindia.com/news/chandigarh/two-held-in-flat-allotment-scam-in-panchkula/",
+  "publisher": "tribuneindia.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:15+05:30",
+  "source_published": "Fri, 01 Jan 2027 12:29:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "Hindustan Times on MSN",
+    "url": "https://www.msn.com/en-in/news/other/two-arrested-in-multi-crore-flat-allotment-fraud-case-in-panchkula/ar-AA2kMG2y"
+   },
+   {
+    "source": "Hindustan Times Chandigarh",
+    "url": "https://www.hindustantimes.com/cities/chandigarh-news/two-arrested-in-multi-crore-flat-allotment-fraud-case-in-panchkula-101798831898504.html"
+   }
+  ]
+ },
+ {
+  "id": "panchkula-police-arrest-three-in-combing-drive-seize-30-two-",
+  "title": "Panchkula police arrest three in combing drive, seize 30 two-wheelers",
+  "category": "updates",
+  "location": "Panchkula",
+  "source": "NYOOOZ",
+  "source_url": "https://www.nyoooz.com/chandigarh/panchkula-police-arrest-three-in-combing-drive-seize-30-two-2027-01-01",
+  "publisher": "nyoooz.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:15+05:30",
+  "source_published": "Fri, 01 Jan 2027 02:33:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "chandigarh-vs-patiala-a-tale-of-traffic-rules",
+  "title": "Chandigarh vs Patiala: A tale of traffic rules",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "The Tribune",
+  "source_url": "https://www.tribuneindia.com/news/shaharnama/chandigarh-vs-patiala-a-tale-of-traffic-rules/",
+  "publisher": "tribuneindia.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:16+05:30",
+  "source_published": "Fri, 01 Jan 2027 23:35:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "cold-weather-prevails-in-punjab-haryana-minimum-temperature-",
+  "title": "Cold weather prevails in Punjab, Haryana; minimum temperature remains above normal",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Press Trust of India on MSN",
+  "source_url": "https://www.msn.com/en-in/weather/meteorology/cold-weather-prevails-in-punjab-haryana-minimum-temperature-remains-above-normal/ar-AA2kM4bZ",
+  "publisher": "msn.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:16+05:30",
+  "source_published": "Fri, 01 Jan 2027 22:09:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "The Hindu Punjab",
+    "url": "https://www.thehindu.com/news/national/punjab/cold-weather-prevails-in-punjab-and-haryana-faridkot-reels-at-12c/article71879343.ece"
+   }
+  ]
+ },
+ {
+  "id": "chandigarh-weather-and-aqi-today-warm-start-at-18-51-c-check",
+  "title": "Chandigarh Weather and AQI Today: Warm start at 18.51 °C, check weather forecast for March 25, 2025",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Hindustan Times",
+  "source_url": "https://www.hindustantimes.com/cities/chandigarh-news/chandigarh-weather-today-aqi-and-rain-forecast-updates-march-25-2025-101742866217738.html",
+  "publisher": "hindustantimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:16+05:30",
+  "source_published": "Mon, 24 Mar 2025 18:34:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "chandigarh-set-for-skyline-shift-ut-administration-plans-ver",
+  "title": "Chandigarh set for skyline shift; UT administration plans vertical expansion in peripheral sectors",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Indiatimes",
+  "source_url": "https://timesofindia.indiatimes.com/city/chandigarh/chandigarh-set-for-skyline-shift-ut-administration-plans-vertical-expansion-in-peripheral-sectors/articleshow/128248706.cms",
+  "publisher": "indiatimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:17+05:30",
+  "source_published": "Thu, 12 Feb 2026 01:19:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "chandigarh-airport-renamed",
+  "title": "Chandigarh Airport Renamed",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "NDTV",
+  "source_url": "https://www.ndtv.com/topic/chandigarh-airport-renamed",
+  "publisher": "ndtv.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:17+05:30",
+  "source_published": "Tue, 27 Sep 2022 17:00:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "thehindu",
+    "url": "https://www.thehindu.com/news/national/other-states/chandigarh-international-airport-renamed-after-bhagat-singh/article65945674.ece"
+   }
+  ]
+ },
+ {
+  "id": "tewari-seeks-reopening-of-chandigarh-airport-s-old-terminal",
+  "title": "Tewari seeks reopening of Chandigarh airport’s old terminal",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Hindustan Times",
+  "source_url": "https://www.hindustantimes.com/cities/chandigarh-news/tewari-seeks-reopening-of-chandigarh-airport-s-old-terminal-101756498010248.html",
+  "publisher": "hindustantimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:17+05:30",
+  "source_published": "Fri, 29 Aug 2025 18:57:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "gndu-vc-nominated-to-panjab-university-senate",
+  "title": "GNDU VC nominated to Panjab University Senate",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "The Tribune",
+  "source_url": "https://www.tribuneindia.com/news/amritsar/gndu-vc-nominated-to-panjab-university-senate/",
+  "publisher": "tribuneindia.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:17+05:30",
+  "source_published": "Fri, 01 Jan 2027 13:03:00 GMT",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": [
+   {
+    "source": "The Tribune on MSN",
+    "url": "https://www.msn.com/en-in/news/other/chandigarhs-panjab-university-finally-gets-new-82-member-senate-after-year-long-battle/ar-AA2kIXOa"
+   },
+   {
+    "source": "The Free Press Journal",
+    "url": "https://www.freepressjournal.in/education/security-tightened-at-panjab-university-ahead-of-massive-student-protest-over-senate-elections"
+   }
+  ]
+ },
+ {
+  "id": "chandigarh-flights-to-abu-dhabi-dubai-grounded-by-indigo-ami",
+  "title": "Chandigarh flights to Abu Dhabi, Dubai grounded by IndiGo amid Middle East airspace restrictions; Kuwait, Bahrain, Doha, UAE flights cancelled till 2am Sunday amid Iran, Israel, US hostilities; full refund or reschedule offered",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Times of India Chandigarh",
+  "source_url": "https://timesofindia.indiatimes.com/city/chandigarh/chandigarh-flights-to-abu-dhabi-dubai-grounded-by-indigo-amid-middle-east-airspace-restrictions-kuwait-bahrain-doha-uae-flights-cancelled-till-2am-sunday-amid-iran-israel-us-hostilities-full-refund-or-reschedule-offered/articleshow/137241472.cms",
+  "publisher": "indiatimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:59+05:30",
+  "source_published": "2027-01-02T12:24:31+05:30",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "parked-cars-targeted-in-late-night-vandalism-spree-in-mohali",
+  "title": "Parked cars targeted in late-night vandalism spree in Mohali",
+  "category": "where_to_go",
+  "location": "Mohali",
+  "source": "Times of India Chandigarh",
+  "source_url": "https://timesofindia.indiatimes.com/city/chandigarh/parked-cars-targeted-in-late-night-vandalism-spree-in-mohali/articleshow/137233513.cms",
+  "publisher": "indiatimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:59+05:30",
+  "source_published": "2027-01-02T05:57:00+05:30",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "60-motorists-challaned-for-drunk-driving-on-new-year-s-eve-i",
+  "title": "60 motorists challaned for drunk driving on New Year’s Eve in Chandigarh",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Times of India Chandigarh",
+  "source_url": "https://timesofindia.indiatimes.com/city/chandigarh/60-motorists-challaned-for-drunk-driving-on-new-years-eve-in-chandigarh/articleshow/137233364.cms",
+  "publisher": "indiatimes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:17:59+05:30",
+  "source_published": "2027-01-02T05:52:00+05:30",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "mansa-devi-temple-panchkula-timings-aarti-how-to-reach-navra",
+  "title": "Mansa Devi Temple Panchkula: Timings, Aarti, How to Reach, Navratri",
+  "category": "updates",
+  "location": "Panchkula",
+  "source": "Chandigarh Bytes",
+  "source_url": "https://chandigarhbytes.com/mansa-devi-temple-panchkula/",
+  "publisher": "chandigarhbytes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:18:02+05:30",
+  "source_published": "Sat, 02 Jan 2027 04:03:56 +0000",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "itf-junior-tennis-chandigarh-120-players-at-sector-10-till-9",
+  "title": "ITF Junior Tennis Chandigarh: 120 Players at Sector 10 Till 9 January",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Chandigarh Bytes",
+  "source_url": "https://chandigarhbytes.com/itf-junior-tennis-chandigarh/",
+  "publisher": "chandigarhbytes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:18:02+05:30",
+  "source_published": "Sat, 02 Jan 2027 04:00:26 +0000",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
+ },
+ {
+  "id": "chandigarh-mc-councillors-oath-35-sworn-in-mayor-election-ne",
+  "title": "Chandigarh MC Councillors Oath: 35 Sworn In, Mayor Election Next",
+  "category": "updates",
+  "location": "Chandigarh",
+  "source": "Chandigarh Bytes",
+  "source_url": "https://chandigarhbytes.com/chandigarh-mc-councillors-oath/",
+  "publisher": "chandigarhbytes.com",
+  "signal_only": false,
+  "discovered_at": "2027-01-02T13:18:02+05:30",
+  "source_published": "Sat, 02 Jan 2027 03:59:13 +0000",
+  "verification_status": "lead_only",
+  "confidence": null,
+  "also_reported_by": []
  }
 ]
